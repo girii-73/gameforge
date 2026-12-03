@@ -1,12 +1,21 @@
 @import "tailwindcss";
 
-:root {
-  /* Core GameForge Voxel Palette */
+:root,
+html[data-theme="night"] {
+  /* Core GameForge Voxel Palette (Night Sky Biome - Default) */
   --gf-navy: #0e1220;
   --gf-navy-deep: #090c16;
+  --gf-bg: #0e1220;
+  --gf-bg-alt: #111626;
   --gf-surface: #151b2e;
   --gf-surface-elevated: #1c243c;
   --gf-slot-bg: #111626;
+  --gf-border-frame: #090c16;
+  --gf-border-subtle: #263152;
+  --gf-bevel-light: #263152;
+  --gf-bevel-dark: #0b0f1b;
+  --gf-slot-shadow-in: #080b14;
+  --gf-slot-shadow-out: #2a3454;
 
   --gf-grass: #5dae3b;
   --gf-grass-light: #77d952;
@@ -26,12 +35,54 @@
   --gf-lava: #f97316;
   --gf-lava-dark: #b84a08;
 
+  /* Accessible text tokens on Night surfaces */
   --gf-ink: #f4f7ff;
   --gf-ink-muted: #b8c3dc;
   --gf-ink-dark: #090d18;
+  --gf-accent-cyan: #4aedd9;
+  --gf-accent-grass: #77d952;
+  --gf-accent-gold: #fcdb05;
+  --gf-hud-bg: rgba(9, 12, 22, 0.94);
 
-  --background: var(--gf-navy);
+  /* Motion Tokens */
+  --gf-dur-fast: 200ms;
+  --gf-dur-base: 400ms;
+  --gf-dur-slow: 700ms;
+  --gf-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --gf-ease-state: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --background: var(--gf-bg);
   --foreground: var(--gf-ink);
+  color-scheme: dark;
+}
+
+html[data-theme="day"] {
+  /* Daylight Biome (WCAG AA compliant contrast on sky/cloud surfaces) */
+  --gf-navy: #eaf4ff;
+  --gf-navy-deep: #d4e6fc;
+  --gf-bg: #eaf4ff;
+  --gf-bg-alt: #ddeeff;
+  --gf-surface: #ffffff;
+  --gf-surface-elevated: #e8f2ff;
+  --gf-slot-bg: #f3f8ff;
+  --gf-border-frame: #16243d;
+  --gf-border-subtle: #9cb6d9;
+  --gf-bevel-light: #ffffff;
+  --gf-bevel-dark: #b7cbe6;
+  --gf-slot-shadow-in: #c3d6ef;
+  --gf-slot-shadow-out: #ffffff;
+
+  --gf-ink: #0d1628;
+  --gf-ink-muted: #314361;
+  --gf-ink-dark: #090d18;
+  --gf-accent-cyan: #0b6b61;
+  --gf-accent-grass: #23630f;
+  --gf-accent-gold: #8c5c00;
+  --gf-hud-bg: rgba(255, 255, 255, 0.95);
+
+  --background: var(--gf-bg);
+  --foreground: var(--gf-ink);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -52,28 +103,43 @@
   --font-display: var(--font-press-start), monospace;
 }
 
-/* Base rules: hard edges, dark night-sky canvas, crisp pixel rendering */
+/* Base rules: hard edges, smooth biome transitions, touch manipulation */
 html {
-  scroll-behavior: smooth;
-  background-color: var(--gf-navy);
+  background-color: var(--gf-bg);
   color: var(--gf-ink);
-  color-scheme: dark;
+  font-size: 16px;
 }
 
 body {
-  background-color: var(--gf-navy);
+  background-color: var(--gf-bg);
   color: var(--gf-ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
   overflow-x: clip;
   border-radius: 0;
+  transition:
+    background-color var(--gf-dur-slow) var(--gf-ease-state),
+    color var(--gf-dur-slow) var(--gf-ease-state);
 }
 
-/* Hard-edge voxel overrides for React Bits components */
-.gf-voxel-scope,
-.gf-voxel-scope *,
-.gf-voxel-scope *::before,
-.gf-voxel-scope *::after {
-  border-radius: 0 !important;
+a,
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(74, 237, 217, 0.24);
+}
+
+/* Smooth day/night transition ONLY when switching themes (avoids scroll recalc style overhead) */
+html[data-theme-transitioning="true"] body,
+html[data-theme-transitioning="true"] section,
+html[data-theme-transitioning="true"] footer,
+html[data-theme-transitioning="true"] .pixel-panel,
+html[data-theme-transitioning="true"] .pixel-slot {
+  transition:
+    background-color var(--gf-dur-slow) var(--gf-ease-state),
+    border-color var(--gf-dur-slow) var(--gf-ease-state),
+    color var(--gf-dur-slow) var(--gf-ease-state);
 }
 
 /* Pixel-art rendering helper */
@@ -99,6 +165,14 @@ body {
   border-radius: 0 !important;
 }
 
+/* Hard-edge voxel overrides for React Bits components */
+.gf-voxel-scope,
+.gf-voxel-scope *,
+.gf-voxel-scope *::before,
+.gf-voxel-scope *::after {
+  border-radius: 0 !important;
+}
+
 /* ---------------------------------------------------------------------------
  * Bevelled Voxel Block Buttons & Panels (4px stepped borders + 4px press shift)
  * --------------------------------------------------------------------------- */
@@ -108,13 +182,17 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   border-radius: 0;
-  border: 2px solid #090c16;
+  border: 2px solid var(--gf-border-frame);
   font-family: var(--font-pixelify), monospace;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  transition: transform 80ms steps(2), box-shadow 80ms steps(2), filter 120ms ease;
+  transition:
+    transform var(--gf-dur-fast) var(--gf-ease-state),
+    background-color var(--gf-dur-fast) var(--gf-ease-state),
+    opacity var(--gf-dur-fast) var(--gf-ease-state);
   user-select: none;
   cursor: pointer;
 }
@@ -129,20 +207,16 @@ body {
 }
 
 .pixel-btn-grass:hover {
-  filter: brightness(1.07);
+  background-color: #67bd43;
 }
 
 .pixel-btn-grass:active {
   transform: translateY(4px);
-  box-shadow:
-    inset 4px 4px 0 0 var(--gf-grass-dark),
-    inset -4px -4px 0 0 var(--gf-grass-light),
-    0 0 0 0 #090c16;
 }
 
 .pixel-btn-stone {
   background-color: #27304d;
-  color: var(--gf-ink);
+  color: #f4f7ff;
   box-shadow:
     inset 4px 4px 0 0 #424f78,
     inset -4px -4px 0 0 #151a2c,
@@ -155,10 +229,6 @@ body {
 
 .pixel-btn-stone:active {
   transform: translateY(4px);
-  box-shadow:
-    inset 4px 4px 0 0 #151a2c,
-    inset -4px -4px 0 0 #424f78,
-    0 0 0 0 #090c16;
 }
 
 .pixel-btn-gold {
@@ -172,10 +242,6 @@ body {
 
 .pixel-btn-gold:active {
   transform: translateY(4px);
-  box-shadow:
-    inset 4px 4px 0 0 var(--gf-gold-dark),
-    inset -4px -4px 0 0 #fff078,
-    0 0 0 0 #090c16;
 }
 
 .pixel-btn-diamond {
@@ -189,92 +255,30 @@ body {
 
 .pixel-btn-diamond:active {
   transform: translateY(4px);
-  box-shadow:
-    inset 4px 4px 0 0 var(--gf-diamond-dark),
-    inset -4px -4px 0 0 #a9fff5,
-    0 0 0 0 #090c16;
 }
 
 .pixel-panel {
   background-color: var(--gf-surface);
-  border: 2px solid #090c16;
+  border: 2px solid var(--gf-border-frame);
   border-radius: 0;
   box-shadow:
-    inset 4px 4px 0 0 #263152,
-    inset -4px -4px 0 0 #0b0f1b,
-    4px 4px 0 0 #090c16;
+    inset 4px 4px 0 0 var(--gf-bevel-light),
+    inset -4px -4px 0 0 var(--gf-bevel-dark),
+    4px 4px 0 0 var(--gf-border-frame);
 }
 
 .pixel-slot {
   background-color: var(--gf-slot-bg);
-  border: 2px solid #090c16;
+  border: 2px solid var(--gf-border-frame);
   border-radius: 0;
   box-shadow:
-    inset 4px 4px 0 0 #080b14,
-    inset -4px -4px 0 0 #2a3454;
-}
-
-/* ---------------------------------------------------------------------------
- * Section Dividers: Pixel Grass-Top Edge + Dirt Strip Underneath
- * --------------------------------------------------------------------------- */
-.biome-divider {
-  position: relative;
-  width: 100%;
-  height: 28px;
-  overflow: hidden;
-  border-top: 2px solid #090c16;
-  border-bottom: 2px solid #090c16;
-  background-color: var(--gf-dirt);
-  background-image:
-    linear-gradient(90deg, var(--gf-dirt-dark) 25%, transparent 25%),
-    linear-gradient(90deg, transparent 50%, var(--gf-dirt-light) 50%, var(--gf-dirt-light) 75%, transparent 75%);
-  background-size: 32px 12px;
-  background-position: 0 14px, 16px 18px;
-  image-rendering: pixelated;
-}
-
-.biome-divider::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 12px;
-  background-color: var(--gf-grass);
-  background-image:
-    linear-gradient(
-      90deg,
-      var(--gf-grass-light) 0 12.5%,
-      var(--gf-grass) 12.5% 37.5%,
-      var(--gf-grass-dark) 37.5% 50%,
-      var(--gf-grass) 50% 75%,
-      var(--gf-grass-light) 75% 87.5%,
-      var(--gf-grass-dark) 87.5% 100%
-    );
-  background-size: 64px 8px;
-  background-repeat: repeat-x;
-  box-shadow: 0 4px 0 0 var(--gf-grass-dark);
-}
-
-.biome-divider::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      var(--gf-grass) 0 8px,
-      transparent 8px 20px,
-      var(--gf-grass-dark) 20px 28px,
-      transparent 28px 44px
-    );
-  background-size: 44px 6px;
+    inset 4px 4px 0 0 var(--gf-slot-shadow-in),
+    inset -4px -4px 0 0 var(--gf-slot-shadow-out);
 }
 
 /* Static CSS Pixel Pattern Fallback (used on mobile, low-power, reduced-motion) */
 .pixel-dither-fallback {
-  background-color: var(--gf-navy);
+  background-color: var(--gf-bg);
   background-image:
     radial-gradient(rgba(93, 174, 59, 0.28) 2px, transparent 2px),
     radial-gradient(rgba(74, 237, 217, 0.14) 2px, transparent 2px);
@@ -282,31 +286,75 @@ body {
   background-position: 0 0, 12px 12px;
 }
 
-/* Floating isometric voxel animation */
+/* Smooth transform/opacity animations */
 @keyframes voxel-bob {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
 .animate-voxel-bob {
-  animation: voxel-bob 5.2s ease-in-out infinite;
+  animation: voxel-bob 5.2s var(--gf-ease-state) infinite;
 }
 
 .animate-voxel-bob-slow {
-  animation: voxel-bob 7s ease-in-out infinite;
+  animation: voxel-bob 7s var(--gf-ease-state) infinite;
+}
+
+/* Sprite-style stepped animations (explicitly allowed only for sprite bits) */
+@keyframes sprite-walk-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.animate-sprite-step {
+  animation: sprite-walk-bob 420ms steps(2, end) infinite;
+}
+
+@keyframes ore-glint {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-ore-glint {
+  animation: ore-glint 2.6s var(--gf-ease-state) infinite;
+}
+
+/* Scroll-snap scrollbar hiding utility for horizontal mobile strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area helper for sticky bottom mobile bar */
+.safe-bottom-pad {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .animate-voxel-bob,
-  .animate-voxel-bob-slow {
+  .animate-voxel-bob-slow,
+  .animate-sprite-step,
+  .animate-ore-glint {
     animation: none !important;
   }
 }

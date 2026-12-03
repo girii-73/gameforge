@@ -1,56 +1,68 @@
-import { PixelGrassBlock } from "@/components/pixel/PixelIcons";
+"use client";
+
+import Link from "next/link";
+import { useGameWorld } from "@/components/gamification/GameWorldContext";
+import { PixelGrassBlock, PixelSunMoonIcon } from "@/components/pixel/PixelIcons";
 import { eventContent } from "@/content/event";
 
 export function FooterSection() {
+  const { theme, toggleTheme, openConsole, foundDiamonds, registerLogoTap } = useGameWorld();
+  const isDay = theme === "day";
+
   return (
-    <footer className="border-t-4 border-[#5DAE3B] bg-[#090C16] px-4 py-12 sm:px-6">
+    <footer className="border-t-4 border-[#5DAE3B] bg-[var(--gf-navy-deep)] px-4 pt-12 pb-24 lg:pb-12 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={registerLogoTap}
+              className="flex min-h-[44px] items-center gap-3 cursor-pointer text-left"
+              aria-label={eventContent.brand.name}
+            >
               <PixelGrassBlock className="w-8 h-8" />
-              <span className="font-display-pixel text-sm text-[#FCDB05]">
+              <span className="font-display-pixel text-sm text-[var(--gf-accent-gold)]">
                 {eventContent.brand.wordmark}
               </span>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-[#B8C3DC]">
+            </button>
+            <p className="mt-3 text-base leading-relaxed text-[var(--gf-ink-muted)]">
               {eventContent.brand.tagline}
             </p>
           </div>
 
-          <div className="space-y-2 text-sm">
+          <div className="space-y-3 text-base">
             <div>
-              <p className="font-display-pixel text-[9px] text-[#4AEDD9]">
+              <p className="font-display-pixel text-[9px] text-[var(--gf-accent-cyan)]">
                 {eventContent.footer.organiserLabel}
               </p>
-              <p className="mt-1 text-[#F4F7FF]">{eventContent.footer.organiser}</p>
+              <p className="mt-1 text-[var(--gf-ink)]">{eventContent.footer.organiser}</p>
             </div>
             <div>
-              <p className="font-display-pixel text-[9px] text-[#4AEDD9]">
+              <p className="font-display-pixel text-[9px] text-[var(--gf-accent-cyan)]">
                 {eventContent.footer.venueLabel}
               </p>
-              <p className="mt-1 text-[#F4F7FF]">{eventContent.footer.venue}</p>
+              <p className="mt-1 text-[var(--gf-ink)]">{eventContent.footer.venue}</p>
             </div>
             <div>
-              <p className="font-display-pixel text-[9px] text-[#4AEDD9]">
+              <p className="font-display-pixel text-[9px] text-[var(--gf-accent-cyan)]">
                 {eventContent.footer.contactLabel}
               </p>
-              <p className="mt-1 text-[#B8C3DC]">{eventContent.footer.email}</p>
+              <p className="mt-1 text-[var(--gf-ink-muted)]">{eventContent.footer.email}</p>
             </div>
           </div>
 
           <div>
-            <p className="font-display-pixel text-[9px] text-[#4AEDD9]">
+            <p className="font-display-pixel text-[9px] text-[var(--gf-accent-cyan)]">
               {eventContent.footer.linksHeading}
             </p>
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="mt-3 flex flex-col gap-1">
               {eventContent.footer.links.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-sub-pixel text-sm font-semibold text-[#F4F7FF] hover:text-[#FCDB05] underline underline-offset-4 transition-colors"
+                    className="inline-flex min-h-[44px] items-center font-sub-pixel text-base font-semibold text-[var(--gf-ink)] hover:text-[var(--gf-accent-gold)] underline underline-offset-4 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -60,9 +72,59 @@ export function FooterSection() {
           </div>
         </div>
 
-        <div className="mt-10 border-t-2 border-[#1C243C] pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#B8C3DC]">
-          <p>{eventContent.footer.disclaimer}</p>
-          <p className="font-sub-pixel text-[#77D952]">{eventContent.brand.name}</p>
+        {/* Footer controls + faint easter egg discoverability */}
+        <div className="mt-8 border-t-2 border-[var(--gf-border-subtle)] pt-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="text-sm text-[var(--gf-ink-muted)] space-y-1">
+            <p>{eventContent.footer.disclaimer}</p>
+            {eventContent.easterEggs.enabled && eventContent.easterEggs.enableConsole && (
+              <p className="text-xs opacity-60 font-mono">
+                {eventContent.easterEggs.footerHint}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {eventContent.easterEggs.enabled && eventContent.easterEggs.enableCredits && foundDiamonds.length >= 7 && (
+              <Link
+                href="/credits"
+                className="inline-flex min-h-[44px] items-center border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface)] px-3 font-sub-pixel text-xs font-bold text-[var(--gf-accent-cyan)]"
+              >
+                {eventContent.easterEggs.credits.badge}
+              </Link>
+            )}
+
+            {eventContent.easterEggs.enabled && eventContent.easterEggs.enableDayNight && (
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  isDay
+                    ? `${eventContent.easterEggs.dayLabel} — switch sky to night mode`
+                    : `${eventContent.easterEggs.nightLabel} — switch sky to day mode`
+                }
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface)] px-3 font-display-pixel text-[9px] text-[var(--gf-ink)] hover:border-[#4AEDD9] cursor-pointer"
+              >
+                <PixelSunMoonIcon mode={theme} className="w-4 h-4" />
+                <span>
+                  {isDay
+                    ? eventContent.easterEggs.dayLabel
+                    : eventContent.easterEggs.nightLabel}
+                </span>
+              </button>
+            )}
+
+            {eventContent.easterEggs.enabled && eventContent.easterEggs.enableConsole && (
+              <button
+                type="button"
+                onClick={openConsole}
+                aria-label="Open command chat"
+                title="Open command chat (/)"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface)] px-3 font-mono text-sm font-bold text-[var(--gf-accent-cyan)] opacity-75 hover:opacity-100 cursor-pointer"
+              >
+                /
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </footer>

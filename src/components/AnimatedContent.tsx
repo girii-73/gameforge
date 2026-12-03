@@ -147,11 +147,13 @@ const AnimatedContent = ({
         from['--ac-wipe'] = 0;
         to['--ac-wipe'] = 1;
       }
-      if (stagger > 0) to.stagger = { each: stagger, from: staggerFrom };
+      if (stagger > 0) to.stagger = { each: Math.min(stagger, 0.08), from: staggerFrom };
 
       const settle = () => {
         if (scrub) return;
-        gsap.set(targets, { clearProps: mask ? 'filter,transform,maskImage,webkitMaskImage' : 'filter,transform' });
+        gsap.set(targets, {
+          clearProps: mask ? 'filter,transform,maskImage,webkitMaskImage,willChange' : 'filter,transform,willChange'
+        });
       };
 
       const disappear = () => {

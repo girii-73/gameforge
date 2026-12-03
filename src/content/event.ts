@@ -29,6 +29,7 @@ export interface SkillNode {
   id: string;
   title: string;
   xpBadge: string;
+  short: string;
   blurb: string;
   tags: string[];
   icon: "pickaxe" | "anvil" | "redstone" | "compass";
@@ -39,12 +40,14 @@ export interface RunStage {
   step: string;
   time: string;
   title: string;
+  short: string;
   summary: string;
   badge: string;
 }
 
 export interface VenueLogistic {
   title: string;
+  short: string;
   detail: string;
   icon: "ticket" | "laptop" | "bolt" | "apple";
 }
@@ -95,7 +98,7 @@ export const eventContent = {
     title: "GameForge — 2-Day In-Person Game Dev & Sprintathon",
     description:
       "GameForge is an in-person 2-day game development event at Steve Jobs Hall, Sri Sairam Engineering College. Day 1: Learn Blender & Unreal Engine systems. Day 2: 6-hour on-site Sprintathon.",
-    siteUrl: "https://gameforge-placeholder.vercel.app", // [PLACEHOLDER: Final production URL]
+    siteUrl: "https://gameforge-ssit.vercel.app",
     keywords: [
       "GameForge",
       "Game Development",
@@ -118,6 +121,78 @@ export const eventContent = {
     text: "Generating world...",
     subtext: "Loading Steve Jobs Hall chunk",
     chunkLabel: "CHUNK: STEVE JOBS HALL",
+  },
+
+  notFound: {
+    code: "404 · VOID BIOME",
+    heading: "You fell into the void. Respawn?",
+    subtext: "This world chunk does not exist or was never forged.",
+    ctaLabel: "Respawn at Home",
+  },
+
+  easterEggs: {
+    enabled: true,
+    enableMining: true,
+    enableDiamonds: true,
+    enableConsole: true,
+    enableDayNight: true,
+    enableIdleMob: true,
+    enableCredits: true,
+    // [PLACEHOLDER: Replace with your real secret reward / clue / perk message for participants who find all 7 diamonds]
+    reward:
+      "[PLACEHOLDER: Secret Treasure Room unlocked! Show this screen at the GameForge check-in desk at Steve Jobs Hall for a surprise bonus perk.]",
+    seed: "GAMEFORGE-STEVE-JOBS-HALL-2027",
+    footerHint: "Psst... try pressing /",
+    consoleTitle: "World Command Chat",
+    consolePlaceholder: "Type a command (try /help, Tab to autocomplete)...",
+    dayLabel: "DAY",
+    nightLabel: "NIGHT",
+    loaderTips: [
+      "Tip: Save your Blender file. Then save it again.",
+      "Tip: Apply scale (Ctrl+A) in Blender before exporting to Unreal.",
+      "Tip: A finished 6-hour game loop beats an unfinished open world.",
+      "Tip: Test player collisions early before the Day 2 freeze bell.",
+      "Tip: Keep one teammate dedicated to playtesting during Hour 5.",
+      "Tip: Press / on desktop or tap / in the footer for a secret console.",
+    ],
+    mobNames: ["forge-golem", "voxel-slime", "spark-beetle"],
+    treasureModal: {
+      badge: "TREASURE ROOM UNLOCKED",
+      heading: "7 / 7 Hidden Diamonds Found!",
+      creditsButton: "Open End Credits",
+      closeButton: "Return to World",
+    },
+    credits: {
+      badge: "END CREDITS",
+      heading: "GameForge End Credits",
+      subtitle: "Built for Steve Jobs Hall, Sri Sairam Engineering College",
+      lockedHeading: "Treasure Room Required",
+      lockedBody:
+        "Find all 7 hidden diamond ore blocks across the GameForge world to unlock the scrolling credits sequence.",
+      backHome: "Back to GameForge",
+      sections: [
+        {
+          role: "Event Organiser",
+          entries: ["[PLACEHOLDER: Organiser Name / Chapter / Club]"],
+        },
+        {
+          role: "On-Campus Venue",
+          entries: ["Steve Jobs Hall", "Sri Sairam Engineering College"],
+        },
+        {
+          role: "Day 1 Resource Person",
+          entries: ["[PLACEHOLDER: Speaker / Resource Person Name]"],
+        },
+        {
+          role: "Allied Guilds & Partners",
+          entries: [
+            "[PLACEHOLDER: Organising Club / Chapter]",
+            "[PLACEHOLDER: Department / Society]",
+            "[PLACEHOLDER: Community / Sponsor]",
+          ],
+        },
+      ],
+    },
   },
 
   nav: {
@@ -157,7 +232,9 @@ export const eventContent = {
     countdown: {
       label: "Countdown to Day 1 Spawn (IST)",
       timezone: "Asia/Kolkata",
-      // [PLACEHOLDER: Update to the real Day 1 start date & time in Asia/Kolkata (+05:30)]
+      // [PLACEHOLDER: Update to the real Day 1 start date & time with +05:30 offset.
+      // Set isPlaceholder: true or enter a placeholder string to hide the countdown.]
+      isPlaceholder: false,
       targetIso: "2027-02-14T09:00:00+05:30",
       units: {
         days: "DAYS",
@@ -181,8 +258,12 @@ export const eventContent = {
   worldInfo: {
     badge: "WORLD INFO",
     heading: "Enter the Forge. Build on Site.",
+    shortParagraph:
+      "Two days in person at Steve Jobs Hall, Sri Sairam Engineering College. Day 1: learn Blender 3D and Unreal systems. Day 2: build a game on site in 6 hours.",
     paragraph:
       "GameForge is a two-day, in-person game development event hosted at Steve Jobs Hall, Sri Sairam Engineering College. Day 1 walks you through how games come together using Blender for 3D modelling and Unreal Engine for interactive systems. Day 2 turns the hall into a 6-hour Sprintathon where participants build a playable game on site using everything learned on Day 1.",
+    expandLabel: "Read full brief",
+    collapseLabel: "Show less",
     stats: [
       {
         value: 2,
@@ -222,6 +303,8 @@ export const eventContent = {
       time: "TIME",
       venue: "VENUE",
       briefing: "BRIEFING",
+      tapToFlip: "Tap to flip",
+      flipBack: "Tap to return",
     },
     items: [
       {
@@ -277,6 +360,8 @@ export const eventContent = {
         id: "fundamentals",
         title: "Game Dev Fundamentals",
         xpBadge: "NODE 01 · CORE",
+        short:
+          "[PLACEHOLDER: Core game loops, player feedback, and scoping a 6-hour game.]",
         blurb:
           "[PLACEHOLDER: How core game loops, player feedback, level pacing, and scope control help you ship a complete playable build in 6 hours.]",
         tags: ["Game Loop", "Rapid Scope", "Playtesting"],
@@ -287,6 +372,8 @@ export const eventContent = {
         id: "blender",
         title: "Blender (3D Modelling)",
         xpBadge: "NODE 02 · 3D ART",
+        short:
+          "[PLACEHOLDER: Low-poly modelling, materials, and clean mesh exports for Unreal.]",
         blurb:
           "[PLACEHOLDER: Low-poly modelling, transforms, basic materials, clean pivots, and exporting game-ready 3D meshes into Unreal Engine.]",
         tags: ["3D Meshes", "Materials", "Asset Export"],
@@ -297,6 +384,8 @@ export const eventContent = {
         id: "unreal",
         title: "Unreal Engine Systems",
         xpBadge: "NODE 03 · ENGINE",
+        short:
+          "[PLACEHOLDER: Collisions, Blueprint logic, lighting, and packaging a playable build.]",
         blurb:
           "[PLACEHOLDER: Importing assets, level assembly, collisions, Blueprint gameplay logic, lighting, and packaging a playable game.]",
         tags: ["Blueprints", "Collisions", "Level Systems"],
@@ -307,6 +396,8 @@ export const eventContent = {
         id: "day2-flow",
         title: "How Day 2 Works",
         xpBadge: "NODE 04 · SPRINT",
+        short:
+          "[PLACEHOLDER: Kickoff brief, team checkpoints, submission desk, and stage demo.]",
         blurb:
           "[PLACEHOLDER: Sprintathon kickoff format, team checkpoints, packaging checklist, submission desk rules, and on-stage demo flow.]",
         tags: ["6-Hour Clock", "Submission", "Stage Demo"],
@@ -328,6 +419,7 @@ export const eventContent = {
         step: "01",
         time: "[PLACEHOLDER: Hour 0:00 · Morning]",
         title: "Kickoff & Brief",
+        short: "[PLACEHOLDER: Hall check-in, theme reveal, and squad setup.]",
         summary:
           "[PLACEHOLDER: On-site check-in at Steve Jobs Hall, Sprintathon brief & constraints reveal, team confirmation, and workspace setup.]",
         badge: "PHASE 1",
@@ -336,6 +428,7 @@ export const eventContent = {
         step: "02",
         time: "[PLACEHOLDER: Hours 0:30 – 5:30]",
         title: "Build Phase",
+        short: "[PLACEHOLDER: 5+ hours crafting in Blender & Unreal with mentor help.]",
         summary:
           "[PLACEHOLDER: 5+ hours of live modelling in Blender and wiring gameplay systems in Unreal Engine with on-floor mentor guidance.]",
         badge: "PHASE 2",
@@ -344,6 +437,7 @@ export const eventContent = {
         step: "03",
         time: "[PLACEHOLDER: Hours 5:30 – 6:00]",
         title: "Submission",
+        short: "[PLACEHOLDER: Playtest, package build, and hand in before freeze.]",
         summary:
           "[PLACEHOLDER: Final bug sweep, packaging your playable build, and submitting your entry before the 6-hour timer locks.]",
         badge: "PHASE 3",
@@ -352,6 +446,7 @@ export const eventContent = {
         step: "04",
         time: "[PLACEHOLDER: Post-Submission]",
         title: "On-Stage Showcase & Judging",
+        short: "[PLACEHOLDER: Live on-stage demos at Steve Jobs Hall for judges.]",
         summary:
           "[PLACEHOLDER: Live on-stage demos at Steve Jobs Hall where teams present their playable games to judges and fellow participants.]",
         badge: "PHASE 4",
@@ -376,24 +471,28 @@ export const eventContent = {
     logistics: [
       {
         title: "On-Site Check-In",
+        short: "[PLACEHOLDER: 08:30 AM IST. Carry college ID & pass.]",
         detail:
           "[PLACEHOLDER: Reporting time 08:30 AM IST. Bring valid student ID and registration confirmation.]",
         icon: "ticket",
       },
       {
         title: "Laptops & Software",
+        short: "[PLACEHOLDER: Laptop with Blender & Unreal pre-installed.]",
         detail:
           "[PLACEHOLDER: Bring your laptop with Blender & Unreal Engine installed (or verify hall workstation rules).]",
         icon: "laptop",
       },
       {
         title: "Power & Campus Wi-Fi",
+        short: "[PLACEHOLDER: Power sockets & campus Wi-Fi at the hall desk.]",
         detail:
           "[PLACEHOLDER: Power sockets and on-campus Wi-Fi access credentials shared at the hall desk.]",
         icon: "bolt",
       },
       {
         title: "Meals & Breaks",
+        short: "[PLACEHOLDER: Refreshments & water stations on site.]",
         detail:
           "[PLACEHOLDER: Refreshments / lunch arrangement and hydration points inside the campus.]",
         icon: "apple",
@@ -464,6 +563,8 @@ export const eventContent = {
     name: "[PLACEHOLDER: Speaker / Resource Person Name]",
     role: "[PLACEHOLDER: Game Developer & 3D / Unreal Educator]",
     affiliation: "[PLACEHOLDER: Studio / Organisation / Title]",
+    shortBio:
+      "[PLACEHOLDER: Day 1 resource person guiding Blender 3D workflows and Unreal Engine gameplay systems.]",
     bio: "[PLACEHOLDER: Add a concise bio covering the resource person's game development projects, Blender 3D asset expertise, Unreal Engine systems experience, and mentorship background.]",
     // [PLACEHOLDER: Drop a portrait file at /public/images/mentor.jpg and set "/images/mentor.jpg" here]
     photoUrl: "",

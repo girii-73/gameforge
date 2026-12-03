@@ -76,6 +76,7 @@ export interface RotatingTextProps
   mainClassName?: string;
   splitLevelClassName?: string;
   elementLevelClassName?: string;
+  hideSrText?: boolean;
 }
 
 interface EffectPreset {
@@ -171,6 +172,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>((props, ref)
     mainClassName,
     splitLevelClassName,
     elementLevelClassName,
+    hideSrText = false,
     style,
     ...rest
   } = props;
@@ -381,7 +383,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>((props, ref)
         layout={!highlight}
         transition={transition ?? LAYOUT_SPRING}
       >
-        <span className="sr-only">{texts[activeIndex]}</span>
+        {!hideSrText && <span className="sr-only">{texts[activeIndex]}</span>}
         {highlight ? (
           <span ref={contentRef} className="flex shrink-0 whitespace-pre">
             {presence}

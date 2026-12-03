@@ -35,6 +35,7 @@ interface DecryptedTextProps extends HTMLMotionProps<'span'> {
   loop?: boolean;
   loopDelay?: number;
   hoverRadius?: number;
+  hideSrText?: boolean;
 }
 
 interface Frame {
@@ -134,6 +135,7 @@ export default function DecryptedText({
   loop = false,
   loopDelay = 2000,
   hoverRadius = 0,
+  hideSrText = false,
   ...props
 }: DecryptedTextProps) {
   const chars = useMemo(() => Array.from(String(text ?? '')), [text]);
@@ -599,7 +601,7 @@ export default function DecryptedText({
       {...animateProps}
       {...props}
     >
-      <span className="sr-only">{chars.join('')}</span>
+      {!hideSrText && <span className="sr-only">{chars.join('')}</span>}
 
       <span aria-hidden="true">
         {groups.map(group =>

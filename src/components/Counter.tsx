@@ -33,6 +33,7 @@ export interface CounterProps {
   padding?: number;
   tabular?: boolean;
   digitStyle?: CSSProperties;
+  hideSrText?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -225,6 +226,7 @@ function Counter({
   padding = 0,
   tabular = true,
   digitStyle,
+  hideSrText = false,
   className = '',
   style
 }: CounterProps) {
@@ -571,11 +573,13 @@ function Counter({
         } as CSSProperties
       }
     >
-      <span className={SR}>
-        {prefix}
-        {label}
-        {suffix}
-      </span>
+      {!hideSrText && (
+        <span className={SR}>
+          {prefix}
+          {label}
+          {suffix}
+        </span>
+      )}
       <span ref={rowRef} className={ROW} aria-hidden="true">
         {affix(prefix)}
         {list.map(slot =>

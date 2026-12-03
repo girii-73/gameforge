@@ -1,24 +1,28 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import ClickSpark from "@/components/ClickSpark";
-import TargetCursor from "@/components/TargetCursor";
 import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
 import { soundEngine } from "@/lib/sound";
 
+const TargetCursor = dynamic(() => import("@/components/TargetCursor"), {
+  ssr: false,
+});
+
 export function GlobalEffectsShell({ children }: { children: ReactNode }) {
-  const { isFinePointerDesktop, reducedMotion } = useDeviceCapabilities();
+  const { isFinePointerDesktop, isMobileViewport, reducedMotion } = useDeviceCapabilities();
 
   return (
     <ClickSpark
       shape="square"
       sparkColor={["#5DAE3B", "#7A4B2A", "#FCDB05"]}
-      sparkSize={10}
-      sparkWidth={4}
-      sparkRadius={34}
-      sparkCount={10}
+      sparkSize={isMobileViewport ? 7 : 10}
+      sparkWidth={isMobileViewport ? 3 : 4}
+      sparkRadius={isMobileViewport ? 24 : 34}
+      sparkCount={isMobileViewport ? 6 : 10}
       gravity={1.1}
-      duration={460}
+      duration={400}
       disabled={reducedMotion}
       className="min-h-screen w-full"
     >

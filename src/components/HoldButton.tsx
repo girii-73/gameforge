@@ -280,22 +280,33 @@ const HoldButton: React.FC<HoldButtonProps> = ({
   }, []);
 
   const direction: HoldButtonDirection = fillDirection === 'up' ? 'up' : 'right';
+  const activeAccessibleLabel =
+    phase === 'done'
+      ? typeof doneLabel === 'string'
+        ? doneLabel
+        : undefined
+      : typeof children === 'string'
+        ? children
+        : undefined;
+
   const labels = (
     <>
       <span
         className={`${LABEL_SPAN} group-data-[phase=done]:opacity-0 group-data-[phase=done]:blur-[2px]`}
-        aria-hidden={phase === 'done'}
+        aria-hidden="true"
       >
         {icon ? <span className="inline-flex flex-none [&>svg]:block">{icon}</span> : null}
         {children}
       </span>
-      <span
-        className={`${LABEL_SPAN} opacity-0 blur-[2px] group-data-[phase=done]:opacity-100 group-data-[phase=done]:blur-0`}
-        aria-hidden={phase !== 'done'}
-      >
-        {doneIcon ? <span className="inline-flex flex-none [&>svg]:block">{doneIcon}</span> : null}
-        {doneLabel}
-      </span>
+      {phase !== 'idle' && (
+        <span
+          className={`${LABEL_SPAN} opacity-0 blur-[2px] group-data-[phase=done]:opacity-100 group-data-[phase=done]:blur-0`}
+          aria-hidden="true"
+        >
+          {doneIcon ? <span className="inline-flex flex-none [&>svg]:block">{doneIcon}</span> : null}
+          {doneLabel}
+        </span>
+      )}
     </>
   );
 
@@ -323,6 +334,7 @@ const HoldButton: React.FC<HoldButtonProps> = ({
       data-input={input ?? undefined}
       data-direction={direction}
       data-glow={glow ? 'true' : undefined}
+      aria-label={activeAccessibleLabel}
       aria-describedby={hintId}
       style={cssVars}
       onPointerDown={handlePointerDown}
@@ -336,11 +348,16 @@ const HoldButton: React.FC<HoldButtonProps> = ({
       onContextMenu={e => e.preventDefault()}
     >
       <style>{STYLE}</style>
+      {!activeAccessibleLabel && (
+        <span className="sr-only">{phase === 'done' ? doneLabel : children}</span>
+      )}
       <span
         className="hb-pulse pointer-events-none absolute inset-0 z-0 opacity-0 [border-radius:var(--hb-radius)] group-data-[glow=true]:group-data-[phase=done]:[animation:hb-pulse_600ms_var(--hb-ease-out)_forwards]"
         aria-hidden="true"
       />
-      <span className="hb-label relative z-[2] grid place-items-center">{labels}</span>
+      <span className="hb-label relative z-[2] grid place-items-center" aria-hidden="true">
+        {labels}
+      </span>
       <span
         className="pointer-events-none absolute inset-0 z-[3] [clip-path:inset(0_round_var(--hb-radius))]"
         aria-hidden="true"

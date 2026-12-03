@@ -423,7 +423,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         </div>
 
         <header
-          className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between px-4 py-3 bg-[#0E1220]/95 border-b-2 border-[#090C16] pointer-events-auto z-20"
+          className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between px-4 py-1.5 bg-[#0E1220]/95 border-b-2 border-[#090C16] pointer-events-auto z-20"
           aria-label="Main navigation header"
         >
           <div className="sm-logo flex items-center select-none pointer-events-auto" aria-label="Logo">
@@ -443,7 +443,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
           <button
             ref={toggleBtnRef}
-            className={`sm-toggle relative inline-flex items-center gap-2 bg-[#1C243C] border-2 border-[#090C16] px-3 py-2 cursor-pointer font-sub-pixel text-sm uppercase tracking-wider leading-none overflow-visible pointer-events-auto ${
+            className={`sm-toggle relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 bg-[#1C243C] border-2 border-[#090C16] px-3.5 py-2 cursor-pointer font-sub-pixel text-sm uppercase tracking-wider leading-none overflow-visible pointer-events-auto ${
               open ? 'text-[#FCDB05]' : 'text-[#F4F7FF]'
             }`}
             aria-label={open ? 'Close menu' : 'Open menu'}

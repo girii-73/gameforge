@@ -24,7 +24,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(eventContent.meta.siteUrl),
+  metadataBase: new URL("https://gameforge-ssit.vercel.app"),
   title: eventContent.meta.title,
   description: eventContent.meta.description,
   keywords: [...eventContent.meta.keywords],
@@ -43,16 +43,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0E1220",
-  colorScheme: "dark",
+  colorScheme: "dark light",
+  viewportFit: "cover",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="night"
       className={`${pressStart2P.variable} ${pixelifySans.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0E1220] text-[#F4F7FF] selection:bg-[#4AEDD9] selection:text-[#090C16]">
+      <body className="min-h-full flex flex-col bg-[var(--gf-bg)] text-[var(--gf-ink)] selection:bg-[#4AEDD9] selection:text-[#090C16]">
         {children}
       </body>
     </html>

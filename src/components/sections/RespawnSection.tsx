@@ -17,27 +17,27 @@ export function RespawnSection() {
   return (
     <section
       id="respawn"
-      className="relative bg-[#111626] px-4 py-20 sm:px-6 sm:py-28"
+      className="relative bg-[var(--gf-bg-alt)] px-4 py-16 sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-3xl text-center">
         <span className="inline-block border-2 border-[#090C16] bg-[#5DAE3B] px-3 py-1 font-display-pixel text-[10px] text-[#090C16] shadow-[3px_3px_0_#090C16]">
           {eventContent.respawn.badge}
         </span>
 
-        <h2 className="mt-5 font-display-pixel text-xl sm:text-3xl text-[#F4F7FF] leading-relaxed">
+        <h2 className="mt-5 font-display-pixel text-[clamp(1.1rem,4.2vw,1.85rem)] text-[var(--gf-ink)] leading-snug">
           {eventContent.respawn.heading}
         </h2>
 
-        <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#B8C3DC]">
+        <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--gf-ink-muted)]">
           {eventContent.respawn.subheading}
         </p>
 
-        <div className="mt-9 flex flex-col items-center gap-5">
+        <div className="mt-8 flex flex-col items-center gap-4">
           <div className="gf-voxel-scope">
             <HoldButton
               size="lg"
               radius={0}
-              holdTime={1100}
+              holdTime={1050}
               fillDirection="right"
               wave={false}
               backgroundColor="#1C243C"
@@ -47,7 +47,7 @@ export function RespawnSection() {
               doneLabel={eventContent.respawn.completedLabel}
               onHold={handleComplete}
               resetAfter={2500}
-              className="border-2 border-[#090C16] font-sub-pixel text-base sm:text-lg font-bold uppercase tracking-wider shadow-[4px_4px_0_#090C16] px-8 py-4 cursor-pointer"
+              className="min-h-[52px] border-2 border-[#090C16] font-sub-pixel text-base sm:text-lg font-bold uppercase tracking-wider shadow-[4px_4px_0_#090C16] px-7 py-3.5 cursor-pointer"
             >
               {launched ? eventContent.respawn.completedLabel : eventContent.respawn.holdLabel}
             </HoldButton>
@@ -57,7 +57,7 @@ export function RespawnSection() {
             href={eventContent.respawn.registrationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-sub-pixel text-sm sm:text-base font-semibold text-[#4AEDD9] underline underline-offset-4 hover:text-[#FCDB05] transition-colors"
+            className="inline-flex min-h-[44px] items-center font-sub-pixel text-base font-semibold text-[var(--gf-accent-cyan)] underline underline-offset-4 hover:text-[var(--gf-accent-gold)] transition-colors"
           >
             {eventContent.respawn.fallbackLabel}
           </a>

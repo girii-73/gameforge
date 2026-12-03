@@ -11,6 +11,7 @@ export function WorldLoader() {
   const [visible, setVisible] = useState(false);
   const [fading, setFading] = useState(false);
   const [filled, setFilled] = useState(0);
+  const [tip, setTip] = useState<string>(eventContent.easterEggs.loaderTips[0]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,15 +30,17 @@ export function WorldLoader() {
     let fadeTimer = 0;
 
     raf = requestAnimationFrame(() => {
+      const tips = eventContent.easterEggs.loaderTips;
+      setTip(tips[Math.floor(Math.random() * tips.length)] ?? tips[0]);
       setVisible(true);
       try {
         sessionStorage.setItem(STORAGE_KEY, "1");
       } catch {
-        // Ignore storage errors in private contexts
+        // Ignore storage errors
       }
 
       const start = performance.now();
-      const duration = 1150;
+      const duration = 1100;
 
       const tick = (now: number) => {
         const progress = Math.min(1, (now - start) / duration);
@@ -46,7 +49,7 @@ export function WorldLoader() {
           raf = requestAnimationFrame(tick);
         } else {
           setFading(true);
-          fadeTimer = window.setTimeout(() => setVisible(false), 260);
+          fadeTimer = window.setTimeout(() => setVisible(false), 200);
         }
       };
 
@@ -66,32 +69,27 @@ export function WorldLoader() {
       role="status"
       aria-live="polite"
       aria-label={eventContent.loader.text}
-      className={`fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#0E1220] px-6 transition-opacity duration-250 ${
-        fading ? "opacity-0 pointer-events-none" : "opacity-100"
+      className={`pointer-events-none fixed top-14 lg:top-24 left-1/2 -translate-x-1/2 z-[90] w-[min(92vw,420px)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+        fading ? "opacity-0 -translate-y-2" : "opacity-100 translate-y-0"
       }`}
     >
-      <div className="pixel-panel w-full max-w-md p-6 text-center">
-        <div className="mb-4 flex items-center justify-center gap-3">
-          <PixelGrassBlock className="w-8 h-8 animate-voxel-bob" />
-          <span className="font-display-pixel text-sm sm:text-base text-[#FCDB05]">
-            {eventContent.brand.wordmark}
+      <div className="pixel-panel w-full p-4 sm:p-5 text-center bg-[#151B2E]/95 shadow-[6px_6px_0_#090C16]">
+        <div className="mb-2.5 flex items-center justify-center gap-2.5">
+          <PixelGrassBlock className="w-6 h-6" />
+          <span className="font-display-pixel text-xs text-[#FCDB05]">
+            {eventContent.loader.text}
           </span>
         </div>
 
-        <p className="font-sub-pixel text-lg font-bold text-[#F4F7FF] mb-1">
-          {eventContent.loader.text}
-        </p>
-        <p className="text-xs text-[#B8C3DC] mb-5">{eventContent.loader.subtext}</p>
-
         {/* Segmented pixel progress bar */}
         <div
-          className="grid grid-cols-12 gap-1 p-1.5 bg-[#090C16] border-2 border-[#4B4E5C]"
+          className="grid grid-cols-12 gap-1 p-1 bg-[#090C16] border-2 border-[#4B4E5C]"
           aria-hidden="true"
         >
           {Array.from({ length: TOTAL_SEGMENTS }).map((_, index) => (
             <div
               key={index}
-              className={`h-4 transition-colors duration-75 ${
+              className={`h-3 ${
                 index < filled
                   ? "bg-[#5DAE3B] shadow-[inset_0_2px_0_#77D952,inset_0_-2px_0_#3F7E24]"
                   : "bg-[#151B2E]"
@@ -100,9 +98,15 @@ export function WorldLoader() {
           ))}
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-xs font-sub-pixel text-[#4AEDD9]">
+        <p className="mt-2.5 text-xs leading-relaxed text-[#4AEDD9] font-sub-pixel">
+          {tip}
+        </p>
+
+        <div className="mt-1.5 flex items-center justify-between text-[11px] font-sub-pixel text-[#B8C3DC]">
           <span>{eventContent.loader.chunkLabel}</span>
-          <span>{Math.min(100, Math.round((filled / TOTAL_SEGMENTS) * 100))}%</span>
+          <span className="tabular-nums">
+            {Math.min(100, Math.round((filled / TOTAL_SEGMENTS) * 100))}%
+          </span>
         </div>
       </div>
     </div>

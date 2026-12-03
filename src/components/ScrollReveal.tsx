@@ -232,7 +232,17 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
         const play = () => {
           if (played) return;
           played = true;
-          gsap.to(state, { p: 1, duration: total(), ease: 'none', onUpdate: render });
+          gsap.to(state, {
+            p: 1,
+            duration: total(),
+            ease: 'none',
+            onUpdate: render,
+            onComplete: () => {
+              pieces.forEach(piece => {
+                piece.style.willChange = '';
+              });
+            }
+          });
           if (baseRotation) gsap.to(el, { rotate: 0, duration: Math.min(total(), 1.4), ease: 'power3.out' });
         };
         const startAt = () => {

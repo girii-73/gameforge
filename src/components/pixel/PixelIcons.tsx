@@ -195,19 +195,15 @@ export function PixelAvatarPortrait({ className = "w-full h-full" }: IconProps) 
       aria-label="16-bit pixel mentor avatar placeholder"
     >
       <rect width="24" height="24" fill="#151B2E" />
-      {/* Subtle voxel grid */}
       <rect x="2" y="2" width="2" height="2" fill="#1C243C" />
       <rect x="20" y="3" width="2" height="2" fill="#1C243C" />
       <rect x="3" y="19" width="2" height="2" fill="#1C243C" />
-      {/* Hair / cap */}
       <rect x="7" y="4" width="10" height="3" fill="#303B5E" />
       <rect x="6" y="6" width="12" height="2" fill="#4AEDD9" />
-      {/* Head */}
       <rect x="7" y="8" width="10" height="7" fill="#E3B18A" />
       <rect x="8" y="10" width="2" height="2" fill="#090C16" />
       <rect x="14" y="10" width="2" height="2" fill="#090C16" />
       <rect x="10" y="13" width="4" height="1" fill="#9E6A4C" />
-      {/* Hoodie */}
       <rect x="5" y="15" width="14" height="9" fill="#5DAE3B" />
       <rect x="9" y="15" width="6" height="9" fill="#3F7E24" />
       <rect x="11" y="17" width="2" height="2" fill="#FCDB05" />
@@ -215,8 +211,92 @@ export function PixelAvatarPortrait({ className = "w-full h-full" }: IconProps) 
   );
 }
 
-export function BiomeDivider() {
-  return <div className="biome-divider" aria-hidden="true" />;
+export function PixelDiamondOre({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect width="16" height="16" fill="#090C16" />
+      <rect x="1" y="1" width="14" height="14" fill="#5D6478" />
+      <rect x="2" y="2" width="12" height="12" fill="#70778E" />
+      <rect x="3" y="3" width="3" height="2" fill="#4AEDD9" />
+      <rect x="4" y="3" width="1" height="1" fill="#C4FFF7" />
+      <rect x="9" y="4" width="3" height="3" fill="#4AEDD9" />
+      <rect x="10" y="5" width="1" height="1" fill="#C4FFF7" />
+      <rect x="3" y="9" width="4" height="3" fill="#1EA697" />
+      <rect x="4" y="9" width="2" height="2" fill="#4AEDD9" />
+      <rect x="10" y="10" width="2" height="3" fill="#4AEDD9" />
+    </svg>
+  );
+}
+
+export function PixelSunMoonIcon({
+  mode,
+  className = "w-4 h-4",
+}: {
+  mode: "day" | "night";
+  className?: string;
+}) {
+  if (mode === "day") {
+    return (
+      <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+        <rect x="5" y="5" width="6" height="6" fill="#FCDB05" />
+        <rect x="7" y="1" width="2" height="2" fill="#F97316" />
+        <rect x="7" y="13" width="2" height="2" fill="#F97316" />
+        <rect x="1" y="7" width="2" height="2" fill="#F97316" />
+        <rect x="13" y="7" width="2" height="2" fill="#F97316" />
+        <rect x="3" y="3" width="2" height="2" fill="#FCDB05" />
+        <rect x="11" y="3" width="2" height="2" fill="#FCDB05" />
+        <rect x="3" y="11" width="2" height="2" fill="#FCDB05" />
+        <rect x="11" y="11" width="2" height="2" fill="#FCDB05" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="5" y="2" width="5" height="2" fill="#4AEDD9" />
+      <rect x="3" y="4" width="4" height="8" fill="#4AEDD9" />
+      <rect x="5" y="12" width="6" height="2" fill="#4AEDD9" />
+      <rect x="7" y="4" width="3" height="2" fill="#C4FFF7" />
+      <rect x="11" y="5" width="2" height="2" fill="#FCDB05" />
+    </svg>
+  );
+}
+
+/**
+ * Original GameForge blocky creature ("Forge Golem" / "Spark Beetle") — completely original sprite.
+ */
+export function PixelForgeMob({
+  variant = "forge-golem",
+  className = "w-10 h-10",
+}: {
+  variant?: string;
+  className?: string;
+}) {
+  const isBeetle = variant.includes("beetle");
+  const isSlime = variant.includes("slime");
+  const body = isBeetle ? "#F97316" : isSlime ? "#5DAE3B" : "#4AEDD9";
+  const accent = isBeetle ? "#FCDB05" : isSlime ? "#77D952" : "#FCDB05";
+  const dark = isBeetle ? "#882319" : isSlime ? "#3F7E24" : "#1EA697";
+
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      {/* Antenna / crown */}
+      <rect x="4" y="1" width="2" height="2" fill={accent} />
+      <rect x="10" y="1" width="2" height="2" fill={accent} />
+      {/* Body block */}
+      <rect x="3" y="3" width="10" height="9" fill="#090C16" />
+      <rect x="4" y="4" width="8" height="7" fill={body} />
+      <rect x="4" y="9" width="8" height="2" fill={dark} />
+      {/* Expressive visor eyes */}
+      <rect x="5" y="6" width="2" height="2" fill="#090C16" />
+      <rect x="9" y="6" width="2" height="2" fill="#090C16" />
+      <rect x="7" y="8" width="2" height="1" fill={accent} />
+      {/* Tiny voxel feet */}
+      <rect x="4" y="12" width="3" height="3" fill="#090C16" />
+      <rect x="9" y="12" width="3" height="3" fill="#090C16" />
+      <rect x="5" y="12" width="1" height="2" fill={accent} />
+      <rect x="10" y="12" width="1" height="2" fill={accent} />
+    </svg>
+  );
 }
 
 export function IsometricVoxelBlock({
