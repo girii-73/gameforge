@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+:root {
+  /* Core GameForge Voxel Palette */
+  --gf-navy: #0e1220;
+  --gf-navy-deep: #090c16;
+  --gf-surface: #151b2e;
+  --gf-surface-elevated: #1c243c;
+  --gf-slot-bg: #111626;
+
+  --gf-grass: #5dae3b;
+  --gf-grass-light: #77d952;
+  --gf-grass-dark: #3f7e24;
+  --gf-dirt: #7a4b2a;
+  --gf-dirt-dark: #57331a;
+  --gf-dirt-light: #96613b;
+  --gf-stone: #8b8b8b;
+  --gf-stone-dark: #4b4e5c;
+  --gf-stone-light: #c4c8d4;
+  --gf-diamond: #4aedd9;
+  --gf-diamond-dark: #1ea697;
+  --gf-gold: #fcdb05;
+  --gf-gold-dark: #b38f00;
+  --gf-redstone: #c0392b;
+  --gf-redstone-dark: #882319;
+  --gf-lava: #f97316;
+  --gf-lava-dark: #b84a08;
+
+  --gf-ink: #f4f7ff;
+  --gf-ink-muted: #b8c3dc;
+  --gf-ink-dark: #090d18;
+
+  --background: var(--gf-navy);
+  --foreground: var(--gf-ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gf-navy: var(--gf-navy);
+  --color-gf-surface: var(--gf-surface);
+  --color-gf-grass: var(--gf-grass);
+  --color-gf-dirt: var(--gf-dirt);
+  --color-gf-stone: var(--gf-stone);
+  --color-gf-diamond: var(--gf-diamond);
+  --color-gf-gold: var(--gf-gold);
+  --color-gf-redstone: var(--gf-redstone);
+  --color-gf-lava: var(--gf-lava);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: var(--font-pixelify), monospace;
+  --font-display: var(--font-press-start), monospace;
+}
+
+/* Base rules: hard edges, dark night-sky canvas, crisp pixel rendering */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--gf-navy);
+  color: var(--gf-ink);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--gf-navy);
+  color: var(--gf-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  border-radius: 0;
+}
+
+/* Hard-edge voxel overrides for React Bits components */
+.gf-voxel-scope,
+.gf-voxel-scope *,
+.gf-voxel-scope *::before,
+.gf-voxel-scope *::after {
+  border-radius: 0 !important;
+}
+
+/* Pixel-art rendering helper */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Display typography helpers */
+.font-display-pixel {
+  font-family: var(--font-press-start), monospace;
+  letter-spacing: 0.04em;
+}
+
+.font-sub-pixel {
+  font-family: var(--font-pixelify), monospace;
+}
+
+/* Accessible hard-edge focus ring */
+:focus-visible {
+  outline: 3px solid var(--gf-gold);
+  outline-offset: 3px;
+  border-radius: 0 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * Bevelled Voxel Block Buttons & Panels (4px stepped borders + 4px press shift)
+ * --------------------------------------------------------------------------- */
+.pixel-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0;
+  border: 2px solid #090c16;
+  font-family: var(--font-pixelify), monospace;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2), filter 120ms ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+.pixel-btn-grass {
+  background-color: var(--gf-grass);
+  color: var(--gf-ink-dark);
+  box-shadow:
+    inset 4px 4px 0 0 var(--gf-grass-light),
+    inset -4px -4px 0 0 var(--gf-grass-dark),
+    0 4px 0 0 #090c16;
+}
+
+.pixel-btn-grass:hover {
+  filter: brightness(1.07);
+}
+
+.pixel-btn-grass:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 4px 4px 0 0 var(--gf-grass-dark),
+    inset -4px -4px 0 0 var(--gf-grass-light),
+    0 0 0 0 #090c16;
+}
+
+.pixel-btn-stone {
+  background-color: #27304d;
+  color: var(--gf-ink);
+  box-shadow:
+    inset 4px 4px 0 0 #424f78,
+    inset -4px -4px 0 0 #151a2c,
+    0 4px 0 0 #090c16;
+}
+
+.pixel-btn-stone:hover {
+  background-color: #303b5e;
+}
+
+.pixel-btn-stone:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 4px 4px 0 0 #151a2c,
+    inset -4px -4px 0 0 #424f78,
+    0 0 0 0 #090c16;
+}
+
+.pixel-btn-gold {
+  background-color: var(--gf-gold);
+  color: var(--gf-ink-dark);
+  box-shadow:
+    inset 4px 4px 0 0 #fff078,
+    inset -4px -4px 0 0 var(--gf-gold-dark),
+    0 4px 0 0 #090c16;
+}
+
+.pixel-btn-gold:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 4px 4px 0 0 var(--gf-gold-dark),
+    inset -4px -4px 0 0 #fff078,
+    0 0 0 0 #090c16;
+}
+
+.pixel-btn-diamond {
+  background-color: var(--gf-diamond);
+  color: var(--gf-ink-dark);
+  box-shadow:
+    inset 4px 4px 0 0 #a9fff5,
+    inset -4px -4px 0 0 var(--gf-diamond-dark),
+    0 4px 0 0 #090c16;
+}
+
+.pixel-btn-diamond:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 4px 4px 0 0 var(--gf-diamond-dark),
+    inset -4px -4px 0 0 #a9fff5,
+    0 0 0 0 #090c16;
+}
+
+.pixel-panel {
+  background-color: var(--gf-surface);
+  border: 2px solid #090c16;
+  border-radius: 0;
+  box-shadow:
+    inset 4px 4px 0 0 #263152,
+    inset -4px -4px 0 0 #0b0f1b,
+    4px 4px 0 0 #090c16;
+}
+
+.pixel-slot {
+  background-color: var(--gf-slot-bg);
+  border: 2px solid #090c16;
+  border-radius: 0;
+  box-shadow:
+    inset 4px 4px 0 0 #080b14,
+    inset -4px -4px 0 0 #2a3454;
+}
+
+/* ---------------------------------------------------------------------------
+ * Section Dividers: Pixel Grass-Top Edge + Dirt Strip Underneath
+ * --------------------------------------------------------------------------- */
+.biome-divider {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  overflow: hidden;
+  border-top: 2px solid #090c16;
+  border-bottom: 2px solid #090c16;
+  background-color: var(--gf-dirt);
+  background-image:
+    linear-gradient(90deg, var(--gf-dirt-dark) 25%, transparent 25%),
+    linear-gradient(90deg, transparent 50%, var(--gf-dirt-light) 50%, var(--gf-dirt-light) 75%, transparent 75%);
+  background-size: 32px 12px;
+  background-position: 0 14px, 16px 18px;
+  image-rendering: pixelated;
+}
+
+.biome-divider::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12px;
+  background-color: var(--gf-grass);
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--gf-grass-light) 0 12.5%,
+      var(--gf-grass) 12.5% 37.5%,
+      var(--gf-grass-dark) 37.5% 50%,
+      var(--gf-grass) 50% 75%,
+      var(--gf-grass-light) 75% 87.5%,
+      var(--gf-grass-dark) 87.5% 100%
+    );
+  background-size: 64px 8px;
+  background-repeat: repeat-x;
+  box-shadow: 0 4px 0 0 var(--gf-grass-dark);
+}
+
+.biome-divider::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--gf-grass) 0 8px,
+      transparent 8px 20px,
+      var(--gf-grass-dark) 20px 28px,
+      transparent 28px 44px
+    );
+  background-size: 44px 6px;
+}
+
+/* Static CSS Pixel Pattern Fallback (used on mobile, low-power, reduced-motion) */
+.pixel-dither-fallback {
+  background-color: var(--gf-navy);
+  background-image:
+    radial-gradient(rgba(93, 174, 59, 0.28) 2px, transparent 2px),
+    radial-gradient(rgba(74, 237, 217, 0.14) 2px, transparent 2px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Floating isometric voxel animation */
+@keyframes voxel-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-voxel-bob {
+  animation: voxel-bob 5.2s ease-in-out infinite;
+}
+
+.animate-voxel-bob-slow {
+  animation: voxel-bob 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-voxel-bob,
+  .animate-voxel-bob-slow {
+    animation: none !important;
+  }
+}

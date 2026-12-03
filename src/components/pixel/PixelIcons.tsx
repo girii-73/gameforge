@@ -1,0 +1,253 @@
+import type { CSSProperties } from "react";
+
+interface IconProps {
+  className?: string;
+}
+
+export function PixelGrassBlock({ className = "w-7 h-7" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={`pixelated shrink-0 ${className}`}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <rect x="1" y="1" width="14" height="4" fill="#5DAE3B" />
+      <rect x="2" y="1" width="4" height="1" fill="#77D952" />
+      <rect x="1" y="5" width="3" height="2" fill="#5DAE3B" />
+      <rect x="6" y="5" width="3" height="3" fill="#5DAE3B" />
+      <rect x="11" y="5" width="4" height="2" fill="#5DAE3B" />
+      <rect x="1" y="6" width="14" height="9" fill="#7A4B2A" />
+      <rect x="1" y="5" width="3" height="2" fill="#5DAE3B" />
+      <rect x="6" y="5" width="3" height="3" fill="#5DAE3B" />
+      <rect x="11" y="5" width="4" height="2" fill="#5DAE3B" />
+      <rect x="3" y="10" width="2" height="2" fill="#57331A" />
+      <rect x="10" y="9" width="2" height="2" fill="#96613B" />
+      <rect x="7" y="9" width="2" height="2" fill="#4AEDD9" />
+      <rect x="0" y="0" width="16" height="1" fill="#090C16" />
+      <rect x="0" y="15" width="16" height="1" fill="#090C16" />
+      <rect x="0" y="1" width="1" height="14" fill="#090C16" />
+      <rect x="15" y="1" width="1" height="14" fill="#090C16" />
+    </svg>
+  );
+}
+
+export function PixelPickaxeIcon({ className = "w-8 h-8" }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="4" y="2" width="8" height="2" fill="#4AEDD9" />
+      <rect x="3" y="3" width="2" height="2" fill="#4AEDD9" />
+      <rect x="11" y="3" width="2" height="2" fill="#1EA697" />
+      <rect x="7" y="4" width="2" height="2" fill="#FCDB05" />
+      <rect x="6" y="6" width="2" height="2" fill="#7A4B2A" />
+      <rect x="5" y="8" width="2" height="2" fill="#7A4B2A" />
+      <rect x="4" y="10" width="2" height="2" fill="#96613B" />
+      <rect x="3" y="12" width="2" height="2" fill="#7A4B2A" />
+    </svg>
+  );
+}
+
+export function PixelAnvilIcon({ className = "w-8 h-8" }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="3" width="12" height="3" fill="#F97316" />
+      <rect x="3" y="4" width="10" height="1" fill="#FCDB05" />
+      <rect x="5" y="6" width="6" height="3" fill="#8B8B8B" />
+      <rect x="6" y="9" width="4" height="2" fill="#4B4E5C" />
+      <rect x="3" y="11" width="10" height="3" fill="#8B8B8B" />
+      <rect x="4" y="12" width="8" height="1" fill="#C4C8D4" />
+    </svg>
+  );
+}
+
+export function PixelRedstoneIcon({ className = "w-8 h-8" }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="6" y="2" width="4" height="4" fill="#C0392B" />
+      <rect x="7" y="3" width="2" height="2" fill="#FCDB05" />
+      <rect x="5" y="3" width="1" height="2" fill="#F97316" />
+      <rect x="10" y="3" width="1" height="2" fill="#F97316" />
+      <rect x="7" y="6" width="2" height="8" fill="#7A4B2A" />
+      <rect x="5" y="12" width="6" height="2" fill="#4AEDD9" />
+    </svg>
+  );
+}
+
+export function PixelCompassIcon({ className = "w-8 h-8" }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="5" y="1" width="6" height="2" fill="#8B8B8B" />
+      <rect x="5" y="13" width="6" height="2" fill="#8B8B8B" />
+      <rect x="1" y="5" width="2" height="6" fill="#8B8B8B" />
+      <rect x="13" y="5" width="2" height="6" fill="#8B8B8B" />
+      <rect x="3" y="3" width="2" height="2" fill="#C4C8D4" />
+      <rect x="11" y="3" width="2" height="2" fill="#C4C8D4" />
+      <rect x="3" y="11" width="2" height="2" fill="#4B4E5C" />
+      <rect x="11" y="11" width="2" height="2" fill="#4B4E5C" />
+      <rect x="3" y="5" width="10" height="6" fill="#151B2E" />
+      <rect x="5" y="3" width="6" height="10" fill="#151B2E" />
+      <rect x="8" y="4" width="2" height="4" fill="#C0392B" />
+      <rect x="6" y="8" width="2" height="4" fill="#4AEDD9" />
+      <rect x="7" y="7" width="2" height="2" fill="#FCDB05" />
+    </svg>
+  );
+}
+
+export function PixelSkillIcon({
+  icon,
+  className = "w-8 h-8",
+}: {
+  icon: "pickaxe" | "anvil" | "redstone" | "compass";
+  className?: string;
+}) {
+  switch (icon) {
+    case "pickaxe":
+      return <PixelPickaxeIcon className={className} />;
+    case "anvil":
+      return <PixelAnvilIcon className={className} />;
+    case "redstone":
+      return <PixelRedstoneIcon className={className} />;
+    case "compass":
+      return <PixelCompassIcon className={className} />;
+  }
+}
+
+export function PixelChestIcon({
+  accent,
+  className = "w-12 h-12",
+}: {
+  accent: "gold" | "diamond" | "grass";
+  className?: string;
+}) {
+  const trim = accent === "gold" ? "#FCDB05" : accent === "diamond" ? "#4AEDD9" : "#5DAE3B";
+  const lid = accent === "gold" ? "#8E572E" : accent === "diamond" ? "#2E466E" : "#3A5A32";
+  const body = accent === "gold" ? "#7A4B2A" : accent === "diamond" ? "#213252" : "#2B4326";
+
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="2" width="14" height="12" fill="#090C16" />
+      <rect x="2" y="3" width="12" height="4" fill={lid} />
+      <rect x="2" y="7" width="12" height="1" fill={trim} />
+      <rect x="2" y="8" width="12" height="5" fill={body} />
+      <rect x="7" y="6" width="2" height="4" fill="#FCDB05" />
+      <rect x="2" y="3" width="12" height="1" fill={trim} />
+    </svg>
+  );
+}
+
+export function PixelVenueIcon({
+  icon,
+  className = "w-7 h-7",
+}: {
+  icon: "ticket" | "laptop" | "bolt" | "apple";
+  className?: string;
+}) {
+  if (icon === "ticket") {
+    return (
+      <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+        <rect x="2" y="4" width="12" height="8" fill="#FCDB05" />
+        <rect x="2" y="7" width="1" height="2" fill="#0E1220" />
+        <rect x="13" y="7" width="1" height="2" fill="#0E1220" />
+        <rect x="5" y="6" width="6" height="1" fill="#090C16" />
+        <rect x="5" y="9" width="4" height="1" fill="#090C16" />
+      </svg>
+    );
+  }
+  if (icon === "laptop") {
+    return (
+      <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+        <rect x="3" y="3" width="10" height="7" fill="#8B8B8B" />
+        <rect x="4" y="4" width="8" height="5" fill="#4AEDD9" />
+        <rect x="1" y="10" width="14" height="3" fill="#4B4E5C" />
+        <rect x="6" y="11" width="4" height="1" fill="#C4C8D4" />
+      </svg>
+    );
+  }
+  if (icon === "bolt") {
+    return (
+      <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+        <rect x="8" y="1" width="4" height="3" fill="#FCDB05" />
+        <rect x="6" y="4" width="4" height="3" fill="#FCDB05" />
+        <rect x="4" y="7" width="7" height="2" fill="#F97316" />
+        <rect x="6" y="9" width="4" height="3" fill="#FCDB05" />
+        <rect x="4" y="12" width="4" height="3" fill="#FCDB05" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="7" y="2" width="2" height="2" fill="#7A4B2A" />
+      <rect x="9" y="2" width="2" height="2" fill="#5DAE3B" />
+      <rect x="4" y="4" width="8" height="9" fill="#C0392B" />
+      <rect x="5" y="5" width="2" height="3" fill="#F97316" />
+      <rect x="5" y="13" width="6" height="1" fill="#882319" />
+    </svg>
+  );
+}
+
+export function PixelAvatarPortrait({ className = "w-full h-full" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={`pixelated ${className}`}
+      shapeRendering="crispEdges"
+      role="img"
+      aria-label="16-bit pixel mentor avatar placeholder"
+    >
+      <rect width="24" height="24" fill="#151B2E" />
+      {/* Subtle voxel grid */}
+      <rect x="2" y="2" width="2" height="2" fill="#1C243C" />
+      <rect x="20" y="3" width="2" height="2" fill="#1C243C" />
+      <rect x="3" y="19" width="2" height="2" fill="#1C243C" />
+      {/* Hair / cap */}
+      <rect x="7" y="4" width="10" height="3" fill="#303B5E" />
+      <rect x="6" y="6" width="12" height="2" fill="#4AEDD9" />
+      {/* Head */}
+      <rect x="7" y="8" width="10" height="7" fill="#E3B18A" />
+      <rect x="8" y="10" width="2" height="2" fill="#090C16" />
+      <rect x="14" y="10" width="2" height="2" fill="#090C16" />
+      <rect x="10" y="13" width="4" height="1" fill="#9E6A4C" />
+      {/* Hoodie */}
+      <rect x="5" y="15" width="14" height="9" fill="#5DAE3B" />
+      <rect x="9" y="15" width="6" height="9" fill="#3F7E24" />
+      <rect x="11" y="17" width="2" height="2" fill="#FCDB05" />
+    </svg>
+  );
+}
+
+export function BiomeDivider() {
+  return <div className="biome-divider" aria-hidden="true" />;
+}
+
+export function IsometricVoxelBlock({
+  topColor = "#5DAE3B",
+  leftColor = "#7A4B2A",
+  rightColor = "#57331A",
+  size = 44,
+  className = "",
+  style,
+}: {
+  topColor?: string;
+  leftColor?: string;
+  rightColor?: string;
+  size?: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <div
+      className={`pointer-events-none select-none ${className}`}
+      style={{ width: size, height: size, ...style }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 32 32" className="w-full h-full pixelated" shapeRendering="crispEdges">
+        {/* Top face */}
+        <polygon points="16,2 30,9 16,16 2,9" fill={topColor} stroke="#090C16" strokeWidth="1.5" />
+        {/* Left face */}
+        <polygon points="2,9 16,16 16,30 2,23" fill={leftColor} stroke="#090C16" strokeWidth="1.5" />
+        {/* Right face */}
+        <polygon points="30,9 16,16 16,30 30,23" fill={rightColor} stroke="#090C16" strokeWidth="1.5" />
+      </svg>
+    </div>
+  );
+}

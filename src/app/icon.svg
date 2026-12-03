@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Sky backdrop -->
+  <rect width="16" height="16" fill="#0E1220" />
+  <!-- Top grass cap -->
+  <rect x="1" y="2" width="14" height="3" fill="#5DAE3B" />
+  <rect x="2" y="2" width="4" height="1" fill="#77D952" />
+  <rect x="9" y="3" width="3" height="1" fill="#468A2A" />
+  <!-- Hanging grass pixels -->
+  <rect x="1" y="5" width="3" height="2" fill="#5DAE3B" />
+  <rect x="4" y="5" width="2" height="1" fill="#5DAE3B" />
+  <rect x="6" y="5" width="3" height="3" fill="#5DAE3B" />
+  <rect x="10" y="5" width="2" height="2" fill="#5DAE3B" />
+  <rect x="13" y="5" width="2" height="2" fill="#5DAE3B" />
+  <!-- Dirt body -->
+  <rect x="1" y="6" width="14" height="8" fill="#7A4B2A" />
+  <rect x="1" y="5" width="14" height="1" fill="#5C361C" />
+  <!-- Re-draw hanging grass over dirt top -->
+  <rect x="1" y="5" width="3" height="2" fill="#5DAE3B" />
+  <rect x="6" y="5" width="3" height="3" fill="#5DAE3B" />
+  <rect x="10" y="5" width="2" height="2" fill="#5DAE3B" />
+  <rect x="13" y="5" width="2" height="2" fill="#5DAE3B" />
+  <!-- Dirt texture pixels -->
+  <rect x="3" y="9" width="2" height="2" fill="#5C361C" />
+  <rect x="7" y="11" width="2" height="2" fill="#5C361C" />
+  <rect x="11" y="8" width="2" height="2" fill="#98633B" />
+  <rect x="4" y="12" width="2" height="1" fill="#98633B" />
+  <rect x="12" y="12" width="2" height="2" fill="#5C361C" />
+  <!-- Diamond spark core -->
+  <rect x="7" y="8" width="2" height="2" fill="#4AEDD9" />
+  <!-- Pixel border -->
+  <rect x="0" y="1" width="16" height="1" fill="#090C16" />
+  <rect x="0" y="14" width="16" height="1" fill="#090C16" />
+  <rect x="0" y="2" width="1" height="12" fill="#090C16" />
+  <rect x="15" y="2" width="1" height="12" fill="#090C16" />
+</svg>
