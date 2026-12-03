@@ -1178,6 +1178,7 @@ const MagicBento = ({
     const resizeObserver = new ResizeObserver(() => {
       const s = settingsRef.current;
       const width = root.clientWidth;
+      if (width <= 0) return;
       const cell = (count: number) => (width - s.gap * (count - 1)) / count;
       const next = cell(s.columns) >= MIN_CELL ? s.columns : s.columns >= 2 && cell(2) >= MIN_PAIR ? 2 : 1;
       setCols(next);

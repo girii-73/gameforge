@@ -2,6 +2,7 @@
 
 import React, {
   Children,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -24,8 +25,10 @@ const RISE_MASK = 'inset(-1em -1em -0.15em -1em)';
 type RevealSplit = 'words' | 'chars' | 'lines';
 type RevealEffect = 'fade' | 'rise' | 'flip' | 'scale';
 type RevealMode = 'scrub' | 'enter';
+type RevealTag = 'p' | 'h2' | 'h3' | 'div' | 'span';
 
 interface ScrollRevealProps {
+  as?: RevealTag;
   children: ReactNode;
   scrollContainerRef?: RefObject<HTMLElement | null>;
   enableBlur?: boolean;
@@ -102,11 +105,12 @@ const paintPiece = (piece: HTMLElement, t: number, look: RevealLook) => {
 };
 
 const ScrollReveal: React.FC<ScrollRevealProps> = ({
+  as = 'p',
   children,
   scrollContainerRef,
   enableBlur = true,
-  baseOpacity = 0.1,
-  baseRotation = 3,
+  baseOpacity = 0.25,
+  baseRotation = 0,
   blurStrength = 4,
   baseOffset = 0,
   stagger = 0.05,
@@ -118,11 +122,14 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   highlightColor = '',
   containerClassName = '',
   textClassName = '',
-  rotationEnd = 'bottom bottom',
-  wordAnimationEnd = 'bottom bottom'
+  rotationEnd = 'bottom 78%',
+  wordAnimationEnd = 'bottom 78%'
 }) => {
-  const containerRef = useRef<HTMLHeadingElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
+  const assignContainerRef = useCallback((node: HTMLElement | null) => {
+    containerRef.current = node;
+  }, []);
 
   const text = useMemo(() => {
     const parts = Children.toArray(children);
@@ -345,16 +352,18 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
     wordAnimationEnd
   ]);
 
+  const Tag = as;
+
   return (
-    <h2 ref={containerRef} className={`my-5 ${containerClassName}`} aria-label={text ?? undefined}>
+    <Tag ref={assignContainerRef} className={containerClassName} aria-label={text ?? undefined}>
       <span
         ref={textRef}
-        className={`block text-[clamp(1.6rem,4vw,3rem)] leading-[1.5] font-semibold ${textClassName}`}
+        className={`block ${textClassName}`.trim()}
         aria-hidden={text === null ? undefined : true}
       >
         {splitText ?? children}
       </span>
-    </h2>
+    </Tag>
   );
 };
 

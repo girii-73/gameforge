@@ -16,10 +16,10 @@ export function QuestsSection() {
   return (
     <section
       id="quests"
-      className="relative bg-[var(--gf-bg-alt)] px-4 py-14 sm:px-6 sm:py-24"
+      className="relative bg-[var(--gf-bg-alt)] px-4 py-14 sm:px-6 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 text-center">
+        <div className="mb-8 text-center">
           <span className="inline-block border-2 border-[#090C16] bg-[#5DAE3B] px-3 py-1 font-display-pixel text-[10px] text-[#090C16] shadow-[3px_3px_0_#090C16]">
             {eventContent.quests.badge}
           </span>
@@ -149,7 +149,7 @@ export function QuestsSection() {
                       setFlipped((prev) => ({ ...prev, [quest.id]: next }))
                     }
                     aspectRatio="0%"
-                    className="w-full h-[460px] sm:h-[420px] !rounded-none cursor-pointer"
+                    className="w-full h-[460px] sm:h-[400px] !rounded-none cursor-pointer"
                   />
 
                   <button

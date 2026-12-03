@@ -121,10 +121,10 @@ export function SkillTreeSection() {
   return (
     <section
       id="skill-tree"
-      className="relative bg-[var(--gf-bg)] px-4 py-14 sm:px-6 sm:py-24"
+      className="relative bg-[var(--gf-bg)] px-4 py-14 sm:px-6 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 text-center">
+        <div className="mb-8 text-center">
           <span className="inline-block border-2 border-[#090C16] bg-[#FCDB05] px-3 py-1 font-display-pixel text-[10px] text-[#090C16] shadow-[3px_3px_0_#090C16]">
             {eventContent.skillTree.badge}
           </span>
@@ -170,7 +170,7 @@ export function SkillTreeSection() {
               <MagicBento
                 items={items}
                 columns={2}
-                rowHeight={290}
+                rowHeight={256}
                 gap={16}
                 radius={0}
                 theme="dark"
