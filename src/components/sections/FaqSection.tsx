@@ -25,7 +25,7 @@ export function FaqSection() {
           <h2 className="mt-4 font-display-pixel text-[clamp(1rem,4vw,1.5rem)] text-[var(--gf-ink)] leading-snug">
             {eventContent.faq.heading}
           </h2>
-          <p className="mt-2 font-sub-pixel text-base sm:text-lg text-[var(--gf-ink-muted)]">
+          <p className="mt-2 font-sans text-base sm:text-lg text-[var(--gf-ink-muted)]">
             {eventContent.faq.subheading}
           </p>
         </div>
@@ -51,7 +51,7 @@ export function FaqSection() {
                       <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border-2 border-[#090C16] bg-[#1C243C] font-display-pixel text-[10px] text-[#FCDB05]">
                         {item.slot}
                       </span>
-                      <span className="font-sub-pixel text-base sm:text-lg font-bold text-[var(--gf-ink)]">
+                      <span className="font-sans text-base sm:text-lg font-bold text-[var(--gf-ink)]">
                         {item.question}
                       </span>
                     </span>

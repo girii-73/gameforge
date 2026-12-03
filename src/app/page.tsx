@@ -72,12 +72,8 @@ export default function HomePage() {
           <BiomeDivider />
           <RespawnSection />
 
-          {eventContent.partners.showPartners && (
-            <>
-              <BiomeDivider />
-              <PartnersSection />
-            </>
-          )}
+          <BiomeDivider />
+          <PartnersSection />
         </main>
 
         <FooterSection />

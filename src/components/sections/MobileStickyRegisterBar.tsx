@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useGameWorld } from "@/components/gamification/GameWorldContext";
 import { eventContent } from "@/content/event";
 
 export function MobileStickyRegisterBar() {
+  const { openTermsModal } = useGameWorld();
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -28,14 +30,13 @@ export function MobileStickyRegisterBar() {
           : "translate-y-0 opacity-100"
       }`}
     >
-      <a
-        href={eventContent.nav.cta.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pixel-btn pixel-btn-grass w-full py-2.5 text-sm"
+      <button
+        type="button"
+        onClick={() => openTermsModal(false)}
+        className="pixel-btn pixel-btn-grass min-h-[44px] w-full py-2.5 text-sm whitespace-nowrap"
       >
-        {eventContent.nav.cta.label} · {eventContent.hero.locationLine.split(",")[0]}
-      </a>
+        {eventContent.nav.cta.label}
+      </button>
     </div>
   );
 }

@@ -16,12 +16,17 @@ const MobileStickyRegisterBar = dynamic(
     ),
   { ssr: false }
 );
+const TermsModal = dynamic(
+  () => import("@/components/ui/TermsModal").then((m) => m.TermsModal),
+  { ssr: false }
+);
 
 export function ClientOverlays() {
   return (
     <>
       <MobileStickyRegisterBar />
       <HotbarAndEggsOverlay />
+      <TermsModal />
     </>
   );
 }

@@ -98,7 +98,7 @@ export function WorldLoader() {
           ))}
         </div>
 
-        <p className="mt-2.5 text-xs leading-relaxed text-[#4AEDD9] font-sub-pixel">
+        <p className="mt-2.5 text-xs leading-relaxed text-[#4AEDD9] font-sans">
           {tip}
         </p>
 

@@ -2,6 +2,7 @@
 
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { PixelSocialIcon } from '@/components/pixel/PixelIcons';
 
 export interface StaggeredMenuItem {
   label: string;
@@ -10,6 +11,7 @@ export interface StaggeredMenuItem {
 }
 export interface StaggeredMenuSocialItem {
   label: string;
+  icon: 'instagram' | 'linkedin';
   link: string;
 }
 export interface StaggeredMenuProps {
@@ -22,7 +24,7 @@ export interface StaggeredMenuProps {
   className?: string;
   logoUrl?: string;
   logo?: React.ReactNode;
-  cta?: { label: string; href: string };
+  cta?: { label: string; href?: string; onClick?: () => void };
   menuButtonColor?: string;
   openMenuButtonColor?: string;
   accentColor?: string;
@@ -423,7 +425,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         </div>
 
         <header
-          className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between px-4 py-1.5 bg-[#0E1220]/95 border-b-2 border-[#090C16] pointer-events-auto z-20"
+          className="staggered-menu-header absolute top-[46px] left-0 w-full flex items-center justify-between gap-2 px-4 py-1.5 bg-[#0E1220]/95 border-b-2 border-[#090C16] pointer-events-auto z-20"
           aria-label="Main navigation header"
         >
           <div className="sm-logo flex items-center select-none pointer-events-auto" aria-label="Logo">
@@ -527,22 +529,36 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
             {cta && (
               <div className="pt-4">
-                <a
-                  href={cta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabIndex={open ? 0 : -1}
-                  onClick={() => closeMenu()}
-                  className="pixel-btn pixel-btn-grass w-full py-3 px-4 text-base"
-                >
-                  {cta.label}
-                </a>
+                {cta.onClick ? (
+                  <button
+                    type="button"
+                    tabIndex={open ? 0 : -1}
+                    onClick={() => {
+                      closeMenu();
+                      cta.onClick?.();
+                    }}
+                    className="pixel-btn pixel-btn-grass w-full py-3 px-4 text-base"
+                  >
+                    {cta.label}
+                  </button>
+                ) : (
+                  <a
+                    href={cta.href || '#hero'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={open ? 0 : -1}
+                    onClick={() => closeMenu()}
+                    className="pixel-btn pixel-btn-grass w-full py-3 px-4 text-base"
+                  >
+                    {cta.label}
+                  </a>
+                )}
               </div>
             )}
 
             {displaySocials && socialItems && socialItems.length > 0 && (
               <div className="sm-socials mt-auto pt-6 flex flex-col gap-3 border-t-2 border-[#1C243C]" aria-label="Social links">
-                <h3 className="sm-socials-title m-0 text-xs font-sub-pixel uppercase tracking-widest [color:var(--sm-accent,#5DAE3B)]">Links</h3>
+                <h3 className="sm-socials-title m-0 text-xs font-sub-pixel uppercase tracking-widest [color:var(--sm-accent,#5DAE3B)]">Official Links</h3>
                 <ul
                   className="sm-socials-list list-none m-0 p-0 flex flex-row items-center gap-4 flex-wrap"
                   role="list"
@@ -554,9 +570,10 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         tabIndex={open ? 0 : -1}
-                        className="sm-socials-link text-sm font-medium text-[#B8C3DC] no-underline relative inline-block py-1 transition-[color,opacity] duration-300 ease-linear"
+                        className="sm-socials-link text-sm font-medium text-[#B8C3DC] no-underline relative inline-flex min-h-[44px] items-center gap-2 py-1 transition-[color,opacity] duration-300 ease-linear"
                       >
-                        {s.label}
+                        <PixelSocialIcon icon={s.icon} className="w-4 h-4" />
+                        <span>{s.label}</span>
                       </a>
                     </li>
                   ))}
@@ -569,7 +586,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
       <style>{`
 .sm-scope .staggered-menu-wrapper { position: relative; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
-.sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; pointer-events: none; z-index: 20; }
+.sm-scope .staggered-menu-header { position: absolute; top: 46px; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1rem; pointer-events: none; z-index: 20; }
 .sm-scope .staggered-menu-header > * { pointer-events: auto; }
 .sm-scope .sm-logo { display: flex; align-items: center; user-select: none; }
 .sm-scope .sm-logo-img { display: block; height: 28px; width: auto; object-fit: contain; }

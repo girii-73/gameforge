@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { useGameWorld } from "@/components/gamification/GameWorldContext";
-import { PixelGrassBlock, PixelSunMoonIcon } from "@/components/pixel/PixelIcons";
+import {
+  PixelGrassBlock,
+  PixelSocialIcon,
+  PixelSunMoonIcon,
+} from "@/components/pixel/PixelIcons";
 import { eventContent } from "@/content/event";
 
 export function FooterSection() {
-  const { theme, toggleTheme, openConsole, foundDiamonds, registerLogoTap } = useGameWorld();
+  const { theme, toggleTheme, openConsole, openTermsModal, foundDiamonds, registerLogoTap } =
+    useGameWorld();
   const isDay = theme === "day";
 
   return (
@@ -43,12 +48,16 @@ export function FooterSection() {
               </p>
               <p className="mt-1 text-[var(--gf-ink)]">{eventContent.footer.venue}</p>
             </div>
-            <div>
-              <p className="font-display-pixel text-[9px] text-[var(--gf-accent-cyan)]">
-                {eventContent.footer.contactLabel}
-              </p>
-              <p className="mt-1 text-[var(--gf-ink-muted)]">{eventContent.footer.email}</p>
-            </div>
+            {eventContent.footer.contact.visible && eventContent.footer.contact.value && (
+              <div>
+                <p className="font-display-pixel text-[9px] text-[var(--gf-accent-cyan)]">
+                  {eventContent.footer.contact.label}
+                </p>
+                <p className="mt-1 text-[var(--gf-ink-muted)]">
+                  {eventContent.footer.contact.value}
+                </p>
+              </div>
+            )}
           </div>
 
           <div>
@@ -62,19 +71,30 @@ export function FooterSection() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center font-sub-pixel text-base font-semibold text-[var(--gf-ink)] hover:text-[var(--gf-accent-gold)] underline underline-offset-4 transition-colors"
+                    className="inline-flex min-h-[44px] items-center gap-2.5 font-sub-pixel text-base font-semibold text-[var(--gf-ink)] hover:text-[var(--gf-accent-gold)] underline underline-offset-4 transition-colors"
                   >
-                    {link.label}
+                    <PixelSocialIcon icon={link.icon} className="w-5 h-5" />
+                    <span>{link.label}</span>
                   </a>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openTermsModal(true)}
+                  className="inline-flex min-h-[44px] items-center font-sub-pixel text-base font-semibold text-[var(--gf-accent-cyan)] hover:text-[var(--gf-accent-gold)] underline underline-offset-4 transition-colors cursor-pointer"
+                >
+                  {eventContent.terms.footerLinkLabel}
+                </button>
+              </li>
             </ul>
           </div>
         </div>
 
-        {/* Footer controls + faint easter egg discoverability */}
+        {/* Footer controls + final authority + faint easter egg hint */}
         <div className="mt-8 border-t-2 border-[var(--gf-border-subtle)] pt-6 flex flex-wrap items-center justify-between gap-4">
           <div className="text-sm text-[var(--gf-ink-muted)] space-y-1">
+            <p>{eventContent.footer.finalAuthorityLine}</p>
             <p>{eventContent.footer.disclaimer}</p>
             {eventContent.easterEggs.enabled && eventContent.easterEggs.enableConsole && (
               <p className="text-xs opacity-60 font-mono">
@@ -84,14 +104,16 @@ export function FooterSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {eventContent.easterEggs.enabled && eventContent.easterEggs.enableCredits && foundDiamonds.length >= 7 && (
-              <Link
-                href="/credits"
-                className="inline-flex min-h-[44px] items-center border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface)] px-3 font-sub-pixel text-xs font-bold text-[var(--gf-accent-cyan)]"
-              >
-                {eventContent.easterEggs.credits.badge}
-              </Link>
-            )}
+            {eventContent.easterEggs.enabled &&
+              eventContent.easterEggs.enableCredits &&
+              foundDiamonds.length >= 7 && (
+                <Link
+                  href="/credits"
+                  className="inline-flex min-h-[44px] items-center border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface)] px-3 font-sub-pixel text-xs font-bold text-[var(--gf-accent-cyan)]"
+                >
+                  {eventContent.easterEggs.credits.badge}
+                </Link>
+              )}
 
             {eventContent.easterEggs.enabled && eventContent.easterEggs.enableDayNight && (
               <button
@@ -106,9 +128,7 @@ export function FooterSection() {
               >
                 <PixelSunMoonIcon mode={theme} className="w-4 h-4" />
                 <span>
-                  {isDay
-                    ? eventContent.easterEggs.dayLabel
-                    : eventContent.easterEggs.nightLabel}
+                  {isDay ? eventContent.easterEggs.dayLabel : eventContent.easterEggs.nightLabel}
                 </span>
               </button>
             )}

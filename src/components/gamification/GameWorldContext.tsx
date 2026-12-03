@@ -64,6 +64,9 @@ interface GameWorldContextValue {
   hasCollectedAny: boolean;
   treasureOpen: boolean;
   consoleOpen: boolean;
+  termsOpen: boolean;
+  termsViewOnly: boolean;
+  termsSession: number;
   toast: ToastItem | null;
   activeMob: ActiveMob | null;
   confettiSignal: number;
@@ -75,6 +78,8 @@ interface GameWorldContextValue {
   closeConsole: () => void;
   openTreasure: () => void;
   closeTreasure: () => void;
+  openTermsModal: (viewOnly?: boolean) => void;
+  closeTermsModal: () => void;
   collectBlock: (kind: "grass" | "dirt") => void;
   collectDiamond: (id: string) => boolean;
   giveBonusItem: (kind: "diamond" | "grass" | "dirt") => void;
@@ -93,6 +98,11 @@ export function GameWorldProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PersistedState>(DEFAULT_PERSISTED);
   const [treasureOpen, setTreasureOpen] = useState(false);
   const [consoleOpen, setConsoleOpen] = useState(false);
+  const [termsState, setTermsState] = useState<{ open: boolean; viewOnly: boolean; session: number }>({
+    open: false,
+    viewOnly: false,
+    session: 0,
+  });
   const [toast, setToast] = useState<ToastItem | null>(null);
   const [activeMob, setActiveMob] = useState<ActiveMob | null>(null);
   const [confettiSignal, setConfettiSignal] = useState(0);
@@ -101,6 +111,7 @@ export function GameWorldProvider({ children }: { children: ReactNode }) {
   const toastTimerRef = useRef<number>(0);
   const logoTapRef = useRef<{ count: number; lastAt: number }>({ count: 0, lastAt: 0 });
   const hydratedRef = useRef(false);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   // Hydrate persisted state safely from localStorage
   useEffect(() => {
@@ -390,6 +401,44 @@ export function GameWorldProvider({ children }: { children: ReactNode }) {
     };
   }, [reducedMotion, summonMob]);
 
+  const openTermsModal = useCallback((viewOnly = false) => {
+    if (document.activeElement instanceof HTMLElement) {
+      prevFocusRef.current = document.activeElement;
+    }
+    setConsoleOpen(false);
+    setTermsState((prev) => ({
+      open: true,
+      viewOnly,
+      session: prev.session + 1,
+    }));
+  }, []);
+
+  const closeTermsModal = useCallback(() => {
+    setTermsState((prev) => (prev.open ? { ...prev, open: false } : prev));
+    const restore = prevFocusRef.current;
+    prevFocusRef.current = null;
+    if (restore) {
+      requestAnimationFrame(() => restore.focus());
+    }
+  }, []);
+
+  // Stop Lenis and lock page scroll while Terms & Conditions modal is open
+  useEffect(() => {
+    if (!termsState.open) return;
+
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    lenisRef.current?.stop();
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      lenisRef.current?.start();
+    };
+  }, [termsState.open]);
+
   // Global "/" shortcut to open command console
   useEffect(() => {
     if (!eventContent.easterEggs.enabled || !eventContent.easterEggs.enableConsole) return;
@@ -402,17 +451,18 @@ export function GameWorldProvider({ children }: { children: ReactNode }) {
           target.isContentEditable);
       if (isInput) return;
 
-      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !termsState.open) {
         e.preventDefault();
         setConsoleOpen(true);
       } else if (e.key === "Escape") {
         setConsoleOpen(false);
         setTreasureOpen(false);
+        if (termsState.open) closeTermsModal();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [closeTermsModal, termsState.open]);
 
   useEffect(() => {
     return () => window.clearTimeout(toastTimerRef.current);
@@ -436,6 +486,9 @@ export function GameWorldProvider({ children }: { children: ReactNode }) {
         hasCollectedAny,
         treasureOpen,
         consoleOpen,
+        termsOpen: termsState.open,
+        termsViewOnly: termsState.viewOnly,
+        termsSession: termsState.session,
         toast,
         activeMob,
         confettiSignal,
@@ -447,6 +500,8 @@ export function GameWorldProvider({ children }: { children: ReactNode }) {
         closeConsole: () => setConsoleOpen(false),
         openTreasure: () => setTreasureOpen(true),
         closeTreasure: () => setTreasureOpen(false),
+        openTermsModal,
+        closeTermsModal,
         collectBlock,
         collectDiamond,
         giveBonusItem,

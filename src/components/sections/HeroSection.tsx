@@ -32,8 +32,7 @@ type CountdownState =
 const STRICT_IST_ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?\+05:30$/;
 const PLACEHOLDER_ISO_RE = /placeholder|tbd|yyyy|xxxx/i;
 
-function getKolkataTargetMs(iso: string, isPlaceholder?: boolean): number | null {
-  if (isPlaceholder) return null;
+function getKolkataTargetMs(iso: string): number | null {
   const trimmed = iso.trim();
   if (!trimmed || PLACEHOLDER_ISO_RE.test(trimmed) || !STRICT_IST_ISO_RE.test(trimmed)) {
     return null;
@@ -56,12 +55,9 @@ function computeCountdown(targetMs: number): CountdownState {
 }
 
 export function HeroSection() {
-  const { theme, registerLogoTap, scrollToTarget } = useGameWorld();
+  const { theme, registerLogoTap, scrollToTarget, openTermsModal } = useGameWorld();
   const { allowWebGL, isMobileViewport, reducedMotion } = useDeviceCapabilities();
-  const targetMs = getKolkataTargetMs(
-    eventContent.hero.countdown.targetIso,
-    eventContent.hero.countdown.isPlaceholder
-  );
+  const targetMs = getKolkataTargetMs(eventContent.hero.countdown.targetIso);
   const [countdown, setCountdown] = useState<CountdownState>(() =>
     targetMs === null ? { status: "hidden" } : { status: "loading" }
   );
@@ -106,7 +102,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[var(--gf-bg)] px-4 pt-24 pb-16 sm:px-6 lg:pt-32"
+      className="relative isolate flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[var(--gf-bg)] px-4 pt-28 pb-20 sm:px-6 sm:pt-24 sm:pb-12 lg:pt-28"
     >
       {/* Background: WebGL PixelBlast on desktop, static CSS pixel pattern on mobile/low-power/reduced-motion */}
       <div className="pointer-events-none absolute inset-0 -z-20">
@@ -212,9 +208,9 @@ export function HeroSection() {
             </span>
           </h1>
 
-          {/* Tilted yellow splash text beside logo on desktop, tidy badge below on mobile */}
-          <div className="mt-3 sm:mt-0 sm:absolute sm:-right-8 sm:-top-5 lg:-right-28 lg:-top-6 sm:rotate-[-8deg] z-10 pointer-events-none">
-            <div className="inline-block border-2 border-[#090C16] bg-[#151B2E] px-2.5 py-1 shadow-[3px_3px_0_#090C16]">
+          {/* Tilted yellow splash text beside top-right of logo on desktop, tidy badge below on mobile */}
+          <div className="mt-3 sm:mt-0 sm:w-max sm:whitespace-nowrap sm:absolute sm:-right-4 sm:-top-11 md:-right-12 md:-top-11 lg:-right-32 lg:-top-11 xl:-right-44 xl:-top-11 sm:rotate-[-8deg] z-10 pointer-events-none">
+            <div className="inline-block whitespace-nowrap border-2 border-[#090C16] bg-[#151B2E] px-2.5 py-1 shadow-[3px_3px_0_#090C16]">
               <span className="sr-only">{eventContent.hero.splashTexts[0]}</span>
               <span aria-hidden="true">
                 <RotatingText
@@ -231,14 +227,20 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Location line */}
-        <p className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 border-b-2 border-[#5DAE3B] pb-1 font-sub-pixel text-base font-semibold text-[var(--gf-ink)]">
-          <span className="inline-block h-2.5 w-2.5 bg-[#5DAE3B]" aria-hidden="true" />
-          <span>{eventContent.hero.locationLine}</span>
-        </p>
+        {/* Organiser & location lines */}
+        <div className="mt-4 flex w-full flex-col items-center justify-center gap-2.5 text-center">
+          <p className="font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-medium tracking-[0.02em] text-[var(--gf-accent-gold)]">
+            {eventContent.hero.organiserLine}
+          </p>
+
+          <p className="mx-auto inline-flex w-fit max-w-full items-center justify-center gap-2 border-b-2 border-[#5DAE3B] pb-1 font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-semibold tracking-[0.02em] text-[var(--gf-ink)]">
+            <span className="inline-block h-2.5 w-2.5 shrink-0 bg-[#5DAE3B]" aria-hidden="true" />
+            <span>{eventContent.hero.heroLocation}</span>
+          </p>
+        </div>
 
         {/* Typing Subheadline — fixed height container kills CLS completely */}
-        <div className="mt-4 flex min-h-[4.25rem] sm:min-h-[2.75rem] w-full items-center justify-center font-sub-pixel text-xl sm:text-2xl md:text-3xl font-bold text-[var(--gf-accent-cyan)]">
+        <div className="mt-4 flex min-h-[3.75rem] sm:min-h-[2.5rem] w-full items-center justify-center font-sub-pixel text-xl sm:text-2xl md:text-3xl font-bold text-[var(--gf-accent-cyan)]">
           <TextType
             text={[...eventContent.hero.typingLines]}
             typingSpeed={55}
@@ -263,7 +265,7 @@ export function HeroSection() {
           <div className="mt-6 w-full max-w-xl">
             <p
               aria-hidden="true"
-              className="mb-2.5 font-sub-pixel text-xs uppercase tracking-widest text-[var(--gf-ink-muted)]"
+              className="mb-2.5 font-sans text-xs font-semibold uppercase tracking-widest text-[var(--gf-ink-muted)]"
             >
               {eventContent.hero.countdown.label}
             </p>
@@ -298,13 +300,12 @@ export function HeroSection() {
         )}
 
         {/* Hero CTAs */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
           <div className="gf-voxel-scope">
             <StarBorder
-              as="a"
-              href={eventContent.hero.primaryCta.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              as="button"
+              type="button"
+              onClick={() => openTermsModal(false)}
               color="#FCDB05"
               trailColor="#5DAE3B"
               backgroundColor="#5DAE3B"
@@ -330,6 +331,11 @@ export function HeroSection() {
             {eventContent.hero.secondaryCta.label}
           </a>
         </div>
+
+        {/* Eligibility note */}
+        <p className="mt-3.5 font-sans text-xs sm:text-sm font-medium text-[var(--gf-ink-muted)]">
+          {eventContent.hero.eligibilityLine}
+        </p>
       </div>
 
       {/* Hidden Diamond Ore #1 */}

@@ -50,7 +50,7 @@ export default function CreditsPage() {
               <h1 className="font-display-pixel text-[clamp(1.1rem,4vw,1.75rem)] leading-relaxed text-[#FCDB05]">
                 {eventContent.easterEggs.credits.heading}
               </h1>
-              <p className="mt-2 font-sub-pixel text-base sm:text-lg text-[#B8C3DC]">
+              <p className="mt-2 font-sans text-base sm:text-lg text-[#B8C3DC]">
                 {eventContent.easterEggs.credits.subtitle}
               </p>
             </div>

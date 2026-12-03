@@ -131,7 +131,7 @@ export function SkillTreeSection() {
           <h2 className="mt-4 font-display-pixel text-[clamp(1rem,4vw,1.5rem)] text-[var(--gf-ink)] leading-snug">
             {eventContent.skillTree.heading}
           </h2>
-          <p className="mt-2 font-sub-pixel text-base sm:text-lg text-[var(--gf-ink-muted)]">
+          <p className="mt-2 font-sans text-base sm:text-lg text-[var(--gf-ink-muted)]">
             {eventContent.skillTree.subheading}
           </p>
         </div>

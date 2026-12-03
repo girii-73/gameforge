@@ -2,22 +2,24 @@
 
 import { useState } from "react";
 import HoldButton from "@/components/HoldButton";
+import { useGameWorld } from "@/components/gamification/GameWorldContext";
 import { eventContent } from "@/content/event";
 import { soundEngine } from "@/lib/sound";
 
 export function RespawnSection() {
+  const { openTermsModal } = useGameWorld();
   const [launched, setLaunched] = useState(false);
 
   const handleComplete = () => {
     setLaunched(true);
     soundEngine.playAchievement();
-    window.open(eventContent.respawn.registrationUrl, "_blank", "noopener,noreferrer");
+    openTermsModal(false);
   };
 
   return (
     <section
       id="respawn"
-      className="relative bg-[var(--gf-bg-alt)] px-4 py-16 sm:px-6 sm:py-28"
+      className="relative bg-[var(--gf-bg-alt)] px-4 py-16 sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-3xl text-center">
         <span className="inline-block border-2 border-[#090C16] bg-[#5DAE3B] px-3 py-1 font-display-pixel text-[10px] text-[#090C16] shadow-[3px_3px_0_#090C16]">
@@ -53,14 +55,13 @@ export function RespawnSection() {
             </HoldButton>
           </div>
 
-          <a
-            href={eventContent.respawn.registrationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center font-sub-pixel text-base font-semibold text-[var(--gf-accent-cyan)] underline underline-offset-4 hover:text-[var(--gf-accent-gold)] transition-colors"
+          <button
+            type="button"
+            onClick={() => openTermsModal(false)}
+            className="inline-flex min-h-[44px] items-center font-sub-pixel text-base font-semibold text-[var(--gf-accent-cyan)] underline underline-offset-4 hover:text-[var(--gf-accent-gold)] transition-colors cursor-pointer"
           >
             {eventContent.respawn.fallbackLabel}
-          </a>
+          </button>
         </div>
       </div>
     </section>

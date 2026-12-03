@@ -72,6 +72,7 @@ export function HotbarAndEggsOverlay() {
     closeConsole,
     openTreasure,
     closeTreasure,
+    openTermsModal,
     giveBonusItem,
     summonMob,
     popMob,
@@ -185,9 +186,9 @@ export function HotbarAndEggsOverlay() {
     }
 
     if (cmd === "/register") {
-      appendLog("Opening GameForge registration...", "success");
-      window.open(eventContent.respawn.registrationUrl, "_blank", "noopener,noreferrer");
+      appendLog("Opening Terms & Conditions...", "success");
       closeConsole();
+      openTermsModal(false);
       return;
     }
 
@@ -443,7 +444,7 @@ export function HotbarAndEggsOverlay() {
             </h2>
 
             <div className="pixel-slot mt-4 p-4 text-sm sm:text-base leading-relaxed text-[var(--gf-ink)]">
-              {eventContent.easterEggs.reward}
+              {eventContent.easterEggs.treasureModal.message}
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-end gap-3">

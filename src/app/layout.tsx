@@ -23,8 +23,10 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || eventContent.meta.siteUrl;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gameforge-ssit.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: eventContent.meta.title,
   description: eventContent.meta.description,
   keywords: [...eventContent.meta.keywords],

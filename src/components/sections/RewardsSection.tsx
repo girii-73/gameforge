@@ -15,17 +15,17 @@ export function RewardsSection() {
   return (
     <section
       id="rewards"
-      className="relative bg-[var(--gf-bg-alt)] px-4 py-14 sm:px-6 sm:py-24"
+      className="relative bg-[var(--gf-bg-alt)] px-4 py-14 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 text-center">
+        <div className="mb-8 text-center">
           <span className="inline-block border-2 border-[#090C16] bg-[#FCDB05] px-3 py-1 font-display-pixel text-[10px] text-[#090C16] shadow-[3px_3px_0_#090C16]">
             {eventContent.rewards.badge}
           </span>
           <h2 className="mt-4 font-display-pixel text-[clamp(1rem,4vw,1.5rem)] text-[var(--gf-ink)] leading-snug">
             {eventContent.rewards.heading}
           </h2>
-          <p className="mt-2 font-sub-pixel text-base sm:text-lg text-[var(--gf-ink-muted)]">
+          <p className="mt-2 font-sans text-base sm:text-lg text-[var(--gf-ink-muted)]">
             {eventContent.rewards.subheading}
           </p>
         </div>
@@ -40,11 +40,11 @@ export function RewardsSection() {
                 : "#5DAE3B";
 
             const cardContent = (
-              <div className="flex h-full w-full flex-col justify-between p-6">
+              <div className="flex h-full w-full flex-col justify-between p-6 text-center">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-center">
                     <span
-                      className="px-2 py-1 font-display-pixel text-[9px] text-[#090C16]"
+                      className="px-2.5 py-1 font-display-pixel text-[9px] text-[#090C16]"
                       style={{ backgroundColor: borderHex }}
                     >
                       {chest.tier}
@@ -53,16 +53,17 @@ export function RewardsSection() {
 
                   <div className="my-5 flex justify-center">
                     <div className="pixel-slot p-4">
-                      <PixelChestIcon accent={chest.accent} className="w-14 h-14" />
+                      <PixelChestIcon
+                        accent={chest.accent}
+                        locked={true}
+                        className="w-14 h-14"
+                      />
                     </div>
                   </div>
 
-                  <h3 className="font-sub-pixel text-xl font-bold text-[var(--gf-ink)]">
+                  <h3 className="font-sans text-xl font-bold text-[var(--gf-ink)]">
                     {chest.title}
                   </h3>
-                  <p className="mt-2 text-base font-medium text-[var(--gf-accent-cyan)]">
-                    {chest.reward}
-                  </p>
                 </div>
 
                 <p className="mt-4 border-t-2 border-[var(--gf-border-subtle)] pt-3 text-sm text-[var(--gf-ink-muted)]">
@@ -92,7 +93,7 @@ export function RewardsSection() {
                   borderRadius="0px"
                   borderColor={borderHex}
                   glareColor={borderHex}
-                  glareOpacity={0.28}
+                  glareOpacity={0.22}
                   glareSize={260}
                   variant="streak"
                   mode="hover"

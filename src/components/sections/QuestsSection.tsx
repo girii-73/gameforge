@@ -26,7 +26,7 @@ export function QuestsSection() {
           <h2 className="mt-4 font-display-pixel text-[clamp(1rem,4vw,1.5rem)] text-[var(--gf-ink)] leading-snug">
             {eventContent.quests.heading}
           </h2>
-          <p className="mt-2 font-sub-pixel text-base sm:text-lg text-[var(--gf-ink-muted)]">
+          <p className="mt-2 font-sans text-base sm:text-lg text-[var(--gf-ink-muted)]">
             {eventContent.quests.subheading}
           </p>
         </div>
@@ -56,7 +56,7 @@ export function QuestsSection() {
                   <h3 className="mt-4 font-display-pixel text-[clamp(1rem,3.5vw,1.35rem)] text-[var(--gf-ink)]">
                     {quest.title}
                   </h3>
-                  <p className="mt-2 font-sub-pixel text-lg font-bold text-[var(--gf-accent-cyan)]">
+                  <p className="mt-2 font-sans text-lg font-bold text-[var(--gf-accent-cyan)]">
                     {quest.subtitle}
                   </p>
                   <p className="mt-2 text-base leading-relaxed text-[var(--gf-ink-muted)] line-clamp-2 sm:line-clamp-none">
@@ -120,7 +120,7 @@ export function QuestsSection() {
                   </ul>
                 </div>
 
-                <div className="mt-3 border-t-2 border-[var(--gf-border-subtle)] pt-3 text-xs sm:text-sm font-sub-pixel text-[var(--gf-accent-grass)]">
+                <div className="mt-3 border-t-2 border-[var(--gf-border-subtle)] pt-3 text-xs sm:text-sm font-sans font-semibold text-[var(--gf-accent-grass)]">
                   {quest.date} · {quest.time} · {quest.venue}
                 </div>
               </div>

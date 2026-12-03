@@ -12,7 +12,7 @@ const PillNav = dynamic(() => import("@/components/PillNav"), { ssr: false });
 const StaggeredMenu = dynamic(() => import("@/components/StaggeredMenu"), { ssr: false });
 
 export function NavbarSection() {
-  const { theme, registerLogoTap, scrollToTarget } = useGameWorld();
+  const { theme, registerLogoTap, scrollToTarget, openTermsModal } = useGameWorld();
   const { mounted, isMobileViewport } = useDeviceCapabilities();
   const [activeHref, setActiveHref] = useState<string>(eventContent.nav.items[0]?.href ?? "#hero");
 
@@ -53,6 +53,7 @@ export function NavbarSection() {
 
   const staggeredSocials = eventContent.footer.links.map((link) => ({
     label: link.label,
+    icon: link.icon,
     link: link.href,
   }));
 
@@ -103,20 +104,19 @@ export function NavbarSection() {
               />
             </div>
 
-            <a
-              href={eventContent.nav.cta.href}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => openTermsModal(false)}
               className="pixel-btn pixel-btn-gold pointer-events-auto px-5 py-2.5 text-sm"
             >
               {eventContent.nav.cta.label}
-            </a>
+            </button>
           </div>
         </header>
       )}
 
       {/* Mobile / Tablet StaggeredMenu */}
-      <div className="lg:hidden fixed top-[34px] left-0 right-0 z-40 pointer-events-none">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 pointer-events-none">
         <StaggeredMenu
           position="right"
           isFixed={true}
@@ -129,7 +129,10 @@ export function NavbarSection() {
           menuButtonColor="#F4F7FF"
           openMenuButtonColor="#FCDB05"
           changeMenuColorOnOpen={true}
-          cta={eventContent.nav.cta}
+          cta={{
+            label: eventContent.nav.cta.label,
+            onClick: () => openTermsModal(false),
+          }}
           logo={
             <button
               type="button"
