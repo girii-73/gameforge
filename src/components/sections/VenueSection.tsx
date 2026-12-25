@@ -9,7 +9,7 @@ export function VenueSection() {
   return (
     <section
       id="venue"
-      className="relative bg-[var(--gf-bg)] px-4 py-14 sm:px-6 lg:py-16"
+      className="relative bg-[var(--gf-bg-alt)] px-4 py-14 sm:px-6 lg:py-16"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-6 text-center">

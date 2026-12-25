@@ -5,7 +5,7 @@ export function PartnersSection() {
     <section
       id="partners"
       aria-label="Organiser and host campus"
-      className="relative bg-[var(--gf-bg)] px-4 py-10 sm:px-6 sm:py-12"
+      className="relative bg-[var(--gf-bg-alt)] px-4 py-10 sm:px-6 sm:py-12"
     >
       <div className="mx-auto max-w-5xl">
         <div className="pixel-panel bg-[var(--gf-surface)] px-5 py-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-center">

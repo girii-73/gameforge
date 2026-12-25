@@ -19,7 +19,7 @@ export function RespawnSection() {
   return (
     <section
       id="respawn"
-      className="relative bg-[var(--gf-bg-alt)] px-4 py-16 sm:px-6 sm:py-24"
+      className="relative bg-[var(--gf-bg)] px-4 py-16 sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-3xl text-center">
         <span className="inline-block border-2 border-[#090C16] bg-[#5DAE3B] px-3 py-1 font-display-pixel text-[10px] text-[#090C16] shadow-[3px_3px_0_#090C16]">

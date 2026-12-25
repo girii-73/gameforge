@@ -51,27 +51,29 @@ export interface VenueLogistic {
   todo?: boolean;
 }
 
+export interface MentorStudioCard {
+  name: string;
+  line: string;
+  description: string;
+  buttonLabel: string;
+  disabledLabel: string;
+  ariaLabel: string;
+  url: string;
+  logo: string | null;
+  todo?: boolean;
+}
+
 export interface MentorProfile {
   slug: string;
   name: string;
   role: string;
-  photo: string | null;
-  photoTodo?: boolean;
-  expectedPhotoPath: string;
+  photo: string;
   bio: string;
   bioTodo?: boolean;
   linkLabel?: string;
   linkHref: string;
   linkPlatform?: "instagram" | "linkedin";
-  linkTodo?: boolean;
-}
-
-export interface RewardChest {
-  tier: string;
-  title: string;
-  note: string;
-  accent: "gold" | "diamond" | "grass";
-  todo?: boolean;
+  studioCard: MentorStudioCard;
 }
 
 export interface FaqItem {
@@ -93,6 +95,10 @@ export interface TermsClause {
   body: string;
 }
 
+export const fourFriendsUrl = "https://4friends.in/";
+// Provisional — verify exact URL before production deploy
+export const incubatorUrl = "https://www.sairamincubation.com";
+
 /**
  * SINGLE SOURCE OF TRUTH FOR GAMEFORGE CONTENT
  * ---------------------------------------------------------------------------
@@ -101,16 +107,16 @@ export interface TermsClause {
  * - Organiser: IEEE SSIT SEC Student Branch
  * - Campus & Venue: Apple Hall, Sri Sairam Engineering College
  * - Date: Wednesday, 20 January 2027 (provisional reporting: 9:00 AM IST)
- * - Resource persons: Ganesha (@ganesha.waves) and Tharun Venkata Sai
- *   (Founder, 4friends interactive)
+ * - Resource persons: Vigneshwara K (R&D Executive, XR · Sri Sairam Techno
+ *   Incubator Foundation) and Tharun Venkata Sai (Founder, 4Friends Interactive)
  *
- * Fields with `todo: true` mark items still to be finalised or expanded later.
+ * Fields with `todo: true` mark items still to be verified or finalised later.
  */
 export const eventContent = {
   meta: {
     title: "GameForge — 1-Day In-Person Unity Game Dev Event",
     description:
-      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Ganesha and Tharun Venkata Sai.",
+      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (Founder, 4Friends Interactive).",
     siteUrl: "https://gameforge-ssit.vercel.app",
     keywords: [
       "GameForge",
@@ -120,11 +126,16 @@ export const eventContent = {
       "Game Development",
       "Sri Sairam Engineering College",
       "Apple Hall",
-      "Ganesha",
+      "Vigneshwara K",
+      "Sri Sairam Techno Incubator Foundation",
       "Tharun Venkata Sai",
-      "4friends interactive",
+      "4Friends Interactive",
     ],
   },
+
+  fourFriendsUrl,
+  incubatorUrl,
+  incubatorUrlTodo: true,
 
   brand: {
     name: "GameForge",
@@ -208,8 +219,8 @@ export const eventContent = {
         {
           role: "Resource Persons",
           entries: [
-            "Ganesha",
-            "Tharun Venkata Sai (Founder, 4friends interactive)",
+            "Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation)",
+            "Tharun Venkata Sai (Founder, 4Friends Interactive)",
           ],
         },
       ],
@@ -221,7 +232,6 @@ export const eventContent = {
       { label: "Home", href: "#hero" },
       { label: "Quest", href: "#quests" },
       { label: "Menu", href: "#skill-tree" },
-      { label: "Schedule", href: "#schedule" },
       { label: "Venue", href: "#venue" },
       { label: "Mentors", href: "#mentors" },
       { label: "FAQ", href: "#faq" },
@@ -234,7 +244,7 @@ export const eventContent = {
   hero: {
     wordmark: "GAMEFORGE",
     organiserLine: "Organised by IEEE SSIT SEC Student Branch",
-    mentorsLine: "Led by Ganesha and Tharun Venkata Sai",
+    mentorsLine: "Led by Vigneshwara K and Tharun Venkata Sai",
     typingLines: [
       "Learn Unity.",
       "Learn from game dev mentors.",
@@ -277,9 +287,9 @@ export const eventContent = {
     badge: "WORLD INFO",
     heading: "Enter the Forge. Level Up with Unity.",
     shortParagraph:
-      "One-day, in-person Unity game dev event at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Ganesha and Tharun Venkata Sai (Founder, 4friends interactive). Session details announcing soon.",
+      "One-day, in-person Unity game dev event at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (Founder, 4Friends Interactive). Session details announcing soon.",
     paragraph:
-      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027. Two resource persons, Ganesha and Tharun Venkata Sai (Founder, 4friends interactive), will lead the day. Session details will be announced soon.",
+      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027. Two resource persons, Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (Founder, 4Friends Interactive), will lead the day. Session details will be announced soon.",
     expandLabel: "Read full brief",
     collapseLabel: "Show less",
     stats: [
@@ -293,7 +303,7 @@ export const eventContent = {
         value: 2,
         suffix: "",
         label: "Mentors",
-        sublabel: "Ganesha & Tharun Venkata Sai",
+        sublabel: "Vigneshwara K & Tharun Venkata Sai",
       },
       {
         value: 1,
@@ -320,12 +330,12 @@ export const eventContent = {
     shortDate: "20 Jan 2027",
     reportingTime: "9:00 AM IST",
     reportingTimeTodo: true,
-    timeLabel: "9:00 AM IST (provisional) · Schedule announcing soon",
+    timeLabel: "Reporting at 9:00 AM IST (provisional)",
     venue: "Apple Hall, Sri Sairam Engineering College",
     directions: "Directions announcing soon",
     directionsTodo: true,
     summary:
-      "An in-person Unity game development day hosted by IEEE SSIT SEC Student Branch at Apple Hall, led by Ganesha and Tharun Venkata Sai.",
+      "An in-person Unity game development day hosted by IEEE SSIT SEC Student Branch at Apple Hall, led by Vigneshwara K and Tharun Venkata Sai.",
     highlights: [
       "Unity-focused day",
       "Two resource persons",
@@ -363,7 +373,7 @@ export const eventContent = {
         xpBadge: "CORE FOCUS",
         short: "Core focus of the day around Unity game development.",
         blurb: "The entire event centres on getting hands-on with the Unity game engine.",
-        tags: ["Unity", "Core Focus", "Topics Announcing Soon"],
+        tags: ["Unity", "Core Focus", "Session Topics Announcing Soon"],
         icon: "pickaxe",
         accentColor: "#5DAE3B",
         todo: true,
@@ -372,10 +382,10 @@ export const eventContent = {
         id: "mentor-sessions",
         title: "Mentor Sessions",
         xpBadge: "TWO MENTORS",
-        short: "Guided by Ganesha and Tharun Venkata Sai.",
+        short: "Guided by Vigneshwara K and Tharun Venkata Sai.",
         blurb:
-          "Two resource persons, Ganesha and Tharun Venkata Sai (Founder, 4friends interactive), lead the day.",
-        tags: ["Ganesha", "Tharun Venkata Sai", "4friends interactive"],
+          "Two resource persons, Vigneshwara K and Tharun Venkata Sai (Founder, 4Friends Interactive), lead the day.",
+        tags: ["Vigneshwara K", "Tharun Venkata Sai", "4Friends Interactive"],
         icon: "compass",
         accentColor: "#4AEDD9",
         todo: true,
@@ -386,24 +396,13 @@ export const eventContent = {
         xpBadge: "LOCKED · PENDING",
         short: "Session topics announcing soon.",
         blurb: "Exact session topics and hands-on focus areas will be shared once finalised.",
-        tags: ["Announcing Soon", "Apple Hall", "20 Jan 2027"],
+        tags: ["Session Topics Announcing Soon", "Apple Hall", "20 Jan 2027"],
         icon: "redstone",
         accentColor: "#FCDB05",
         locked: true,
         todo: true,
       },
     ] satisfies SkillNode[],
-  },
-
-  runTimeline: {
-    badge: "EVENT DAY SCHEDULE",
-    heading: "Event Day Schedule",
-    subheading: "Wednesday, 20 January 2027 · Apple Hall, Sri Sairam Engineering College",
-    teaserBadge: "ANNOUNCING SOON",
-    teaserHeading: "Session-by-session schedule coming soon",
-    teaserBody:
-      "Wednesday, 20 January 2027 · Reporting at 9:00 AM IST · The session-by-session schedule will be shared once finalised.",
-    scheduleTodo: true,
   },
 
   venue: {
@@ -469,85 +468,57 @@ export const eventContent = {
     ] satisfies VenueLogistic[],
   },
 
-  rulebook: {
-    badge: "GUIDELINES",
-    heading: "Event Guidelines",
-    subheading: "Official participant guidelines ahead of the event at Apple Hall.",
-    teaserBadge: "ANNOUNCING SOON",
-    teaserHeading: "Full guidelines will be announced soon",
-    teaserBody:
-      "Detailed event-day instructions and activity guidelines will be shared by the organisers before the event. Meanwhile, review the event Terms & Conditions.",
-    termsButtonLabel: "Read Terms & Conditions",
-    todo: true,
-  },
-
   mentors: {
     badge: "RESOURCE PERSONS",
     heading: "Meet the Mentors",
     subheading: "Your resource persons for the day",
     photoComingSoon: "Photo coming soon",
-    // Expected asset locations when photos arrive:
-    // public/mentors/ganesha.jpg -> photo: "/mentors/ganesha.jpg"
-    // public/mentors/tharun-venkata-sai.jpg -> photo: "/mentors/tharun-venkata-sai.jpg"
     items: [
       {
-        slug: "ganesha",
-        name: "Ganesha",
-        role: "Resource person",
-        photo: null,
-        photoTodo: true,
-        expectedPhotoPath: "/public/mentors/ganesha.jpg",
+        slug: "vigneshwara-k",
+        name: "Vigneshwara K",
+        role: "R&D Executive, XR · Sri Sairam Techno Incubator Foundation",
+        photo: "/mentors/vigneshwara-k.jpg",
         bio: "",
         bioTodo: true,
         linkLabel: "@ganesha.waves",
         linkHref: "https://www.instagram.com/ganesha.waves/",
         linkPlatform: "instagram",
+        studioCard: {
+          name: "Sri Sairam Techno Incubator Foundation",
+          line: "Vigneshwara K works here as R&D Executive, XR",
+          description: "",
+          buttonLabel: "Visit website",
+          disabledLabel: "Website link coming soon",
+          ariaLabel:
+            "Visit Sri Sairam Techno Incubator Foundation website (opens in a new tab)",
+          url: incubatorUrl,
+          logo: null,
+          todo: true,
+        },
       },
       {
         slug: "tharun-venkata-sai",
         name: "Tharun Venkata Sai",
-        role: "Founder, 4friends interactive",
-        photo: null,
-        photoTodo: true,
-        expectedPhotoPath: "/public/mentors/tharun-venkata-sai.jpg",
+        role: "Founder, 4Friends Interactive",
+        photo: "/mentors/tharun-venkata-sai.jpg",
         bio: "",
         bioTodo: true,
         linkLabel: "",
         linkHref: "",
-        linkTodo: true,
+        studioCard: {
+          name: "4Friends Interactive",
+          line: "Founded by Tharun Venkata Sai",
+          description:
+            "A game and XR studio building VR, mixed reality, AR, mobile, web and PC games.",
+          buttonLabel: "Visit website",
+          disabledLabel: "Website link coming soon",
+          ariaLabel: "Visit 4Friends Interactive website (opens in a new tab)",
+          url: fourFriendsUrl,
+          logo: null,
+        },
       },
     ] satisfies MentorProfile[],
-  },
-
-  rewards: {
-    showRewards: true,
-    badge: "LOOT CHESTS",
-    heading: "Prizes & Rewards",
-    subheading: "Prize details are currently locked until official confirmation.",
-    todo: true,
-    chests: [
-      {
-        tier: "GOLD CHEST · LOCKED",
-        title: "Prizes will be revealed soon",
-        note: "Locked until official announcement",
-        accent: "gold",
-        todo: true,
-      },
-      {
-        tier: "DIAMOND CHEST · LOCKED",
-        title: "Prizes will be revealed soon",
-        note: "Locked until official announcement",
-        accent: "diamond",
-        todo: true,
-      },
-      {
-        tier: "EMERALD CHEST · LOCKED",
-        title: "Prizes will be revealed soon",
-        note: "Locked until official announcement",
-        accent: "grass",
-        todo: true,
-      },
-    ] satisfies RewardChest[],
   },
 
   faq: {
@@ -572,14 +543,14 @@ export const eventContent = {
         slot: "03",
         question: "What will happen on the event day?",
         answer:
-          "It is a Unity-focused day led by two resource persons. The schedule and session topics will be announced soon.",
+          "A Unity-focused day led by two resource persons. Session details will be announced soon.",
         todo: true,
       },
       {
         slot: "04",
         question: "Who are the resource persons?",
         answer:
-          "Ganesha (@ganesha.waves) and Tharun Venkata Sai, Founder of 4friends interactive.",
+          "Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai, Founder, 4Friends Interactive.",
       },
       {
         slot: "05",
@@ -691,7 +662,7 @@ export const eventContent = {
       },
       {
         id: 10,
-        title: "Rules, activities and prizes",
+        title: "Rules and activities",
         body: "These will be announced by the organisers before the event. Participants agree to follow them once published.",
       },
       {
@@ -747,7 +718,13 @@ export const eventContent = {
         href: "https://www.linkedin.com/company/ieee-ssit-sec/",
       },
     ] satisfies SocialLink[],
-    finalAuthorityLine: "Decisions are subject to Event Coordinators.",
+    developerCredit: {
+      prefix: "Website developed and maintained by ",
+      name: "Giriprasad",
+      emoji: "🧃",
+      href: "https://www.linkedin.com/in/girii73/",
+      ariaLabel: "Giriprasad (LinkedIn profile, opens in a new tab)",
+    },
     disclaimer: "Minecraft-inspired. Not affiliated with Mojang or Microsoft.",
   },
 
@@ -766,11 +743,8 @@ export const eventContent = {
       "world-info": "Surveyed the World Info",
       quests: "Accepted the Unity Quest",
       "skill-tree": "Checked What's on the Menu",
-      schedule: "Checked Event Day Schedule",
       venue: "Locked Coordinates: Apple Hall",
-      guidelines: "Visited Event Guidelines",
       mentors: "Met the Resource Persons",
-      rewards: "Spotted the Locked Chests",
       faq: "Checked the Inventory FAQ",
       respawn: "Respawn Point Activated",
       konami: "Creative mode unlocked",

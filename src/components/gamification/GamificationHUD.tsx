@@ -24,11 +24,8 @@ const SECTION_ORDER = [
   "world-info",
   "quests",
   "skill-tree",
-  "schedule",
   "venue",
-  "guidelines",
   "mentors",
-  "rewards",
   "faq",
   "respawn",
 ] as const;

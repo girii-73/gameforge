@@ -488,7 +488,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         <aside
           id="staggered-menu-panel"
           ref={panelRef}
-          className={`staggered-menu-panel absolute top-0 right-0 h-full bg-[#0E1220] border-l-4 border-[#5DAE3B] flex flex-col p-[5.5em_1.5em_2em_1.5em] overflow-y-auto z-10 ${
+          className={`staggered-menu-panel absolute top-0 right-0 h-full bg-[#0E1220] border-l-4 border-[#5DAE3B] flex flex-col p-[7.25rem_1.5em_5.5rem_1.5em] overflow-y-auto z-10 ${
             open ? 'pointer-events-auto' : 'pointer-events-none'
           }`}
           aria-hidden={!open}

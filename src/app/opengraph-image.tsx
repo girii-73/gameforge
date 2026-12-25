@@ -78,6 +78,16 @@ export default function OpenGraphImage() {
           >
             {eventContent.brand.tagline}
           </div>
+          <div
+            style={{
+              fontSize: "24px",
+              color: "#4AEDD9",
+              maxWidth: "960px",
+              lineHeight: 1.35,
+            }}
+          >
+            Led by Vigneshwara K and Tharun Venkata Sai (Founder, 4Friends Interactive)
+          </div>
         </div>
 
         <div

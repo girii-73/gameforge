@@ -91,10 +91,22 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* Footer controls + final authority + faint easter egg hint */}
-        <div className="mt-8 border-t-2 border-[var(--gf-border-subtle)] pt-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="text-sm text-[var(--gf-ink-muted)] space-y-1">
-            <p>{eventContent.footer.finalAuthorityLine}</p>
+        {/* Footer controls + developer credit + faint easter egg hint */}
+        <div className="mt-8 border-t-2 border-[var(--gf-border-subtle)] pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="text-center md:text-left font-sans text-sm text-[var(--gf-ink-muted)] space-y-1.5">
+            <p className="leading-relaxed">
+              {eventContent.footer.developerCredit.prefix}
+              <a
+                href={eventContent.footer.developerCredit.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={eventContent.footer.developerCredit.ariaLabel}
+                className="font-semibold text-[var(--gf-ink)] underline underline-offset-4 hover:text-[var(--gf-accent-cyan)] focus-visible:outline-2 focus-visible:outline-[#FCDB05] focus-visible:outline-offset-2 transition-colors"
+              >
+                {eventContent.footer.developerCredit.name}{" "}
+                <span aria-hidden="true">{eventContent.footer.developerCredit.emoji}</span>
+              </a>
+            </p>
             <p>{eventContent.footer.disclaimer}</p>
             {eventContent.easterEggs.enabled && eventContent.easterEggs.enableConsole && (
               <p className="text-xs opacity-60 font-mono">
@@ -103,7 +115,7 @@ export function FooterSection() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5">
             {eventContent.easterEggs.enabled &&
               eventContent.easterEggs.enableCredits &&
               foundDiamonds.length >= 7 && (

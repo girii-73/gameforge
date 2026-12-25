@@ -112,41 +112,6 @@ export function PixelSkillIcon({
   }
 }
 
-export function PixelChestIcon({
-  accent,
-  locked = false,
-  className = "w-12 h-12",
-}: {
-  accent: "gold" | "diamond" | "grass";
-  locked?: boolean;
-  className?: string;
-}) {
-  const trim = accent === "gold" ? "#FCDB05" : accent === "diamond" ? "#4AEDD9" : "#5DAE3B";
-  const lid = accent === "gold" ? "#8E572E" : accent === "diamond" ? "#2E466E" : "#3A5A32";
-  const body = accent === "gold" ? "#7A4B2A" : accent === "diamond" ? "#213252" : "#2B4326";
-
-  return (
-    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
-      <rect x="1" y="2" width="14" height="12" fill="#090C16" />
-      <rect x="2" y="3" width="12" height="4" fill={lid} />
-      <rect x="2" y="7" width="12" height="1" fill={trim} />
-      <rect x="2" y="8" width="12" height="5" fill={body} />
-      <rect x="2" y="3" width="12" height="1" fill={trim} />
-      {locked ? (
-        <>
-          <rect x="6" y="4" width="4" height="2" fill="#C4C8D4" />
-          <rect x="7" y="5" width="2" height="1" fill="#090C16" />
-          <rect x="5" y="6" width="6" height="5" fill="#090C16" />
-          <rect x="6" y="7" width="4" height="3" fill={trim} />
-          <rect x="7" y="8" width="2" height="1" fill="#090C16" />
-        </>
-      ) : (
-        <rect x="7" y="6" width="2" height="4" fill="#FCDB05" />
-      )}
-    </svg>
-  );
-}
-
 export function PixelVenueIcon({
   icon,
   className = "w-7 h-7",
@@ -255,6 +220,29 @@ export function PixelBookIcon({ className = "w-7 h-7" }: IconProps) {
       <rect x="7" y="7" width="4" height="1" fill="#4B4E5C" />
       <rect x="7" y="9" width="3" height="1" fill="#5DAE3B" />
       <rect x="11" y="2" width="2" height="3" fill="#FCDB05" />
+    </svg>
+  );
+}
+
+export function PixelExternalLinkIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={`pixelated shrink-0 ${className}`}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      {/* Box */}
+      <rect x="2" y="5" width="7" height="2" fill="currentColor" />
+      <rect x="2" y="7" width="2" height="7" fill="currentColor" />
+      <rect x="4" y="12" width="7" height="2" fill="currentColor" />
+      <rect x="9" y="9" width="2" height="3" fill="currentColor" />
+      {/* Top-right arrow */}
+      <rect x="9" y="2" width="5" height="2" fill="currentColor" />
+      <rect x="12" y="4" width="2" height="3" fill="currentColor" />
+      <rect x="10" y="4" width="2" height="2" fill="currentColor" />
+      <rect x="8" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="6" y="8" width="2" height="2" fill="currentColor" />
     </svg>
   );
 }

@@ -12,9 +12,6 @@ import { NavbarSection } from "@/components/sections/NavbarSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 import { QuestsSection } from "@/components/sections/QuestsSection";
 import { RespawnSection } from "@/components/sections/RespawnSection";
-import { RewardsSection } from "@/components/sections/RewardsSection";
-import { RulebookSection } from "@/components/sections/RulebookSection";
-import { RunSection } from "@/components/sections/RunSection";
 import { SkillTreeSection } from "@/components/sections/SkillTreeSection";
 import { VenueSection } from "@/components/sections/VenueSection";
 import { WorldInfoSection } from "@/components/sections/WorldInfoSection";
@@ -48,31 +45,18 @@ export default function HomePage() {
           <SkillTreeSection />
           <BiomeDivider />
 
-          <RunSection />
-          <BiomeDivider />
-
           <VenueSection />
           <BiomeDivider />
 
-          <RulebookSection />
-          <BiomeDivider />
-
           <MentorSection />
-
-          {eventContent.rewards.showRewards && (
-            <>
-              <BiomeDivider />
-              <RewardsSection />
-            </>
-          )}
-
           <BiomeDivider />
+
           <FaqSection />
-
           <BiomeDivider />
+
           <RespawnSection />
-
           <BiomeDivider />
+
           <PartnersSection />
         </main>
 

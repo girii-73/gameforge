@@ -15,7 +15,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative bg-[var(--gf-bg)] px-4 py-14 sm:px-6 sm:py-24"
+      className="relative bg-[var(--gf-bg-alt)] px-4 py-14 sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-4xl">
         <div className="mb-10 text-center">
