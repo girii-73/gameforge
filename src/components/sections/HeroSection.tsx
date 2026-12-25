@@ -229,17 +229,13 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Organiser, resource persons & campus lines */}
-        <div className="mt-4 flex w-full flex-col items-center justify-center gap-2 text-center">
+        {/* Organiser & campus lines */}
+        <div className="mt-4 flex w-full flex-col items-center justify-center gap-2.5 text-center">
           <p className="font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-medium tracking-[0.02em] text-[var(--gf-accent-gold)]">
             {eventContent.hero.organiserLine}
           </p>
 
-          <p className="font-sans text-[clamp(0.875rem,0.8rem+0.3vw,1.1rem)] font-medium tracking-[0.02em] text-[var(--gf-ink-muted)]">
-            {eventContent.hero.mentorsLine}
-          </p>
-
-          <p className="mx-auto mt-0.5 inline-flex w-fit max-w-full items-center justify-center gap-2 border-b-2 border-[#5DAE3B] pb-1 font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-semibold tracking-[0.02em] text-[var(--gf-ink)]">
+          <p className="mx-auto inline-flex w-fit max-w-full items-center justify-center gap-2 border-b-2 border-[#5DAE3B] pb-1 font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-semibold tracking-[0.02em] text-[var(--gf-ink)]">
             <span className="inline-block h-2.5 w-2.5 shrink-0 bg-[#5DAE3B]" aria-hidden="true" />
             <span>{eventContent.hero.heroLocation}</span>
           </p>
