@@ -51,15 +51,10 @@ export interface VenueLogistic {
   todo?: boolean;
 }
 
-export interface MentorStudioCard {
-  name: string;
-  line: string;
-  description: string;
-  buttonLabel: string;
-  disabledLabel: string;
-  ariaLabel: string;
+export interface MentorWorkLink {
+  label: string;
+  fullName: string;
   url: string;
-  logo: string | null;
   todo?: boolean;
 }
 
@@ -68,12 +63,10 @@ export interface MentorProfile {
   name: string;
   role: string;
   photo: string;
+  photoPosition: string;
   bio: string;
   bioTodo?: boolean;
-  linkLabel?: string;
-  linkHref: string;
-  linkPlatform?: "instagram" | "linkedin";
-  studioCard: MentorStudioCard;
+  workLink: MentorWorkLink;
 }
 
 export interface FaqItem {
@@ -94,10 +87,6 @@ export interface TermsClause {
   title: string;
   body: string;
 }
-
-export const fourFriendsUrl = "https://4friends.in/";
-// Provisional — verify exact URL before production deploy
-export const incubatorUrl = "https://www.sairamincubation.com";
 
 /**
  * SINGLE SOURCE OF TRUTH FOR GAMEFORGE CONTENT
@@ -132,10 +121,6 @@ export const eventContent = {
       "4Friends Interactive",
     ],
   },
-
-  fourFriendsUrl,
-  incubatorUrl,
-  incubatorUrlTodo: true,
 
   brand: {
     name: "GameForge",
@@ -244,7 +229,6 @@ export const eventContent = {
   hero: {
     wordmark: "GAMEFORGE",
     organiserLine: "Organised by IEEE SSIT SEC Student Branch",
-    mentorsLine: "Led by Vigneshwara K and Tharun Venkata Sai",
     typingLines: [
       "Learn Unity.",
       "Learn from game dev mentors.",
@@ -479,21 +463,14 @@ export const eventContent = {
         name: "Vigneshwara K",
         role: "R&D Executive, XR · Sri Sairam Techno Incubator Foundation",
         photo: "/mentors/vigneshwara-k.jpg",
+        photoPosition: "50% 15%",
         bio: "",
         bioTodo: true,
-        linkLabel: "@ganesha.waves",
-        linkHref: "https://www.instagram.com/ganesha.waves/",
-        linkPlatform: "instagram",
-        studioCard: {
-          name: "Sri Sairam Techno Incubator Foundation",
-          line: "Vigneshwara K works here as R&D Executive, XR",
-          description: "",
-          buttonLabel: "Visit website",
-          disabledLabel: "Website link coming soon",
-          ariaLabel:
-            "Visit Sri Sairam Techno Incubator Foundation website (opens in a new tab)",
-          url: incubatorUrl,
-          logo: null,
+        workLink: {
+          label: "Visit SSTIF",
+          fullName: "Sri Sairam Techno Incubator Foundation",
+          // Provisional — todo: verify exact URL before production deploy
+          url: "https://www.sairamincubation.com",
           todo: true,
         },
       },
@@ -502,20 +479,13 @@ export const eventContent = {
         name: "Tharun Venkata Sai",
         role: "Founder, 4Friends Interactive",
         photo: "/mentors/tharun-venkata-sai.jpg",
+        photoPosition: "46% 20%",
         bio: "",
         bioTodo: true,
-        linkLabel: "",
-        linkHref: "",
-        studioCard: {
-          name: "4Friends Interactive",
-          line: "Founded by Tharun Venkata Sai",
-          description:
-            "A game and XR studio building VR, mixed reality, AR, mobile, web and PC games.",
-          buttonLabel: "Visit website",
-          disabledLabel: "Website link coming soon",
-          ariaLabel: "Visit 4Friends Interactive website (opens in a new tab)",
-          url: fourFriendsUrl,
-          logo: null,
+        workLink: {
+          label: "Visit 4Friends",
+          fullName: "4Friends Interactive",
+          url: "https://4friends.in/",
         },
       },
     ] satisfies MentorProfile[],
