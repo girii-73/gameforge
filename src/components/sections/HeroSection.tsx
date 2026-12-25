@@ -94,7 +94,7 @@ export function HeroSection() {
 
   const countdownSrSummary =
     countdown.status === "active"
-      ? `${countdown.days} ${countdown.days === 1 ? "day" : "days"}, ${countdown.hours} ${countdown.hours === 1 ? "hour" : "hours"} until Day 1`
+      ? `${countdown.days} ${countdown.days === 1 ? "day" : "days"}, ${countdown.hours} ${countdown.hours === 1 ? "hour" : "hours"} until GameForge reporting time`
       : "";
 
   const isDay = theme === "day";
@@ -184,56 +184,62 @@ export function HeroSection() {
           ))}
         </ul>
 
+        {/* Accessible exact H1 ("GAMEFORGE") separated from visual scrambled DecryptedText layer */}
+        <h1 className="sr-only">{eventContent.hero.wordmark}</h1>
+
         {/* Wordmark (one single line from 360px up) + 5-tap easter egg + Tilted Yellow Splash */}
         <div className="relative inline-flex max-w-full flex-col items-center">
-          <h1
+          <div
             onClick={registerLogoTap}
-            aria-label={eventContent.hero.wordmark}
+            aria-hidden="true"
             className="font-display-pixel whitespace-nowrap text-[clamp(1.45rem,7.2vw,4.75rem)] leading-tight text-[var(--gf-ink)] cursor-pointer select-none"
           >
-            <span className="sr-only">{eventContent.hero.wordmark}</span>
-            <span aria-hidden="true">
-              <DecryptedText
-                text={eventContent.hero.wordmark}
-                animateOn="view"
-                sequential={true}
-                revealDirection="start"
-                speed={40}
-                maxIterations={8}
-                scrambleColor="#4AEDD9"
-                hideSrText={true}
-                className="text-[var(--gf-ink)]"
-                encryptedClassName="text-[#5DAE3B]"
-              />
-            </span>
-          </h1>
+            <DecryptedText
+              text={eventContent.hero.wordmark}
+              animateOn="view"
+              sequential={true}
+              revealDirection="start"
+              speed={40}
+              maxIterations={8}
+              scrambleColor="#4AEDD9"
+              hideSrText={true}
+              className="text-[var(--gf-ink)]"
+              encryptedClassName="text-[#5DAE3B]"
+            />
+          </div>
+
+          <span className="sr-only">{eventContent.hero.splashTexts[0]}</span>
 
           {/* Tilted yellow splash text beside top-right of logo on desktop, tidy badge below on mobile */}
-          <div className="mt-3 sm:mt-0 sm:w-max sm:whitespace-nowrap sm:absolute sm:-right-4 sm:-top-11 md:-right-12 md:-top-11 lg:-right-32 lg:-top-11 xl:-right-44 xl:-top-11 sm:rotate-[-8deg] z-10 pointer-events-none">
+          <div
+            aria-hidden="true"
+            className="mt-3 sm:mt-0 sm:w-max sm:whitespace-nowrap sm:absolute sm:-right-4 sm:-top-11 md:-right-12 md:-top-11 lg:-right-32 lg:-top-11 xl:-right-44 xl:-top-11 sm:rotate-[-8deg] z-10 pointer-events-none"
+          >
             <div className="inline-block whitespace-nowrap border-2 border-[#090C16] bg-[#151B2E] px-2.5 py-1 shadow-[3px_3px_0_#090C16]">
-              <span className="sr-only">{eventContent.hero.splashTexts[0]}</span>
-              <span aria-hidden="true">
-                <RotatingText
-                  texts={[...eventContent.hero.splashTexts]}
-                  rotationInterval={3200}
-                  effect="drop"
-                  mainClassName="font-sub-pixel text-xs sm:text-sm font-bold text-[#FCDB05] justify-center"
-                  splitBy="words"
-                  staggerDuration={0.02}
-                  hideSrText={true}
-                />
-              </span>
+              <RotatingText
+                texts={[...eventContent.hero.splashTexts]}
+                rotationInterval={3200}
+                effect="drop"
+                mainClassName="font-sub-pixel text-xs sm:text-sm font-bold text-[#FCDB05] justify-center"
+                splitBy="words"
+                staggerDuration={0.02}
+                hideSrText={true}
+              />
             </div>
           </div>
         </div>
 
-        {/* Organiser & location lines */}
-        <div className="mt-4 flex w-full flex-col items-center justify-center gap-2.5 text-center">
+        {/* Organiser, resource persons & campus lines */}
+        <div className="mt-4 flex w-full flex-col items-center justify-center gap-2 text-center">
           <p className="font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-medium tracking-[0.02em] text-[var(--gf-accent-gold)]">
             {eventContent.hero.organiserLine}
           </p>
 
-          <p className="mx-auto inline-flex w-fit max-w-full items-center justify-center gap-2 border-b-2 border-[#5DAE3B] pb-1 font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-semibold tracking-[0.02em] text-[var(--gf-ink)]">
+          <p className="font-sans text-[clamp(0.875rem,0.8rem+0.3vw,1.1rem)] font-medium tracking-[0.02em] text-[var(--gf-ink-muted)]">
+            {eventContent.hero.mentorsLine}
+          </p>
+
+          <p className="mx-auto mt-0.5 inline-flex w-fit max-w-full items-center justify-center gap-2 border-b-2 border-[#5DAE3B] pb-1 font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-semibold tracking-[0.02em] text-[var(--gf-ink)]">
             <span className="inline-block h-2.5 w-2.5 shrink-0 bg-[#5DAE3B]" aria-hidden="true" />
             <span>{eventContent.hero.heroLocation}</span>
           </p>
@@ -257,7 +263,7 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Day 1 Asia/Kolkata Countdown — hidden if placeholder or past */}
+        {/* Reporting Time Asia/Kolkata Countdown — hidden if invalid or past */}
         {countdown.status === "loading" && (
           <div className="mt-6 w-full max-w-xl invisible min-h-[118px]" aria-hidden="true" />
         )}

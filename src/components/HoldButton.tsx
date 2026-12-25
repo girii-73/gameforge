@@ -362,11 +362,21 @@ const HoldButton: React.FC<HoldButtonProps> = ({
         className="pointer-events-none absolute inset-0 z-[3] [clip-path:inset(0_round_var(--hb-radius))]"
         aria-hidden="true"
       >
-        <span className="hb-fill absolute inset-0 grid place-items-center [background:var(--hb-fill)] [color:var(--hb-fill-text)]">
-          <span className="hb-label grid place-items-center">{labels}</span>
+        <span
+          className="hb-fill absolute inset-0 grid place-items-center [background:var(--hb-fill)] [color:var(--hb-fill-text)]"
+          aria-hidden="true"
+        >
+          <span className="hb-label grid place-items-center" aria-hidden="true">
+            {labels}
+          </span>
         </span>
-        <span className="hb-crest absolute inset-0 grid place-items-center [background:var(--hb-fill)] [color:var(--hb-fill-text)]">
-          <span className="hb-label grid place-items-center">{labels}</span>
+        <span
+          className="hb-crest absolute inset-0 grid place-items-center [background:var(--hb-fill)] [color:var(--hb-fill-text)]"
+          aria-hidden="true"
+        >
+          <span className="hb-label grid place-items-center" aria-hidden="true">
+            {labels}
+          </span>
         </span>
       </span>
       <span id={hintId} className="absolute h-px w-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]">

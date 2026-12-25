@@ -11,15 +11,19 @@ export interface StatTile {
   isInfinity?: boolean;
 }
 
-export interface QuestItem {
+export interface EventDayDetails {
   id: string;
   questTag: string;
   title: string;
   subtitle: string;
   date: string;
-  time: string;
-  timeTodo?: boolean;
+  shortDate: string;
+  reportingTime: string;
+  reportingTimeTodo?: boolean;
+  timeLabel: string;
   venue: string;
+  directions: string;
+  directionsTodo?: boolean;
   summary: string;
   highlights: string[];
   tapHint: string;
@@ -35,6 +39,7 @@ export interface SkillNode {
   tags: string[];
   icon: "pickaxe" | "anvil" | "redstone" | "compass";
   accentColor: string;
+  locked?: boolean;
   todo?: boolean;
 }
 
@@ -42,8 +47,23 @@ export interface VenueLogistic {
   title: string;
   short: string;
   detail: string;
-  icon: "ticket" | "laptop" | "bolt" | "apple" | "badge";
+  icon: "ticket" | "compass" | "laptop" | "bolt" | "apple" | "badge";
   todo?: boolean;
+}
+
+export interface MentorProfile {
+  slug: string;
+  name: string;
+  role: string;
+  photo: string | null;
+  photoTodo?: boolean;
+  expectedPhotoPath: string;
+  bio: string;
+  bioTodo?: boolean;
+  linkLabel?: string;
+  linkHref: string;
+  linkPlatform?: "instagram" | "linkedin";
+  linkTodo?: boolean;
 }
 
 export interface RewardChest {
@@ -77,33 +97,32 @@ export interface TermsClause {
  * SINGLE SOURCE OF TRUTH FOR GAMEFORGE CONTENT
  * ---------------------------------------------------------------------------
  * Confirmed facts:
- * - Event: GameForge (in-person, 2 days)
+ * - Event: GameForge (in-person, 1 day, Unity-focused)
  * - Organiser: IEEE SSIT SEC Student Branch
- * - Campus & Venue: Steve Jobs Hall, First Floor (behind LeoMuthu Stadium),
- *   Sri Sairam Engineering College
- * - Dates: Thursday, 7 January 2027 (Day 1) & Friday, 8 January 2027 (Day 2)
- * - Reporting Time: 9:00 AM IST on both days (target: 2027-01-07T09:00:00+05:30)
- * - Day 1 "Learn": game development fundamentals, Blender (3D modelling),
- *   and Unreal Engine systems
- * - Day 2 "Build": 6-hour on-site Sprintathon building a game using Day 1 skills
+ * - Campus & Venue: Apple Hall, Sri Sairam Engineering College
+ * - Date: Wednesday, 20 January 2027 (provisional reporting: 9:00 AM IST)
+ * - Resource persons: Ganesha (@ganesha.waves) and Tharun Venkata Sai
+ *   (Founder, 4friends interactive)
  *
- * Fields with `todo: true` mark items still to be finalised or replaced later.
+ * Fields with `todo: true` mark items still to be finalised or expanded later.
  */
 export const eventContent = {
   meta: {
-    title: "GameForge — 2-Day In-Person Game Dev & Sprintathon",
+    title: "GameForge — 1-Day In-Person Unity Game Dev Event",
     description:
-      "GameForge is an in-person 2-day game development event by IEEE SSIT SEC Student Branch at Steve Jobs Hall, Sri Sairam Engineering College. Day 1: Learn game dev fundamentals, Blender & Unreal Engine systems. Day 2: 6-hour on-site Sprintathon.",
+      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Ganesha and Tharun Venkata Sai.",
     siteUrl: "https://gameforge-ssit.vercel.app",
     keywords: [
       "GameForge",
       "IEEE SSIT SEC Student Branch",
+      "Unity",
+      "Unity Game Development",
       "Game Development",
-      "Blender",
-      "Unreal Engine",
-      "Sprintathon",
       "Sri Sairam Engineering College",
-      "Steve Jobs Hall",
+      "Apple Hall",
+      "Ganesha",
+      "Tharun Venkata Sai",
+      "4friends interactive",
     ],
   },
 
@@ -112,7 +131,7 @@ export const eventContent = {
     wordmark: "GAMEFORGE",
     organiser: "IEEE SSIT SEC Student Branch",
     tagline:
-      "Learn game development fundamentals, Blender (3D modelling) & Unreal Engine systems. Build a game in 6 hours.",
+      "Learn Unity from game dev mentors at Sri Sairam Engineering College.",
     disclaimer: "Minecraft-inspired. Not affiliated with Mojang or Microsoft.",
   },
 
@@ -128,8 +147,8 @@ export const eventContent = {
 
   loader: {
     text: "Generating world...",
-    subtext: "Loading Steve Jobs Hall chunk",
-    chunkLabel: "CHUNK: STEVE JOBS HALL",
+    subtext: "Loading Apple Hall chunk",
+    chunkLabel: "CHUNK: APPLE HALL",
   },
 
   notFound: {
@@ -147,10 +166,11 @@ export const eventContent = {
     enableIdleMob: true,
     enableDayNight: true,
     enableCredits: true,
-    seed: "GAMEFORGE-SAIRAM-2027",
+    seed: "GAMEFORGE-UNITY-2027",
     footerHint: "Press / for commands · Mine 7 hidden diamonds · Try the classic code",
     loaderTips: [
-      "Loading Steve Jobs Hall chunk (First Floor, behind LeoMuthu Stadium)...",
+      "Loading Apple Hall chunk at Sri Sairam Engineering College...",
+      "Tip: Save your scene. Then save it again.",
       "Tip: Bring a valid college ID, laptop with charger, and an Ethernet cable...",
       "Press / on the page to open the secret GameForge console...",
       "Hint: 7 hidden diamond ores are tucked across the biomes...",
@@ -171,7 +191,7 @@ export const eventContent = {
     credits: {
       badge: "TREASURE CREDITS UNLOCKED",
       heading: "GameForge World Credits",
-      subtitle: "Built for Steve Jobs Hall, Sri Sairam Engineering College",
+      subtitle: "Hosted at Apple Hall, Sri Sairam Engineering College",
       lockedHeading: "Treasure Room Sealed",
       lockedBody:
         "Find and click all 7 hidden Diamond Ores across the main page first to unlock this secret credits room.",
@@ -183,15 +203,14 @@ export const eventContent = {
         },
         {
           role: "On-Campus Venue",
-          entries: [
-            "Steve Jobs Hall, First Floor (behind LeoMuthu Stadium)",
-            "Sri Sairam Engineering College",
-          ],
+          entries: ["Apple Hall", "Sri Sairam Engineering College"],
         },
         {
-          role: "Day 1 Resource Person",
-          entries: ["Resource person to be announced"],
-          todo: true,
+          role: "Resource Persons",
+          entries: [
+            "Ganesha",
+            "Tharun Venkata Sai (Founder, 4friends interactive)",
+          ],
         },
       ],
     },
@@ -200,11 +219,11 @@ export const eventContent = {
   nav: {
     items: [
       { label: "Home", href: "#hero" },
-      { label: "Quests", href: "#quests" },
-      { label: "Skill Tree", href: "#skill-tree" },
-      { label: "Run", href: "#run" },
+      { label: "Quest", href: "#quests" },
+      { label: "Menu", href: "#skill-tree" },
+      { label: "Schedule", href: "#schedule" },
       { label: "Venue", href: "#venue" },
-      { label: "Mentor", href: "#mentor" },
+      { label: "Mentors", href: "#mentors" },
       { label: "FAQ", href: "#faq" },
     ] satisfies NavItem[],
     cta: {
@@ -215,26 +234,26 @@ export const eventContent = {
   hero: {
     wordmark: "GAMEFORGE",
     organiserLine: "Organised by IEEE SSIT SEC Student Branch",
+    mentorsLine: "Led by Ganesha and Tharun Venkata Sai",
     typingLines: [
-      "Learn Blender.",
-      "Master Unreal systems.",
-      "Ship a game in 6 hours.",
+      "Learn Unity.",
+      "Learn from game dev mentors.",
+      "Level up your game dev skills.",
     ],
-    chips: ["On Campus", "2 Days", "1 Game"],
+    chips: ["ON CAMPUS", "1 DAY", "UNITY"],
     heroLocation: "Sri Sairam Engineering College",
-    locationLine:
-      "Steve Jobs Hall, First Floor (behind LeoMuthu Stadium), Sri Sairam Engineering College",
+    locationLine: "Apple Hall, Sri Sairam Engineering College",
     splashTexts: [
       "Now with 100% fewer null pointers!",
-      "Don't forget to apply scale!",
+      "Save your scene. Then save it again!",
       "Ctrl+S is your strongest power-up!",
-      "6 hours, 1 game build!",
-      "Default cube sacrificed!",
+      "One engine, infinite possibilities!",
+      "Prefab applied successfully!",
     ],
     countdown: {
-      label: "Countdown to Day 1 Reporting (9:00 AM IST)",
+      label: "Countdown to Reporting Time (9:00 AM IST)",
       timezone: "Asia/Kolkata",
-      targetIso: "2027-01-07T09:00:00+05:30",
+      targetIso: "2027-01-20T09:00:00+05:30",
       units: {
         days: "DAYS",
         hours: "HRS",
@@ -246,7 +265,7 @@ export const eventContent = {
       label: "Register",
     },
     secondaryCta: {
-      label: "View the quests",
+      label: "View the quest",
       href: "#quests",
     },
     eligibilityLine:
@@ -256,31 +275,31 @@ export const eventContent = {
 
   worldInfo: {
     badge: "WORLD INFO",
-    heading: "Enter the Forge. Build on Site.",
+    heading: "Enter the Forge. Level Up with Unity.",
     shortParagraph:
-      "Two days in person at Steve Jobs Hall, Sri Sairam Engineering College on 7 & 8 January 2027. Day 1: learn game dev, Blender 3D and Unreal systems. Day 2: build a game on site in 6 hours.",
+      "One-day, in-person Unity game dev event at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Ganesha and Tharun Venkata Sai (Founder, 4friends interactive). Session details announcing soon.",
     paragraph:
-      "GameForge is a two-day, in-person game development event hosted by IEEE SSIT SEC Student Branch at Steve Jobs Hall, Sri Sairam Engineering College on 7 & 8 January 2027. Day 1 introduces game development fundamentals, Blender for 3D modelling, and Unreal Engine systems. Day 2 turns the hall into a 6-hour Sprintathon where participants build a game on site using what they learned on Day 1.",
+      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027. Two resource persons, Ganesha and Tharun Venkata Sai (Founder, 4friends interactive), will lead the day. Session details will be announced soon.",
     expandLabel: "Read full brief",
     collapseLabel: "Show less",
     stats: [
       {
-        value: 2,
+        value: 1,
         suffix: "",
-        label: "Days",
-        sublabel: "7 & 8 Jan 2027 on campus",
+        label: "Day",
+        sublabel: "20 Jan 2027 on campus",
       },
       {
-        value: 6,
-        suffix: " Hours",
-        label: "Sprintathon",
-        sublabel: "Day 2 on-site build",
+        value: 2,
+        suffix: "",
+        label: "Mentors",
+        sublabel: "Ganesha & Tharun Venkata Sai",
       },
       {
         value: 1,
         suffix: "",
-        label: "Game",
-        sublabel: "Built from Day 1 skills",
+        label: "Engine (Unity)",
+        sublabel: "Focused game dev day",
       },
       {
         value: 0,
@@ -292,11 +311,36 @@ export const eventContent = {
     ] satisfies StatTile[],
   },
 
+  eventDay: {
+    id: "unity-day",
+    questTag: "MAIN QUEST · UNITY",
+    title: "Unity Game Dev Day",
+    subtitle: "In-person Unity session led by two resource persons",
+    date: "Wednesday, 20 January 2027",
+    shortDate: "20 Jan 2027",
+    reportingTime: "9:00 AM IST",
+    reportingTimeTodo: true,
+    timeLabel: "9:00 AM IST (provisional) · Schedule announcing soon",
+    venue: "Apple Hall, Sri Sairam Engineering College",
+    directions: "Directions announcing soon",
+    directionsTodo: true,
+    summary:
+      "An in-person Unity game development day hosted by IEEE SSIT SEC Student Branch at Apple Hall, led by Ganesha and Tharun Venkata Sai.",
+    highlights: [
+      "Unity-focused day",
+      "Two resource persons",
+      "In person at Apple Hall",
+      "Session topics announcing soon",
+    ],
+    tapHint: "Hover or tap to inspect quest",
+    accent: "grass",
+  } satisfies EventDayDetails,
+
   quests: {
-    badge: "TWO QUESTS",
-    heading: "Day 1 Learn. Day 2 Build.",
+    badge: "MAIN QUEST",
+    heading: "One Day. One Engine. Unity.",
     subheading:
-      "Hover or tap a quest card to inspect what is confirmed for each day.",
+      "Hover or tap the quest card to inspect confirmed event details.",
     labels: {
       date: "DATE",
       time: "REPORTING",
@@ -305,130 +349,73 @@ export const eventContent = {
       tapToFlip: "Tap to flip",
       flipBack: "Tap to return",
     },
-    items: [
-      {
-        id: "day-1",
-        questTag: "QUEST 01 · LEARN",
-        title: 'Day 1: "Learn"',
-        subtitle: "Game Dev Fundamentals, Blender & Unreal Engine Systems",
-        date: "Thursday, 7 January 2027",
-        time: "9:00 AM IST · Schedule details coming soon",
-        timeTodo: true,
-        // Stored per day so Day 1 and Day 2 venues can be updated independently
-        venue:
-          "Steve Jobs Hall, First Floor (behind LeoMuthu Stadium), Sri Sairam Engineering College",
-        summary:
-          "A resource person walks you through game development fundamentals, Blender (3D modelling), and Unreal Engine systems.",
-        highlights: [
-          "Game development fundamentals",
-          "Blender for 3D modelling",
-          "Unreal Engine systems",
-          "Schedule details coming soon",
-        ],
-        tapHint: "Hover or tap to inspect quest",
-        accent: "grass",
-      },
-      {
-        id: "day-2",
-        questTag: "QUEST 02 · BUILD",
-        title: 'Day 2: "Build"',
-        subtitle: "6-Hour On-Site Game Sprintathon",
-        date: "Friday, 8 January 2027",
-        time: "9:00 AM IST · Schedule details coming soon",
-        timeTodo: true,
-        // Stored per day so Day 1 and Day 2 venues can be updated independently
-        venue:
-          "Steve Jobs Hall, First Floor (behind LeoMuthu Stadium), Sri Sairam Engineering College",
-        summary:
-          "A 6-hour on-site Sprintathon at Steve Jobs Hall where you build a game based on what was taught on Day 1.",
-        highlights: [
-          "6-hour on-site Sprintathon format",
-          "Build a game using Day 1 lessons",
-          "Report at 9:00 AM IST · carry valid college ID",
-          "Schedule details coming soon",
-        ],
-        tapHint: "Hover or tap to inspect quest",
-        accent: "diamond",
-      },
-    ] satisfies QuestItem[],
   },
 
   skillTree: {
-    badge: "SKILL TREE",
-    heading: "Day 1 Curriculum",
+    badge: "WHAT'S ON THE MENU",
+    heading: "What's on the Menu",
     subheading:
-      "Core tracks covered on Day 1 before the 6-hour Sprintathon begins.",
+      "A single focused day around Unity — detailed session topics announcing soon.",
     tiles: [
       {
-        id: "fundamentals",
-        title: "Game Dev Fundamentals",
-        xpBadge: "TRACK 01 · CORE",
-        short: "Core principles behind how games come together.",
-        blurb: "Core principles behind how interactive games are designed and structured.",
-        tags: ["Game Dev", "Day 1", "Announcing Soon"],
+        id: "unity-engine",
+        title: "Unity Engine",
+        xpBadge: "CORE FOCUS",
+        short: "Core focus of the day around Unity game development.",
+        blurb: "The entire event centres on getting hands-on with the Unity game engine.",
+        tags: ["Unity", "Core Focus", "Topics Announcing Soon"],
         icon: "pickaxe",
         accentColor: "#5DAE3B",
         todo: true,
       },
       {
-        id: "blender",
-        title: "Blender (3D Modelling)",
-        xpBadge: "TRACK 02 · 3D ART",
-        short: "Introduction to 3D modelling using Blender.",
-        blurb: "Introduction to crafting 3D models and assets using Blender.",
-        tags: ["Blender", "3D Modelling", "Announcing Soon"],
-        icon: "anvil",
-        accentColor: "#F97316",
-        todo: true,
-      },
-      {
-        id: "unreal",
-        title: "Unreal Engine Systems",
-        xpBadge: "TRACK 03 · ENGINE",
-        short: "Building interactive gameplay with Unreal Engine systems.",
-        blurb: "Understanding Unreal Engine systems to connect your game elements.",
-        tags: ["Unreal Engine", "Systems", "Announcing Soon"],
-        icon: "redstone",
+        id: "mentor-sessions",
+        title: "Mentor Sessions",
+        xpBadge: "TWO MENTORS",
+        short: "Guided by Ganesha and Tharun Venkata Sai.",
+        blurb:
+          "Two resource persons, Ganesha and Tharun Venkata Sai (Founder, 4friends interactive), lead the day.",
+        tags: ["Ganesha", "Tharun Venkata Sai", "4friends interactive"],
+        icon: "compass",
         accentColor: "#4AEDD9",
         todo: true,
       },
       {
-        id: "day2-flow",
-        title: "Day 2 Sprintathon",
-        xpBadge: "TRACK 04 · BUILD",
-        short: "Six hours on site to build a game from Day 1 lessons.",
-        blurb: "A 6-hour on-site Sprintathon where you build a game based on Day 1.",
-        tags: ["Sprintathon", "6 Hours", "Announcing Soon"],
-        icon: "compass",
+        id: "topics-locked",
+        title: "Session topics unlocking soon",
+        xpBadge: "LOCKED · PENDING",
+        short: "Session topics announcing soon.",
+        blurb: "Exact session topics and hands-on focus areas will be shared once finalised.",
+        tags: ["Announcing Soon", "Apple Hall", "20 Jan 2027"],
+        icon: "redstone",
         accentColor: "#FCDB05",
+        locked: true,
         todo: true,
       },
     ] satisfies SkillNode[],
   },
 
   runTimeline: {
-    badge: "THE 6-HOUR RUN",
-    heading: "Day 2 Sprintathon Flow",
-    subheading:
-      "Friday, 8 January 2027 · Reporting at 9:00 AM IST · 6-hour on-site Sprintathon.",
-    hotbarLabel: "SPRINT HOTBAR",
-    hotbarStatusSuffix: "6-HR SPRINTATHON",
+    badge: "EVENT DAY SCHEDULE",
+    heading: "Event Day Schedule",
+    subheading: "Wednesday, 20 January 2027 · Apple Hall, Sri Sairam Engineering College",
     teaserBadge: "ANNOUNCING SOON",
-    teaserHeading: "Hour-by-hour schedule coming soon",
+    teaserHeading: "Session-by-session schedule coming soon",
     teaserBody:
-      "The 6-hour Sprintathon on Friday, 8 January 2027 starts after 9:00 AM IST reporting at Steve Jobs Hall. Exact start, break, and end timings will be shared once finalised.",
+      "Wednesday, 20 January 2027 · Reporting at 9:00 AM IST · The session-by-session schedule will be shared once finalised.",
     scheduleTodo: true,
   },
 
   venue: {
     badge: "OVERWORLD VENUE",
-    arenaLabel: "ON-CAMPUS ARENA",
-    heading: "Steve Jobs Hall",
-    directions: "First Floor (behind LeoMuthu Stadium)",
+    arenaLabel: "ON-CAMPUS VENUE",
+    heading: "Apple Hall",
     institution: "Sri Sairam Engineering College",
     subheading:
-      "In-person on both days (7 & 8 January 2027). Report by 9:00 AM IST with a valid college ID.",
-    address: "First Floor (behind LeoMuthu Stadium), Sri Sairam Engineering College",
+      "In-person on Wednesday, 20 January 2027. Report by 9:00 AM IST with a valid college ID.",
+    directionsLabel: "DIRECTIONS",
+    directions: "Directions announcing soon",
+    directionsTodo: true,
     maps: {
       url: "https://maps.google.com/?q=Sri+Sairam+Engineering+College",
       label: "Open in Google Maps",
@@ -437,16 +424,24 @@ export const eventContent = {
     logistics: [
       {
         title: "Check-In",
-        short: "Report by 9:00 AM IST on both days; carry a valid college ID.",
+        short: "Report by 9:00 AM IST; carry a valid college ID.",
         detail:
-          "Reporting time is 9:00 AM IST on both 7 and 8 January 2027. Carry a valid college ID and show it at check-in; entry may be refused without it.",
+          "Report by 9:00 AM IST; carry a valid college ID and show it at check-in. Entry may be refused without it.",
         icon: "ticket",
+      },
+      {
+        title: "Directions",
+        short: "Exact location inside the campus announcing soon.",
+        detail:
+          "Apple Hall is at Sri Sairam Engineering College. Exact location and directions inside the campus will be shared before the event.",
+        icon: "compass",
+        todo: true,
       },
       {
         title: "What to Bring",
         short: "Valid college ID, laptop with charger, and an Ethernet cable.",
         detail:
-          "Bring a valid college ID, a laptop with its charger, and an Ethernet cable. Required software setup details will be shared after the resource person is finalised.",
+          "Bring a valid college ID, laptop with charger, and an Ethernet cable. Unity setup instructions will be shared before the event.",
         icon: "laptop",
         todo: true,
       },
@@ -454,7 +449,7 @@ export const eventContent = {
         title: "Power & Network",
         short: "Power sockets and hall Ethernet available; bring your own cable.",
         detail:
-          "Power sockets are available across the hall. Steve Jobs Hall provides wired Ethernet connectivity rather than relying on Wi-Fi, so bring your own Ethernet cable.",
+          "Power sockets are available across Apple Hall, and the hall provides wired Ethernet connectivity rather than relying on Wi-Fi, so bring your own Ethernet cable.",
         icon: "bolt",
       },
       {
@@ -475,35 +470,60 @@ export const eventContent = {
   },
 
   rulebook: {
-    badge: "RULEBOOK",
-    heading: "Sprintathon Rules",
-    subheading: "Official guidelines ahead of the Day 2 floor.",
+    badge: "GUIDELINES",
+    heading: "Event Guidelines",
+    subheading: "Official participant guidelines ahead of the event at Apple Hall.",
     teaserBadge: "ANNOUNCING SOON",
-    teaserHeading: "Full Sprintathon rules will be announced soon",
+    teaserHeading: "Full guidelines will be announced soon",
     teaserBody:
-      "Team size limits, submission steps, and evaluation criteria will be shared by the organisers before Day 2. Meanwhile, review the event Terms & Conditions.",
+      "Detailed event-day instructions and activity guidelines will be shared by the organisers before the event. Meanwhile, review the event Terms & Conditions.",
     termsButtonLabel: "Read Terms & Conditions",
     todo: true,
   },
 
-  mentor: {
-    badge: "RESOURCE PERSON",
-    heading: "Meet the Mentor",
-    subheading:
-      "Guiding Day 1 in game development fundamentals, Blender, and Unreal Engine systems.",
-    lockedTag: "LOCKED · SLOT PENDING",
-    title: "Resource person to be announced",
-    subtitle: "Announcing soon",
-    note: "Our Day 1 speaker covering game development fundamentals, Blender (3D modelling), and Unreal Engine systems will be announced shortly.",
-    topics: ["Game Dev", "Blender 3D", "Unreal Systems"],
-    todo: true,
+  mentors: {
+    badge: "RESOURCE PERSONS",
+    heading: "Meet the Mentors",
+    subheading: "Your resource persons for the day",
+    photoComingSoon: "Photo coming soon",
+    // Expected asset locations when photos arrive:
+    // public/mentors/ganesha.jpg -> photo: "/mentors/ganesha.jpg"
+    // public/mentors/tharun-venkata-sai.jpg -> photo: "/mentors/tharun-venkata-sai.jpg"
+    items: [
+      {
+        slug: "ganesha",
+        name: "Ganesha",
+        role: "Resource person",
+        photo: null,
+        photoTodo: true,
+        expectedPhotoPath: "/public/mentors/ganesha.jpg",
+        bio: "",
+        bioTodo: true,
+        linkLabel: "@ganesha.waves",
+        linkHref: "https://www.instagram.com/ganesha.waves/",
+        linkPlatform: "instagram",
+      },
+      {
+        slug: "tharun-venkata-sai",
+        name: "Tharun Venkata Sai",
+        role: "Founder, 4friends interactive",
+        photo: null,
+        photoTodo: true,
+        expectedPhotoPath: "/public/mentors/tharun-venkata-sai.jpg",
+        bio: "",
+        bioTodo: true,
+        linkLabel: "",
+        linkHref: "",
+        linkTodo: true,
+      },
+    ] satisfies MentorProfile[],
   },
 
   rewards: {
     showRewards: true,
     badge: "LOOT CHESTS",
     heading: "Prizes & Rewards",
-    subheading: "Prize details are currently locked until final confirmation.",
+    subheading: "Prize details are currently locked until official confirmation.",
     todo: true,
     chests: [
       {
@@ -540,25 +560,26 @@ export const eventContent = {
         slot: "01",
         question: "Where is GameForge held, and when should I report?",
         answer:
-          "GameForge is an in-person, two-day event on Thursday, 7 January 2027 and Friday, 8 January 2027 at Steve Jobs Hall, First Floor (behind LeoMuthu Stadium), Sri Sairam Engineering College. Reporting time on both days is 9:00 AM IST; full schedule details are coming soon.",
+          "GameForge is a one-day, in-person event on Wednesday, 20 January 2027 at Apple Hall, Sri Sairam Engineering College. Provisional reporting time is 9:00 AM IST; carry a valid college ID. Exact directions inside the campus are announcing soon.",
       },
       {
         slot: "02",
         question: "What should I bring, and what software is required?",
         answer:
-          "Bring a valid college ID, a laptop with its charger, and an Ethernet cable. Required software setup details will be shared after the resource person is finalised.",
+          "Bring a valid college ID, a laptop with its charger, and an Ethernet cable. Unity setup instructions will be shared before the event.",
       },
       {
         slot: "03",
-        question: "What is the allowed team size for Day 2?",
-        answer: "Announcing soon.",
+        question: "What will happen on the event day?",
+        answer:
+          "It is a Unity-focused day led by two resource persons. The schedule and session topics will be announced soon.",
         todo: true,
       },
       {
         slot: "04",
-        question: "What will we learn on Day 1 and build on Day 2?",
+        question: "Who are the resource persons?",
         answer:
-          "Day 1 covers game development fundamentals, Blender (3D modelling), and Unreal Engine systems. Day 2 is a 6-hour on-site Sprintathon where participants build a game based on what was taught on Day 1.",
+          "Ganesha (@ganesha.waves) and Tharun Venkata Sai, Founder of 4friends interactive.",
       },
       {
         slot: "05",
@@ -570,7 +591,7 @@ export const eventContent = {
         slot: "06",
         question: "Are power sockets, network, food, and refreshments provided?",
         answer:
-          "Power sockets are available, and the hall has wired Ethernet connectivity instead of relying on Wi-Fi — please bring your own Ethernet cable. Refreshments are provided for all participants, while food is provided for participants from outside colleges only.",
+          "Power sockets are available, and Apple Hall has wired Ethernet connectivity instead of relying on Wi-Fi — please bring your own Ethernet cable. Refreshments are provided for all participants, while food is provided for participants from outside colleges only.",
       },
       {
         slot: "07",
@@ -589,16 +610,16 @@ export const eventContent = {
         slot: "09",
         question: "Are beginners welcome?",
         answer:
-          "Yes — beginners are fully welcome! Day 1 starts from game development fundamentals, Blender (3D modelling), and Unreal Engine systems before the Day 2 Sprintathon.",
+          "Yes — beginners are fully welcome! Whether you are completely new to Unity or already tinkering with games, you are welcome to join us at Apple Hall.",
       },
     ] satisfies FaqItem[],
   },
 
   respawn: {
     badge: "RESPAWN POINT",
-    heading: "Ready to Forge Your Game?",
+    heading: "Ready to Level Up with Unity?",
     subheading:
-      "Claim your in-person seat at Steve Jobs Hall, Sri Sairam Engineering College. Hold the block to review Terms & Conditions and register.",
+      "Learn Unity from game dev mentors at Sri Sairam Engineering College. Hold the block to review Terms & Conditions and register for Apple Hall.",
     holdLabel: "Hold to join the world",
     holdingLabel: "Charging spawn...",
     completedLabel: "Terms unlocked! Opening...",
@@ -636,12 +657,12 @@ export const eventContent = {
       {
         id: 3,
         title: "Venue and attendance",
-        body: "GameForge is an in-person event held on 7 and 8 January 2027 at Steve Jobs Hall (first floor, behind LeoMuthu Stadium), Sri Sairam Engineering College. Participants must report by 9:00 AM on both days. Day 2 is a 6-hour Sprintathon.",
+        body: "GameForge is an in-person, one-day event held on 20 January 2027 at Apple Hall, Sri Sairam Engineering College. Participants must report by 9:00 AM.",
       },
       {
         id: 4,
         title: "Identification",
-        body: "Carry a valid college ID on both days and show it at check-in. Entry may be refused without it.",
+        body: "Carry a valid college ID and show it at check-in. Entry may be refused without it.",
       },
       {
         id: 5,
@@ -651,7 +672,7 @@ export const eventContent = {
       {
         id: 6,
         title: "Software",
-        body: "Participants must have the required software set up on their laptops. Details will be shared after the resource person is confirmed.",
+        body: "Participants must set up Unity on their laptops before the event. Setup instructions will be shared by the organisers.",
       },
       {
         id: 7,
@@ -670,13 +691,13 @@ export const eventContent = {
       },
       {
         id: 10,
-        title: "Teams, rules, judging and prizes",
+        title: "Rules, activities and prizes",
         body: "These will be announced by the organisers before the event. Participants agree to follow them once published.",
       },
       {
         id: 11,
         title: "Original work",
-        body: "Games built during the Sprintathon must be the participants' own work created during the event. Third-party or free-licence assets must be credited. Plagiarism may lead to disqualification.",
+        body: "Any project or code created during the event must be the participant's own work. Third-party or free-licence assets must be credited. Plagiarism may lead to disqualification.",
       },
       {
         id: 12,
@@ -705,8 +726,7 @@ export const eventContent = {
     organiserLabel: "ORGANISER",
     organiser: "IEEE SSIT SEC Student Branch",
     venueLabel: "VENUE",
-    venue:
-      "Steve Jobs Hall, First Floor (behind LeoMuthu Stadium), Sri Sairam Engineering College",
+    venue: "Apple Hall, Sri Sairam Engineering College",
     contact: {
       // Set visible: true once an official contact email/handle is available
       visible: false,
@@ -724,7 +744,7 @@ export const eventContent = {
       {
         label: "LinkedIn",
         icon: "linkedin",
-        href: "https://www.linkedin.com/company/ieee_ssit_sec/",
+        href: "https://www.linkedin.com/company/ieee-ssit-sec/",
       },
     ] satisfies SocialLink[],
     finalAuthorityLine: "Decisions are subject to Event Coordinators.",
@@ -744,12 +764,12 @@ export const eventContent = {
     achievements: {
       hero: "Spawned in the Overworld",
       "world-info": "Surveyed the World Info",
-      quests: "Accepted the Two Quests",
-      "skill-tree": "Reached the Skill Tree",
-      run: "Checked the 6-Hour Clock",
-      venue: "Locked Coordinates: Steve Jobs Hall",
-      rulebook: "Visited the Rulebook",
-      mentor: "Checked Resource Person Status",
+      quests: "Accepted the Unity Quest",
+      "skill-tree": "Checked What's on the Menu",
+      schedule: "Checked Event Day Schedule",
+      venue: "Locked Coordinates: Apple Hall",
+      guidelines: "Visited Event Guidelines",
+      mentors: "Met the Resource Persons",
       rewards: "Spotted the Locked Chests",
       faq: "Checked the Inventory FAQ",
       respawn: "Respawn Point Activated",

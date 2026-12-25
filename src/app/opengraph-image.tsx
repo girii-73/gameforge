@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
               letterSpacing: "2px",
             }}
           >
-            ON CAMPUS · 2 DAYS · 1 GAME
+            1 DAY · UNITY · 20 JAN 2027
           </span>
         </div>
 
@@ -93,7 +93,7 @@ export default function OpenGraphImage() {
         >
           <span>{eventContent.hero.locationLine}</span>
           <span style={{ color: "#5DAE3B", fontWeight: 700 }}>
-            DAY 1 LEARN · DAY 2 BUILD
+            UNITY · APPLE HALL · IN PERSON
           </span>
         </div>
       </div>

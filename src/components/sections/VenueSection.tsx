@@ -4,6 +4,8 @@ import { ExpandableCopy } from "@/components/ui/ExpandableCopy";
 import { eventContent } from "@/content/event";
 
 export function VenueSection() {
+  const day = eventContent.eventDay;
+
   return (
     <section
       id="venue"
@@ -35,22 +37,20 @@ export function VenueSection() {
               <h3 className="mt-3 font-sub-pixel text-2xl font-bold text-[var(--gf-ink)]">
                 {eventContent.venue.heading}
               </h3>
-              <p className="mt-1 font-sans text-base font-bold text-[var(--gf-accent-cyan)]">
-                {eventContent.venue.directions}
-              </p>
-              <p className="text-base font-semibold text-[var(--gf-ink)]">
+              <p className="mt-1 font-sans text-base font-semibold text-[var(--gf-ink)]">
                 {eventContent.venue.institution}
               </p>
+              <p className="mt-2 font-sans text-sm font-medium text-[var(--gf-accent-cyan)]">
+                {eventContent.venue.directions}
+              </p>
 
-              <div className="mt-5 space-y-2.5 border-t-2 border-[var(--gf-border-subtle)] pt-4 text-sm">
-                {eventContent.quests.items.map((day) => (
-                  <div key={day.id} className="flex flex-col gap-0.5">
-                    <span className="font-sans font-semibold text-[var(--gf-accent-gold)]">
-                      {day.title} · {day.date}
-                    </span>
-                    <span className="text-[var(--gf-ink-muted)]">{day.time}</span>
-                  </div>
-                ))}
+              <div className="mt-5 space-y-2 border-t-2 border-[var(--gf-border-subtle)] pt-4 text-sm">
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-sans font-semibold text-[var(--gf-accent-gold)]">
+                    {day.title} · {day.date}
+                  </span>
+                  <span className="text-[var(--gf-ink-muted)]">{day.timeLabel}</span>
+                </div>
               </div>
             </div>
 
@@ -66,40 +66,32 @@ export function VenueSection() {
             </div>
           </div>
 
-          {/* 5 Confirmed On-Site Logistics Slots */}
+          {/* 6 On-Site Logistics Slots */}
           <div className="lg:col-span-7 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0">
-            {eventContent.venue.logistics.map((item, idx) => {
-              const spanFullOnTabletPlus =
-                eventContent.venue.logistics.length % 2 === 1 &&
-                idx === eventContent.venue.logistics.length - 1;
-
-              return (
-                <div
-                  key={item.title}
-                  className={`pixel-slot flex w-[76vw] shrink-0 snap-start flex-col justify-between p-4 sm:p-5 sm:w-auto ${
-                    spanFullOnTabletPlus ? "sm:col-span-2" : ""
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface-elevated)] p-2">
-                      <PixelVenueIcon icon={item.icon} className="w-7 h-7" />
-                    </div>
-                    <h3 className="font-sub-pixel text-lg font-bold text-[var(--gf-ink)]">
-                      {item.title}
-                    </h3>
+            {eventContent.venue.logistics.map((item) => (
+              <div
+                key={item.title}
+                className="pixel-slot flex w-[76vw] shrink-0 snap-start flex-col justify-between p-4 sm:p-5 sm:w-auto"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface-elevated)] p-2">
+                    <PixelVenueIcon icon={item.icon} className="w-7 h-7" />
                   </div>
-                  <div className="mt-3">
-                    <ExpandableCopy
-                      shortText={item.short}
-                      longText={item.detail}
-                      expandLabel={eventContent.worldInfo.expandLabel}
-                      collapseLabel={eventContent.worldInfo.collapseLabel}
-                      className="text-sm sm:text-base leading-relaxed text-[var(--gf-ink-muted)]"
-                    />
-                  </div>
+                  <h3 className="font-sub-pixel text-lg font-bold text-[var(--gf-ink)]">
+                    {item.title}
+                  </h3>
                 </div>
-              );
-            })}
+                <div className="mt-3">
+                  <ExpandableCopy
+                    shortText={item.short}
+                    longText={item.detail}
+                    expandLabel={eventContent.worldInfo.expandLabel}
+                    collapseLabel={eventContent.worldInfo.collapseLabel}
+                    className="text-sm sm:text-base leading-relaxed text-[var(--gf-ink-muted)]"
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

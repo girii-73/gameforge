@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import TiltedCard from "@/components/TiltedCard";
-import { PixelSilhouettePortrait } from "@/components/pixel/PixelIcons";
+import { PixelSilhouettePortrait, PixelSocialIcon } from "@/components/pixel/PixelIcons";
 import { eventContent } from "@/content/event";
 import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
 
@@ -10,82 +11,102 @@ export function MentorSection() {
 
   return (
     <section
-      id="mentor"
+      id="mentors"
       className="relative bg-[var(--gf-bg)] px-4 py-14 sm:px-6 sm:py-20"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <div className="mb-8 text-center">
           <span className="inline-block border-2 border-[#090C16] bg-[#5DAE3B] px-3 py-1 font-display-pixel text-[10px] text-[#090C16] shadow-[3px_3px_0_#090C16]">
-            {eventContent.mentor.badge}
+            {eventContent.mentors.badge}
           </span>
           <h2 className="mt-4 font-display-pixel text-[clamp(1rem,4vw,1.5rem)] text-[var(--gf-ink)] leading-snug">
-            {eventContent.mentor.heading}
+            {eventContent.mentors.heading}
           </h2>
           <p className="mt-2 font-sans text-base sm:text-lg text-[var(--gf-ink-muted)]">
-            {eventContent.mentor.subheading}
+            {eventContent.mentors.subheading}
           </p>
         </div>
 
-        <div className="pixel-panel grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 p-6 sm:p-8 bg-[var(--gf-surface)] items-center">
-          {/* Locked Pixel Silhouette Card */}
-          <div className="md:col-span-5 flex justify-center gf-voxel-scope">
-            <div className="w-[220px] sm:w-[240px]">
-              <TiltedCard
-                altText={eventContent.mentor.title}
-                captionText={eventContent.mentor.lockedTag}
-                containerHeight="240px"
-                containerWidth="240px"
-                imageHeight="240px"
-                imageWidth="240px"
-                radius={0}
-                rotateAmplitude={isTouch || reducedMotion ? 0 : 8}
-                scaleOnHover={isTouch || reducedMotion ? 1 : 1.02}
-                glare={isTouch ? 0 : 0.18}
-                shadow={0}
-                showTooltip={false}
-                displayOverlayContent={true}
-                overlayContent={
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 border-2 border-[#090C16] bg-[#0E1220]/95 px-2 py-1 text-center font-display-pixel text-[9px] text-[#FCDB05]">
-                    {eventContent.mentor.lockedTag}
-                  </div>
-                }
-                className="mx-auto"
-              >
-                <div className="h-full w-full border-2 border-[#090C16] bg-[#111626] p-3">
-                  <PixelSilhouettePortrait className="h-full w-full" />
-                </div>
-              </TiltedCard>
-            </div>
-          </div>
-
-          {/* Teaser Copy */}
-          <div className="md:col-span-7 flex flex-col justify-center">
-            <span className="inline-block self-start border border-[#090C16] bg-[#1C243C] px-2.5 py-1 font-display-pixel text-[9px] text-[#4AEDD9]">
-              {eventContent.mentor.subtitle}
-            </span>
-
-            <h3 className="mt-3 font-sans text-2xl sm:text-3xl font-bold text-[var(--gf-ink)]">
-              {eventContent.mentor.title}
-            </h3>
-
-            <p className="mt-3 font-sans text-base leading-relaxed text-[var(--gf-ink-muted)]">
-              {eventContent.mentor.note}
-            </p>
-
-            <ul
-              className="mt-5 flex flex-wrap gap-2"
-              aria-label="Day 1 focus areas"
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          {eventContent.mentors.items.map((mentor) => (
+            <article
+              key={mentor.slug}
+              className="pixel-panel flex flex-col items-center justify-between gap-6 p-6 sm:p-8 bg-[var(--gf-surface)] text-center"
             >
-              {eventContent.mentor.topics.map((topic) => (
-                <li
-                  key={topic}
-                  className="border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface-elevated)] px-3 py-1 font-sub-pixel text-sm font-bold text-[var(--gf-accent-grass)]"
-                >
-                  {topic}
-                </li>
-              ))}
-            </ul>
-          </div>
+              <div className="flex flex-col items-center w-full">
+                {/* Portrait Tile with TiltedCard */}
+                <div className="gf-voxel-scope w-[210px] sm:w-[228px]">
+                  <TiltedCard
+                    altText={mentor.name}
+                    captionText={mentor.photo ? mentor.name : eventContent.mentors.photoComingSoon}
+                    containerHeight="220px"
+                    containerWidth="220px"
+                    imageHeight="220px"
+                    imageWidth="220px"
+                    radius={0}
+                    rotateAmplitude={isTouch || reducedMotion ? 0 : 8}
+                    scaleOnHover={isTouch || reducedMotion ? 1 : 1.02}
+                    glare={isTouch ? 0 : 0.18}
+                    shadow={0}
+                    showTooltip={false}
+                    displayOverlayContent={!mentor.photo}
+                    overlayContent={
+                      !mentor.photo ? (
+                        <div className="absolute top-2.5 right-2.5 border-2 border-[#090C16] bg-[#0E1220]/95 px-2 py-1 font-display-pixel text-[8px] text-[#FCDB05]">
+                          {eventContent.mentors.photoComingSoon}
+                        </div>
+                      ) : undefined
+                    }
+                    className="mx-auto"
+                  >
+                    <div className="relative h-full w-full border-2 border-[#090C16] bg-[#111626] p-3 overflow-hidden">
+                      {mentor.photo ? (
+                        <Image
+                          src={mentor.photo}
+                          alt={mentor.name}
+                          fill
+                          sizes="220px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <PixelSilhouettePortrait className="h-full w-full" />
+                      )}
+                    </div>
+                  </TiltedCard>
+                </div>
+
+                <h3 className="mt-5 font-sans text-2xl font-bold text-[var(--gf-ink)]">
+                  {mentor.name}
+                </h3>
+
+                <p className="mt-1.5 font-sans text-base font-semibold text-[var(--gf-accent-cyan)]">
+                  {mentor.role}
+                </p>
+
+                {mentor.bio && (
+                  <p className="mt-3 max-w-sm font-sans text-sm sm:text-base leading-relaxed text-[var(--gf-ink-muted)]">
+                    {mentor.bio}
+                  </p>
+                )}
+              </div>
+
+              {mentor.linkHref && mentor.linkLabel && (
+                <div className="pt-2">
+                  <a
+                    href={mentor.linkHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pixel-btn pixel-btn-diamond inline-flex min-h-[44px] items-center gap-2 px-4 py-2.5 text-sm"
+                  >
+                    {mentor.linkPlatform && (
+                      <PixelSocialIcon icon={mentor.linkPlatform} className="w-4 h-4" />
+                    )}
+                    <span>{mentor.linkLabel}</span>
+                  </a>
+                </div>
+              )}
+            </article>
+          ))}
         </div>
       </div>
     </section>

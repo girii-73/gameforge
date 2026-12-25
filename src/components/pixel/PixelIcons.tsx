@@ -151,9 +151,12 @@ export function PixelVenueIcon({
   icon,
   className = "w-7 h-7",
 }: {
-  icon: "ticket" | "laptop" | "bolt" | "apple" | "badge";
+  icon: "ticket" | "compass" | "laptop" | "bolt" | "apple" | "badge";
   className?: string;
 }) {
+  if (icon === "compass") {
+    return <PixelCompassIcon className={className} />;
+  }
   if (icon === "ticket") {
     return (
       <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
@@ -294,7 +297,7 @@ export function PixelAvatarPortrait({ className = "w-full h-full" }: IconProps) 
       className={`pixelated ${className}`}
       shapeRendering="crispEdges"
       role="img"
-      aria-label="16-bit pixel mentor avatar placeholder"
+      aria-label="16-bit pixel avatar"
     >
       <rect width="24" height="24" fill="#151B2E" />
       <rect x="2" y="2" width="2" height="2" fill="#1C243C" />

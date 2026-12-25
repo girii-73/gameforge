@@ -9,7 +9,7 @@ export function RulebookSection() {
 
   return (
     <section
-      id="rulebook"
+      id="guidelines"
       className="relative bg-[var(--gf-bg-alt)] px-4 py-14 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-4xl">

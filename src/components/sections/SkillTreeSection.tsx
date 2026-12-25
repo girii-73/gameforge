@@ -12,7 +12,13 @@ import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
 
 function SkillCardBody({ tile }: { tile: SkillNode }) {
   return (
-    <div className="flex h-full w-full flex-col justify-between p-5 sm:p-6 bg-[var(--gf-surface)]">
+    <div
+      className={`flex h-full w-full flex-col justify-between p-5 sm:p-6 ${
+        tile.locked
+          ? "bg-[var(--gf-surface-elevated)]/90 border border-dashed border-[#FCDB05]/50"
+          : "bg-[var(--gf-surface)]"
+      }`}
+    >
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="pixel-slot grid h-12 w-12 shrink-0 place-items-center p-2">
@@ -26,7 +32,7 @@ function SkillCardBody({ tile }: { tile: SkillNode }) {
           </span>
         </div>
 
-        <h3 className="mt-4 font-sub-pixel text-xl sm:text-2xl font-bold text-[var(--gf-ink)]">
+        <h3 className="mt-4 font-sans text-xl sm:text-2xl font-bold text-[var(--gf-ink)]">
           {tile.title}
         </h3>
 
@@ -169,8 +175,8 @@ export function SkillTreeSection() {
             <div className="gf-voxel-scope">
               <MagicBento
                 items={items}
-                columns={2}
-                rowHeight={256}
+                columns={3}
+                rowHeight={276}
                 gap={16}
                 radius={0}
                 theme="dark"
