@@ -97,7 +97,7 @@ export interface TermsClause {
  * - Campus & Venue: Apple Hall, Sri Sairam Engineering College
  * - Date: Wednesday, 20 January 2027 (provisional reporting: 9:00 AM IST)
  * - Resource persons: Vigneshwara K (R&D Executive, XR · Sri Sairam Techno
- *   Incubator Foundation) and Tharun Venkata Sai (Founder, 4Friends Interactive)
+ *   Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive)
  *
  * Fields with `todo: true` mark items still to be verified or finalised later.
  */
@@ -105,7 +105,7 @@ export const eventContent = {
   meta: {
     title: "GameForge — 1-Day In-Person Unity Game Dev Event",
     description:
-      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (Founder, 4Friends Interactive).",
+      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive).",
     siteUrl: "https://gameforge-ssit.vercel.app",
     keywords: [
       "GameForge",
@@ -205,7 +205,7 @@ export const eventContent = {
           role: "Resource Persons",
           entries: [
             "Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation)",
-            "Tharun Venkata Sai (Founder, 4Friends Interactive)",
+            "Tharun Venkata Sai (4Friends Interactive)",
           ],
         },
       ],
@@ -271,9 +271,9 @@ export const eventContent = {
     badge: "WORLD INFO",
     heading: "Enter the Forge. Level Up with Unity.",
     shortParagraph:
-      "One-day, in-person Unity game dev event at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (Founder, 4Friends Interactive). Session details announcing soon.",
+      "One-day, in-person Unity game dev event at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive). Session details announcing soon.",
     paragraph:
-      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027. Two resource persons, Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (Founder, 4Friends Interactive), will lead the day. Session details will be announced soon.",
+      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027. Two resource persons, Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive), will lead the day. Session details will be announced soon.",
     expandLabel: "Read full brief",
     collapseLabel: "Show less",
     stats: [
@@ -368,7 +368,7 @@ export const eventContent = {
         xpBadge: "TWO MENTORS",
         short: "Guided by Vigneshwara K and Tharun Venkata Sai.",
         blurb:
-          "Two resource persons, Vigneshwara K and Tharun Venkata Sai (Founder, 4Friends Interactive), lead the day.",
+          "Two resource persons, Vigneshwara K and Tharun Venkata Sai (4Friends Interactive), lead the day.",
         tags: ["Vigneshwara K", "Tharun Venkata Sai", "4Friends Interactive"],
         icon: "compass",
         accentColor: "#4AEDD9",
@@ -477,7 +477,7 @@ export const eventContent = {
       {
         slug: "tharun-venkata-sai",
         name: "Tharun Venkata Sai",
-        role: "Founder, 4Friends Interactive",
+        role: "4Friends Interactive",
         photo: "/mentors/tharun-venkata-sai.jpg",
         photoPosition: "46% 20%",
         bio: "",
@@ -520,7 +520,7 @@ export const eventContent = {
         slot: "04",
         question: "Who are the resource persons?",
         answer:
-          "Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai, Founder, 4Friends Interactive.",
+          "Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai, 4Friends Interactive.",
       },
       {
         slot: "05",
