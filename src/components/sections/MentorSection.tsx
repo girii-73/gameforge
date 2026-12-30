@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { DiamondOreSpot } from "@/components/pixel/DiamondOreSpot";
 import { PixelExternalLinkIcon, PixelSilhouettePortrait } from "@/components/pixel/PixelIcons";
 import { eventContent, type MentorProfile } from "@/content/event";
 
@@ -102,9 +101,6 @@ export function MentorSection() {
           ))}
         </div>
       </div>
-
-      {/* Hidden Diamond Ore #6 */}
-      <DiamondOreSpot diamondId="mentors" className="absolute right-3 bottom-3" />
     </section>
   );
 }

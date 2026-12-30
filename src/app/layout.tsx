@@ -55,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       data-theme="night"
       className={`${pressStart2P.variable} ${pixelifySans.variable} ${inter.variable} h-full antialiased`}
     >

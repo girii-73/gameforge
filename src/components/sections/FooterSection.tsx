@@ -10,7 +10,7 @@ import {
 import { eventContent } from "@/content/event";
 
 export function FooterSection() {
-  const { theme, toggleTheme, openConsole, openTermsModal, foundDiamonds, registerLogoTap } =
+  const { theme, toggleTheme, openConsole, openTermsModal, registerLogoTap } =
     useGameWorld();
   const isDay = theme === "day";
 
@@ -116,16 +116,14 @@ export function FooterSection() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5">
-            {eventContent.easterEggs.enabled &&
-              eventContent.easterEggs.enableCredits &&
-              foundDiamonds.length >= 7 && (
-                <Link
-                  href="/credits"
-                  className="inline-flex min-h-[44px] items-center border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface)] px-3 font-sub-pixel text-xs font-bold text-[var(--gf-accent-cyan)]"
-                >
-                  {eventContent.easterEggs.credits.badge}
-                </Link>
-              )}
+            {eventContent.easterEggs.enableCredits && (
+              <Link
+                href="/credits"
+                className="inline-flex min-h-[44px] items-center border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface)] px-3 font-sub-pixel text-xs font-bold text-[var(--gf-accent-cyan)]"
+              >
+                {eventContent.easterEggs.credits.badge}
+              </Link>
+            )}
 
             {eventContent.easterEggs.enabled && eventContent.easterEggs.enableDayNight && (
               <button

@@ -1,12 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { eventContent } from "@/content/event";
 import { useGameWorld } from "@/components/gamification/GameWorldContext";
-import { PixelDiamondOre, PixelForgeMob, PixelGrassBlock } from "@/components/pixel/PixelIcons";
-import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
+import { PixelForgeMob } from "@/components/pixel/PixelIcons";
 
 const PixelSnow = dynamic(() => import("@/components/PixelSnow"), {
   ssr: false,
@@ -43,7 +41,6 @@ const COMMAND_SUGGESTIONS = [
   "/tp mentors",
   "/tp faq",
   "/tp respawn",
-  "/give diamond",
   "/gamemode creative",
   "/gamemode survival",
   "/summon forge-golem",
@@ -52,32 +49,19 @@ const COMMAND_SUGGESTIONS = [
   "/register",
 ];
 
-export function HotbarAndEggsOverlay() {
+export function WorldEffects() {
   const {
     weather,
-    inventory,
-    foundDiamonds,
-    hasCollectedAny,
-    treasureOpen,
     consoleOpen,
-    activeMob,
+    gamemode,
+    allowEffects,
     setTheme,
     setWeather,
     setGamemode,
     closeConsole,
-    openTreasure,
-    closeTreasure,
     openTermsModal,
-    giveBonusItem,
-    summonMob,
-    popMob,
-    triggerConfetti,
-    triggerToast,
-    scrollToTarget,
   } = useGameWorld();
-
-  const { allowWebGL, reducedMotion } = useDeviceCapabilities();
-
+  const [mob, setMob] = useState<string | null>(null);
   const [input, setInput] = useState("/");
   const [logs, setLogs] = useState<ConsoleEntry[]>([
     {
@@ -117,7 +101,7 @@ export function HotbarAndEggsOverlay() {
 
     if (cmd === "/help") {
       appendLog(
-        "Commands: /help, /time set day|night, /weather clear|snow, /tp <section>, /give diamond, /gamemode creative|survival, /summon <mob>, /seed, /register",
+        "Commands: /help, /time set day|night, /weather clear|snow, /tp <section>, /gamemode creative|survival, /summon <mob>, /seed, /register",
         "success"
       );
       return;
@@ -138,7 +122,7 @@ export function HotbarAndEggsOverlay() {
     if (cmd === "/tp") {
       const target = arg1.replace(/^#/, "");
       if (SECTION_TARGETS.includes(target)) {
-        scrollToTarget(`#${target}`);
+        document.getElementById(target)?.scrollIntoView();
         appendLog(`Teleported to #${target}.`, "success");
         closeConsole();
       } else {
@@ -147,29 +131,14 @@ export function HotbarAndEggsOverlay() {
       return;
     }
 
-    if (cmd === "/give" && arg1 === "diamond") {
-      giveBonusItem("diamond");
-      triggerConfetti();
-      appendLog("Gave 1 bonus Diamond to inventory.", "success");
-      return;
-    }
-
     if (cmd === "/gamemode" && (arg1 === "creative" || arg1 === "survival")) {
       setGamemode(arg1);
-      if (arg1 === "creative") {
-        triggerConfetti();
-        triggerToast(
-          "creative-cmd",
-          eventContent.gamification.achievements.konami ?? "Creative mode unlocked",
-          true
-        );
-      }
-      appendLog(`Gamemode set to ${arg1}.`, "success");
+      appendLog(arg1 === "creative" ? eventContent.easterEggs.creativeMessage : "Survival mode enabled.", "success");
       return;
     }
 
     if (cmd === "/summon") {
-      summonMob(arg1 || "forge-golem");
+      setMob(arg1 || "forge-golem");
       appendLog(`Summoned ${arg1 || "forge-golem"}. Tap it to pop!`, "success");
       closeConsole();
       return;
@@ -223,24 +192,21 @@ export function HotbarAndEggsOverlay() {
     }
   };
 
-  const hotbarSlots = useMemo(() => {
-    const slots = [
-      { id: "grass", label: "Grass", count: inventory.grass, color: "#5DAE3B" },
-      { id: "dirt", label: "Dirt", count: inventory.dirt, color: "#7A4B2A" },
-      { id: "diamond-bonus", label: "Bonus", count: inventory.diamondBonus, color: "#4AEDD9" },
-      { id: "mob", label: "Sparks", count: inventory.mobSparks, color: "#F97316" },
-    ];
-    return slots;
-  }, [inventory]);
-
-  const allDiamondsFound = foundDiamonds.length >= 7;
-
   return (
     <>
+      {gamemode === "creative" && (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 hidden md:block">
+          <span className="absolute top-[18%] left-[6%] size-2.5 bg-[#FCDB05] animate-voxel-bob" />
+          <span className="absolute top-[38%] right-[5%] size-2.5 bg-[#4AEDD9] animate-voxel-bob-slow" />
+          <span className="absolute top-[68%] left-[9%] size-2.5 bg-[#5DAE3B] animate-voxel-bob-slow" />
+          <span className="absolute top-[82%] right-[8%] size-2.5 bg-[#F97316] animate-voxel-bob" />
+        </div>
+      )}
+
       {/* Weather Overlay (/weather snow) */}
       {weather === "snow" && (
         <div className="pointer-events-none fixed inset-0 z-30" aria-hidden="true">
-          {allowWebGL ? (
+          {allowEffects ? (
             <PixelSnow
               variant="square"
               density={0.35}
@@ -265,88 +231,20 @@ export function HotbarAndEggsOverlay() {
         </div>
       )}
 
-      {/* Wandering / Summoned Original Blocky Mob */}
-      {activeMob && !reducedMotion && (
-        <div
-          className="fixed bottom-[84px] lg:bottom-14 z-[65] pointer-events-none"
-          style={{
-            left: activeMob.direction === 1 ? "6%" : "auto",
-            right: activeMob.direction === -1 ? "6%" : "auto",
-          }}
-        >
+      {mob && (
+        <div className="fixed bottom-[84px] lg:bottom-14 left-[6%] z-[65] pointer-events-none">
           <button
             type="button"
-            onClick={popMob}
-            aria-label={`Tap wandering ${activeMob.variant}`}
+            onClick={() => setMob(null)}
+            aria-label={`Tap wandering ${mob}`}
             className="pointer-events-auto inline-flex min-h-[48px] min-w-[48px] flex-col items-center justify-center p-1 cursor-pointer animate-sprite-step hover:scale-110 transition-transform"
           >
-            <PixelForgeMob variant={activeMob.variant} className="w-11 h-11" />
+            <PixelForgeMob variant={mob} className="w-11 h-11" />
             <span className="mt-0.5 bg-[#090C16]/90 px-1.5 py-0.5 font-display-pixel text-[8px] text-[#FCDB05]">
               TAP!
             </span>
           </button>
         </div>
-      )}
-
-      {/* 9-Slot Mini Hotbar (appears only after first collected item; clears sticky mobile CTA) */}
-      {hasCollectedAny && (
-        <aside
-          aria-label="Collected voxel inventory hotbar"
-          className="fixed bottom-[80px] lg:bottom-4 left-3 sm:left-1/2 sm:-translate-x-1/2 z-[55] max-w-[calc(100vw-1.5rem)]"
-        >
-          <div className="pixel-panel flex items-center gap-1 bg-[var(--gf-hud-bg)] p-1.5 shadow-[4px_4px_0_#090C16]">
-            {hotbarSlots.map((slot) => (
-              <div
-                key={slot.id}
-                title={`${slot.label}: ${slot.count}`}
-                className="pixel-slot relative flex h-10 w-10 items-center justify-center"
-              >
-                {slot.count > 0 ? (
-                  <>
-                    <span
-                      className="h-4 w-4 border border-[#090C16]"
-                      style={{ backgroundColor: slot.color }}
-                      aria-hidden="true"
-                    />
-                    <span className="absolute right-0.5 bottom-0 font-display-pixel text-[8px] text-[#FCDB05]">
-                      {slot.count}
-                    </span>
-                  </>
-                ) : (
-                  <span className="h-2 w-2 bg-white/10" aria-hidden="true" />
-                )}
-              </div>
-            ))}
-
-            {/* Slot 5..8 filler slots to complete crisp 9-slot bar on desktop, compact on 360px */}
-            {[5, 6, 7, 8].map((n) => (
-              <div
-                key={n}
-                className="hidden sm:flex pixel-slot h-10 w-10 items-center justify-center"
-                aria-hidden="true"
-              >
-                <span className="h-1.5 w-1.5 bg-white/10" />
-              </div>
-            ))}
-
-            {/* Slot 9: 7 Hidden Diamonds Counter */}
-            <button
-              type="button"
-              onClick={() => {
-                if (allDiamondsFound) openTreasure();
-              }}
-              aria-label={`Hidden diamonds found: ${foundDiamonds.length} of 7`}
-              className={`pixel-slot relative flex h-10 min-w-[54px] items-center justify-center gap-1 px-2 ${
-                allDiamondsFound ? "border-[#4AEDD9] cursor-pointer" : "cursor-default"
-              }`}
-            >
-              <PixelDiamondOre className="w-4 h-4" />
-              <span className="font-display-pixel text-[9px] text-[#4AEDD9] tabular-nums">
-                {foundDiamonds.length}/7
-              </span>
-            </button>
-          </div>
-        </aside>
       )}
 
       {/* Command Console (/ on desktop or hidden / in footer) */}
@@ -411,55 +309,6 @@ export function HotbarAndEggsOverlay() {
                 RUN
               </button>
             </form>
-          </div>
-        </div>
-      )}
-
-      {/* Treasure Room Modal (unlocked at 7/7 diamonds) */}
-      {treasureOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="treasure-room-title"
-          className="fixed inset-0 z-[95] flex items-center justify-center bg-[#090C16]/85 px-4"
-        >
-          <div className="pixel-panel w-full max-w-lg p-6 sm:p-8 bg-[var(--gf-surface)] border-2 border-[#4AEDD9]">
-            <div className="flex items-center gap-3">
-              <PixelGrassBlock className="w-8 h-8" />
-              <span className="border border-[#090C16] bg-[#4AEDD9] px-2.5 py-1 font-display-pixel text-[9px] text-[#090C16]">
-                {eventContent.easterEggs.treasureModal.badge}
-              </span>
-            </div>
-
-            <h2
-              id="treasure-room-title"
-              className="mt-4 font-display-pixel text-base sm:text-xl text-[var(--gf-ink)] leading-relaxed"
-            >
-              {eventContent.easterEggs.treasureModal.heading}
-            </h2>
-
-            <div className="pixel-slot mt-4 p-4 text-sm sm:text-base leading-relaxed text-[var(--gf-ink)]">
-              {eventContent.easterEggs.treasureModal.message}
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-              {eventContent.easterEggs.enableCredits && (
-                <Link
-                  href="/credits"
-                  onClick={closeTreasure}
-                  className="pixel-btn pixel-btn-diamond px-4 py-2.5 text-sm"
-                >
-                  {eventContent.easterEggs.treasureModal.creditsButton}
-                </Link>
-              )}
-              <button
-                type="button"
-                onClick={closeTreasure}
-                className="pixel-btn pixel-btn-gold px-4 py-2.5 text-sm"
-              >
-                {eventContent.easterEggs.treasureModal.closeButton}
-              </button>
-            </div>
           </div>
         </div>
       )}

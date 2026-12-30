@@ -1,24 +1,19 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import SpringCheck from "@/components/SpringCheck";
-import { useGameWorld } from "@/components/gamification/GameWorldContext";
 import { PixelBookIcon } from "@/components/pixel/PixelIcons";
 import { eventContent } from "@/content/event";
-import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-function TermsModalInner({
+export function TermsModal({
   viewOnly,
   onClose,
 }: {
   viewOnly: boolean;
   onClose: () => void;
 }) {
-  const { reducedMotion } = useDeviceCapabilities();
   const [unlocked, setUnlocked] = useState(viewOnly);
   const [agreed, setAgreed] = useState(false);
 
@@ -149,14 +144,13 @@ function TermsModalInner({
           </button>
         </div>
 
-        {/* Scrollable Book Page Content (Lenis prevented cleanly) */}
+        {/* Scrollable terms */}
         <div className="flex-1 min-h-0 flex flex-col p-3 sm:p-5 bg-[var(--gf-bg)]">
           <div
             ref={scrollRef}
             tabIndex={0}
             role="region"
             aria-label="GameForge Terms and Conditions text"
-            data-lenis-prevent
             onScroll={evaluateScroll}
             className="pixel-slot flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 focus-visible:outline-3 focus-visible:outline-[#FCDB05]"
           >
@@ -176,7 +170,7 @@ function TermsModalInner({
           </div>
         </div>
 
-        {/* Sticky Footer: Gate Checkbox + Animated Register Button OR View-only Close */}
+        {/* Sticky Footer: Registration or view-only close */}
         <div className="shrink-0 border-t-2 border-[var(--gf-border-subtle)] bg-[var(--gf-surface-elevated)] px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-4">
           {viewOnly ? (
             <div className="flex justify-end">
@@ -200,71 +194,44 @@ function TermsModalInner({
                 </p>
               )}
 
-              <SpringCheck
-                label={eventContent.terms.checkboxLabel}
-                checked={agreed}
-                onChange={setAgreed}
-                disabled={!unlocked}
-                boxSize={24}
-                boxRadius={0}
-                fontSize={15}
-                strike="none"
-                doneOpacity={1}
-                color="var(--gf-ink)"
-                fillColor="#5DAE3B"
-                checkColor="#090C16"
-                className="w-full font-sans"
-              />
+              <label className="flex min-h-11 items-center gap-3 font-sans text-[15px] has-disabled:opacity-60">
+                <input
+                  type="checkbox"
+                  className="size-6 shrink-0 accent-[#5DAE3B]"
+                  checked={agreed}
+                  disabled={!unlocked}
+                  onChange={(e) => setAgreed(e.currentTarget.checked)}
+                />
+                {eventContent.terms.checkboxLabel}
+              </label>
 
-              <AnimatePresence initial={false}>
-                {agreed && (
-                  <motion.div
-                    initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="pt-1"
-                  >
-                    {hasFormUrl ? (
-                      <a
-                        href={eventContent.registration.formUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={onClose}
-                        className="pixel-btn pixel-btn-grass min-h-[44px] w-full px-6 py-2.5 text-sm sm:text-base"
-                      >
-                        {eventContent.registration.openLabel}
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled
-                        className="pixel-btn pixel-btn-stone min-h-[44px] w-full px-6 py-2.5 text-sm sm:text-base opacity-65 cursor-not-allowed"
-                      >
-                        {eventContent.registration.closedLabel}
-                      </button>
-                    )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {agreed && (
+                <div className="pt-1">
+                  {hasFormUrl ? (
+                    <a
+                      href={eventContent.registration.formUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={onClose}
+                      className="pixel-btn pixel-btn-grass min-h-[44px] w-full px-6 py-2.5 text-sm sm:text-base"
+                    >
+                      {eventContent.registration.openLabel}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      className="pixel-btn pixel-btn-stone min-h-[44px] w-full px-6 py-2.5 text-sm sm:text-base opacity-65 cursor-not-allowed"
+                    >
+                      {eventContent.registration.closedLabel}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>
       </div>
     </div>
-  );
-}
-
-export function TermsModal() {
-  const { termsOpen, termsViewOnly, termsSession, closeTermsModal } = useGameWorld();
-
-  if (!termsOpen) return null;
-
-  return (
-    <TermsModalInner
-      key={termsSession}
-      viewOnly={termsViewOnly}
-      onClose={closeTermsModal}
-    />
   );
 }

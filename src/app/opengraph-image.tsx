@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
               letterSpacing: "2px",
             }}
           >
-            1 DAY · UNITY · 20 JAN 2027
+            1 DAY · UNITY · {eventContent.eventDay.shortDate.toUpperCase()}
           </span>
         </div>
 

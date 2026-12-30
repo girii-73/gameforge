@@ -1,14 +1,6 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import MagicBento, { type MagicBentoItem } from "@/components/MagicBento";
-import PixelCard from "@/components/PixelCard";
-import { DiamondOreSpot } from "@/components/pixel/DiamondOreSpot";
 import { PixelSkillIcon } from "@/components/pixel/PixelIcons";
 import { ExpandableCopy } from "@/components/ui/ExpandableCopy";
-import { LazyMount } from "@/components/ui/LazyMount";
 import { eventContent, type SkillNode } from "@/content/event";
-import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
 
 function SkillCardBody({ tile }: { tile: SkillNode }) {
   return (
@@ -28,7 +20,7 @@ function SkillCardBody({ tile }: { tile: SkillNode }) {
             className="border border-[#090C16] px-2 py-0.5 font-display-pixel text-[9px] text-[#090C16]"
             style={{ backgroundColor: tile.accentColor }}
           >
-            {tile.xpBadge}
+            {tile.badge}
           </span>
         </div>
 
@@ -62,68 +54,6 @@ function SkillCardBody({ tile }: { tile: SkillNode }) {
 }
 
 export function SkillTreeSection() {
-  const { isTouch, isMobileViewport, reducedMotion } = useDeviceCapabilities();
-  const [centeredId, setCenteredId] = useState<string | null>(null);
-  const tileRefs = useRef<Record<string, HTMLDivElement | null>>({});
-
-  useEffect(() => {
-    if (!isTouch || reducedMotion) return;
-    const entriesMap = new Map<Element, string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const id = entriesMap.get(entry.target);
-            if (id) setCenteredId(id);
-          }
-        }
-      },
-      { rootMargin: "-30% 0px -30% 0px", threshold: 0.35 }
-    );
-
-    Object.entries(tileRefs.current).forEach(([id, el]) => {
-      if (el) {
-        entriesMap.set(el, id);
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [isTouch, reducedMotion]);
-
-  const items: MagicBentoItem[] = eventContent.skillTree.tiles.map((tile) => ({
-    id: tile.id,
-    content: (
-      <div
-        ref={(el) => {
-          tileRefs.current[tile.id] = el;
-        }}
-        className="h-full w-full"
-      >
-        <PixelCard
-          radius={0}
-          colors={[tile.accentColor, "#FCDB05", "#4AEDD9"]}
-          glowColor={tile.accentColor}
-          gap={isMobileViewport ? 22 : 12}
-          speed={isMobileViewport ? 14 : 22}
-          pixelSize={isMobileViewport ? 4 : 3}
-          shape="square"
-          trigger={
-            isTouch && centeredId === tile.id && !reducedMotion
-              ? "always"
-              : isTouch
-              ? "click"
-              : "hover"
-          }
-          noFocus={true}
-          className="!w-full !h-full !min-h-[240px] !place-items-stretch !rounded-none !bg-transparent !shadow-none"
-        >
-          <SkillCardBody tile={tile} />
-        </PixelCard>
-      </div>
-    ),
-  }));
-
   return (
     <section
       id="skill-tree"
@@ -142,61 +72,17 @@ export function SkillTreeSection() {
           </p>
         </div>
 
-        <LazyMount minHeightClass="min-h-[580px]">
-          {/* Mobile: light single-column stack without MagicBento JS cursor/tilt overhead */}
-          {isMobileViewport ? (
-            <div className="grid grid-cols-1 gap-4">
-              {eventContent.skillTree.tiles.map((tile) => (
-                <div
-                  key={tile.id}
-                  ref={(el) => {
-                    tileRefs.current[tile.id] = el;
-                  }}
-                  className="pixel-panel overflow-hidden"
-                >
-                  <PixelCard
-                    radius={0}
-                    colors={[tile.accentColor, "#FCDB05", "#4AEDD9"]}
-                    glowColor={tile.accentColor}
-                    gap={24}
-                    speed={14}
-                    pixelSize={4}
-                    shape="square"
-                    trigger={centeredId === tile.id && !reducedMotion ? "always" : "click"}
-                    noFocus={true}
-                    className="!w-full !h-auto !min-h-[220px] !place-items-stretch !rounded-none !bg-transparent !shadow-none"
-                  >
-                    <SkillCardBody tile={tile} />
-                  </PixelCard>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="gf-voxel-scope">
-              <MagicBento
-                items={items}
-                columns={3}
-                rowHeight={276}
-                gap={16}
-                radius={0}
-                theme="dark"
-                glowColor="#5DAE3B"
-                enableBorderGlow={!isTouch}
-                enableSpotlight={!isTouch}
-                enableStars={false}
-                enableTilt={false}
-                enableMagnetism={false}
-                clickEffect={!isTouch}
-                disableAnimations={reducedMotion}
-                className="!auto-rows-[minmax(240px,auto)] [&_.magic-bento\_\_card]:border-2 [&_.magic-bento\_\_card]:border-[var(--gf-border-frame)] [&_.magic-bento\_\_card]:shadow-[4px_4px_0_var(--gf-border-frame)] [&_.magic-bento\_\_card]:!bg-transparent [&_.magic-bento\_\_card>div]:!p-0"
-              />
-            </div>
-          )}
-        </LazyMount>
+        <div className="grid gap-4 md:grid-cols-3">
+          {eventContent.skillTree.tiles.map((tile) => (
+            <article
+              key={tile.id}
+              className="pixel-panel overflow-hidden transition-colors hover:border-[var(--gf-accent-grass)]"
+            >
+              <SkillCardBody tile={tile} />
+            </article>
+          ))}
+        </div>
       </div>
-
-      {/* Hidden Diamond Ore #4 */}
-      <DiamondOreSpot diamondId="skill-tree" className="absolute right-3 bottom-3" />
     </section>
   );
 }

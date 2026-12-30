@@ -108,6 +108,13 @@ html {
   background-color: var(--gf-bg);
   color: var(--gf-ink);
   font-size: 16px;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -320,22 +327,6 @@ html[data-theme-transitioning="true"] .pixel-slot {
   animation: sprite-walk-bob 420ms steps(2, end) infinite;
 }
 
-@keyframes ore-glint {
-  0%,
-  100% {
-    opacity: 0.72;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-.animate-ore-glint {
-  animation: ore-glint 2.6s var(--gf-ease-state) infinite;
-}
-
 /* Scroll-snap scrollbar hiding utility for horizontal mobile strips */
 .no-scrollbar {
   scrollbar-width: none;
@@ -350,11 +341,124 @@ html[data-theme-transitioning="true"] .pixel-slot {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
+/* ---------------------------------------------------------------------------
+ * Official IEEE SSIT Logo Pill (Monolith-style frosted glass capsule,
+ * adapted to GameForge Night & Day biome colors; dark surface preserves the
+ * unmodified white "SEC IEEE SSIT" wordmark in both themes)
+ * --------------------------------------------------------------------------- */
+@keyframes hero-logo-pill-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-logo-pill-wrap {
+  animation: hero-logo-pill-enter 500ms var(--gf-ease-entrance) 150ms both;
+}
+
+.hero-logo-pill-trigger {
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: 9999px;
+  transition: transform 180ms ease;
+}
+
+.hero-logo-pill {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 0.375rem 1rem;
+  border: 1px solid rgba(74, 237, 217, 0.34);
+  background: linear-gradient(
+    135deg,
+    rgba(28, 36, 60, 0.88),
+    rgba(14, 18, 32, 0.78)
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 6px 24px rgba(74, 237, 217, 0.16);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.hero-logo-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.hero-chapter-logo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  max-width: 70vw;
+  height: clamp(36px, 4.4vw, 52px);
+  object-fit: contain;
+}
+
+.hero-logo-pill-trigger:hover {
+  transform: translateY(-2px);
+}
+
+.hero-logo-pill-trigger:hover .hero-logo-pill {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 10px 30px rgba(74, 237, 217, 0.28);
+}
+
+html[data-theme="day"] .hero-logo-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(21, 27, 46, 0.94),
+    rgba(14, 18, 32, 0.88)
+  );
+  border-color: rgba(22, 36, 61, 0.58);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 6px 20px rgba(14, 18, 32, 0.22);
+}
+
+html[data-theme="day"] .hero-logo-pill-trigger:hover .hero-logo-pill {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 10px 26px rgba(14, 18, 32, 0.3);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-voxel-bob,
   .animate-voxel-bob-slow,
   .animate-sprite-step,
-  .animate-ore-glint {
+  .hero-logo-pill-wrap {
     animation: none !important;
+  }
+
+  .hero-logo-pill-trigger,
+  .hero-logo-pill-trigger:hover,
+  .hero-logo-pill {
+    transition: none;
+    transform: none;
   }
 }

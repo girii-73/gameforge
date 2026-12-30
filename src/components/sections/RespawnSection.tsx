@@ -4,7 +4,6 @@ import { useState } from "react";
 import HoldButton from "@/components/HoldButton";
 import { useGameWorld } from "@/components/gamification/GameWorldContext";
 import { eventContent } from "@/content/event";
-import { soundEngine } from "@/lib/sound";
 
 export function RespawnSection() {
   const { openTermsModal } = useGameWorld();
@@ -12,7 +11,6 @@ export function RespawnSection() {
 
   const handleComplete = () => {
     setLaunched(true);
-    soundEngine.playAchievement();
     openTermsModal(false);
   };
 

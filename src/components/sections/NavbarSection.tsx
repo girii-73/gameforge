@@ -1,20 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import type { PillNavItem } from "@/components/PillNav";
+import { useEffect, useRef, useState } from "react";
 import { useGameWorld } from "@/components/gamification/GameWorldContext";
 import { PixelGrassBlock } from "@/components/pixel/PixelIcons";
 import { eventContent } from "@/content/event";
-import { useDeviceCapabilities } from "@/hooks/useDeviceCapabilities";
-
-const PillNav = dynamic(() => import("@/components/PillNav"), { ssr: false });
-const StaggeredMenu = dynamic(() => import("@/components/StaggeredMenu"), { ssr: false });
 
 export function NavbarSection() {
-  const { theme, registerLogoTap, scrollToTarget, openTermsModal } = useGameWorld();
-  const { mounted, isMobileViewport } = useDeviceCapabilities();
-  const [activeHref, setActiveHref] = useState<string>(eventContent.nav.items[0]?.href ?? "#hero");
+  const { registerLogoTap, openTermsModal } = useGameWorld();
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const [activeHref, setActiveHref] = useState<string>("#hero");
 
   useEffect(() => {
     const ids = eventContent.nav.items.map((item) => item.href.replace("#", ""));
@@ -22,7 +16,7 @@ export function NavbarSection() {
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    if (!elements.length) return;
+    if (!elements.length || !window.IntersectionObserver) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -32,125 +26,103 @@ export function NavbarSection() {
           }
         }
       },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+      { rootMargin: "-72px 0px -40% 0px", threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  const pillItems: PillNavItem[] = eventContent.nav.items.map((item) => ({
-    label: item.label,
-    href: item.href,
-    ariaLabel: item.label,
-  }));
+  const closeMenu = () => {
+    if (menuRef.current) menuRef.current.open = false;
+  };
 
-  const staggeredItems = eventContent.nav.items.map((item) => ({
-    label: item.label,
-    ariaLabel: `Jump to ${item.label}`,
-    link: item.href,
-  }));
-
-  const staggeredSocials = eventContent.footer.links.map((link) => ({
-    label: link.label,
-    icon: link.icon,
-    link: link.href,
-  }));
+  const links = eventContent.nav.items.map(({ href, label }) => (
+    <li key={href}>
+      <a
+        href={href}
+        aria-current={activeHref === href ? "location" : undefined}
+        onClick={() => {
+          closeMenu();
+          setActiveHref(href);
+        }}
+        className="flex min-h-11 items-center px-4 font-medium text-[var(--gf-ink-muted)] hover:bg-[var(--gf-bg-alt)] aria-[current=location]:bg-[#5DAE3B] aria-[current=location]:text-[#090C16] lg:min-h-10 lg:text-sm"
+      >
+        {label}
+      </a>
+    </li>
+  ));
 
   return (
-    <>
-      {/* Desktop PillNav + Register Block Button (only mounted on desktop) */}
-      {mounted && !isMobileViewport && (
-        <header className="hidden lg:block fixed top-9 left-0 right-0 z-40 px-4 pt-2 pointer-events-none">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-            <div className="gf-voxel-scope pointer-events-auto border-2 border-[var(--gf-border-frame)] bg-[var(--gf-surface)] shadow-[4px_4px_0_var(--gf-border-frame)]">
-              <PillNav
-                logo={
-                  <span
-                    onClick={(e) => {
-                      e.preventDefault();
-                      registerLogoTap();
-                      scrollToTarget("#hero");
-                    }}
-                  >
-                    <PixelGrassBlock className="w-6 h-6" />
-                  </span>
-                }
-                logoAlt="GameForge home"
-                logoHref="#hero"
-                items={pillItems}
-                activeHref={activeHref}
-                onItemClick={(item, _idx, e) => {
-                  if (item.href?.startsWith("#")) {
-                    e.preventDefault();
-                    setActiveHref(item.href);
-                    scrollToTarget(item.href);
-                  }
-                }}
-                theme={theme === "day" ? "light" : "dark"}
-                layout="joined"
-                size="md"
-                surface="solid"
-                itemStyle="plain"
-                hoverEffect="glide"
-                indicator="pill"
-                barColor={theme === "day" ? "#FFFFFF" : "#151B2E"}
-                textColor={theme === "day" ? "#314361" : "#B8C3DC"}
-                highlightColor="#5DAE3B"
-                highlightTextColor="#090C16"
-                intro={false}
-                collapse="never"
-                ariaLabel="Primary navigation"
-              />
-            </div>
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3">
+      <nav aria-label="Primary navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+        <div className="pixel-panel pointer-events-auto flex items-center p-1">
+          <a
+            href="#hero"
+            onClick={() => {
+              closeMenu();
+              registerLogoTap();
+            }}
+            aria-label="GameForge home"
+            className="inline-flex min-h-10 items-center gap-2 px-2"
+          >
+            <PixelGrassBlock className="size-6" />
+            <span className="font-display-pixel text-xs text-[var(--gf-accent-gold)] lg:hidden">
+              {eventContent.brand.wordmark}
+            </span>
+          </a>
+          <ul className="hidden lg:flex">{links}</ul>
+        </div>
 
+        <button
+          type="button"
+          onClick={() => openTermsModal()}
+          className="pixel-btn pixel-btn-gold pointer-events-auto px-5 py-2.5 text-sm max-lg:!hidden"
+        >
+          {eventContent.nav.cta.label}
+        </button>
+
+        <details
+          ref={menuRef}
+          className="group pointer-events-auto lg:hidden"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              closeMenu();
+              menuRef.current?.querySelector("summary")?.focus();
+            }
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+          }}
+        >
+          <summary className="pixel-btn pixel-btn-stone list-none px-4 text-sm [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">Menu</span>
+            <span className="hidden group-open:inline">Close</span>
+          </summary>
+          <div className="pixel-panel absolute top-full right-4 mt-2 max-h-[calc(100dvh-10rem)] w-[min(20rem,92vw)] overflow-y-auto p-3">
+            <ul>{links}</ul>
+            <div className="flex gap-4 px-4">
+              {eventContent.footer.links.map((link) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+                  className="py-3 text-sm text-[var(--gf-accent-cyan)]">
+                  {link.label}
+                </a>
+              ))}
+            </div>
             <button
               type="button"
-              onClick={() => openTermsModal(false)}
-              className="pixel-btn pixel-btn-gold pointer-events-auto px-5 py-2.5 text-sm"
+              className="pixel-btn pixel-btn-gold w-full"
+              onClick={() => {
+                closeMenu();
+                menuRef.current?.querySelector("summary")?.focus();
+                openTermsModal();
+              }}
             >
               {eventContent.nav.cta.label}
             </button>
           </div>
-        </header>
-      )}
-
-      {/* Mobile / Tablet StaggeredMenu */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 pointer-events-none">
-        <StaggeredMenu
-          position="right"
-          isFixed={true}
-          items={staggeredItems}
-          socialItems={staggeredSocials}
-          displaySocials={true}
-          displayItemNumbering={true}
-          colors={["#1C243C", "#5DAE3B"]}
-          accentColor="#4AEDD9"
-          menuButtonColor="#F4F7FF"
-          openMenuButtonColor="#FCDB05"
-          changeMenuColorOnOpen={true}
-          cta={{
-            label: eventContent.nav.cta.label,
-            onClick: () => openTermsModal(false),
-          }}
-          logo={
-            <button
-              type="button"
-              onClick={() => {
-                registerLogoTap();
-                scrollToTarget("#hero");
-              }}
-              aria-label={eventContent.brand.name}
-              className="inline-flex min-h-[44px] items-center gap-2 cursor-pointer"
-            >
-              <PixelGrassBlock className="w-7 h-7" />
-              <span className="font-display-pixel text-xs text-[#FCDB05]">
-                {eventContent.brand.wordmark}
-              </span>
-            </button>
-          }
-        />
-      </div>
-    </>
+        </details>
+      </nav>
+    </header>
   );
 }

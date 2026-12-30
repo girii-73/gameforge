@@ -1,4 +1,3 @@
-import { DiamondOreSpot } from "@/components/pixel/DiamondOreSpot";
 import { PixelVenueIcon } from "@/components/pixel/PixelIcons";
 import { ExpandableCopy } from "@/components/ui/ExpandableCopy";
 import { eventContent } from "@/content/event";
@@ -95,9 +94,6 @@ export function VenueSection() {
           </div>
         </div>
       </div>
-
-      {/* Hidden Diamond Ore #6 */}
-      <DiamondOreSpot diamondId="venue" className="absolute right-3 bottom-3" />
     </section>
   );
 }

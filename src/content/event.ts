@@ -33,7 +33,7 @@ export interface EventDayDetails {
 export interface SkillNode {
   id: string;
   title: string;
-  xpBadge: string;
+  badge: string;
   short: string;
   blurb: string;
   tags: string[];
@@ -93,23 +93,31 @@ export interface TermsClause {
  * ---------------------------------------------------------------------------
  * Confirmed facts:
  * - Event: GameForge (in-person, 1 day, Unity-focused)
- * - Organiser: IEEE SSIT SEC Student Branch
  * - Campus & Venue: Apple Hall, Sri Sairam Engineering College
- * - Date: Wednesday, 20 January 2027 (provisional reporting: 9:00 AM IST)
  * - Resource persons: Vigneshwara K (R&D Executive, XR · Sri Sairam Techno
  *   Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive)
  *
  * Fields with `todo: true` mark items still to be verified or finalised later.
  */
+const organiser = "IEEE SSIT Sairam";
+const targetIso = "2027-01-21T09:00:00+05:30";
+const timezone = "Asia/Kolkata";
+const start = new Date(targetIso);
+const formatDate = (dateStyle: "full" | "long" | "medium") =>
+  start.toLocaleDateString("en-GB", { timeZone: timezone, dateStyle });
+const fullDate = formatDate("full");
+const date = formatDate("long");
+const shortDate = formatDate("medium");
+
 export const eventContent = {
   meta: {
     title: "GameForge — 1-Day In-Person Unity Game Dev Event",
     description:
-      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive).",
+      `GameForge is a one-day, in-person Unity game development event hosted by ${organiser} at Apple Hall, Sri Sairam Engineering College on ${date}, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive).`,
     siteUrl: "https://gameforge-ssit.vercel.app",
     keywords: [
       "GameForge",
-      "IEEE SSIT SEC Student Branch",
+      organiser,
       "Unity",
       "Unity Game Development",
       "Game Development",
@@ -125,7 +133,7 @@ export const eventContent = {
   brand: {
     name: "GameForge",
     wordmark: "GAMEFORGE",
-    organiser: "IEEE SSIT SEC Student Branch",
+    organiser,
     tagline:
       "Learn Unity from game dev mentors at Sri Sairam Engineering College.",
     disclaimer: "Minecraft-inspired. Not affiliated with Mojang or Microsoft.",
@@ -141,12 +149,6 @@ export const eventContent = {
     closedLabel: "Registration opens soon",
   },
 
-  loader: {
-    text: "Generating world...",
-    subtext: "Loading Apple Hall chunk",
-    chunkLabel: "CHUNK: APPLE HALL",
-  },
-
   notFound: {
     code: "404 · VOID BIOME",
     heading: "You fell into the void. Respawn?",
@@ -156,46 +158,25 @@ export const eventContent = {
 
   easterEggs: {
     enabled: true,
-    enableMining: true,
-    enableDiamonds: true,
     enableConsole: true,
-    enableIdleMob: true,
     enableDayNight: true,
     enableCredits: true,
     seed: "GAMEFORGE-UNITY-2027",
-    footerHint: "Press / for commands · Mine 7 hidden diamonds · Try the classic code",
-    loaderTips: [
-      "Loading Apple Hall chunk at Sri Sairam Engineering College...",
-      "Tip: Save your scene. Then save it again.",
-      "Tip: Bring a valid college ID, laptop with charger, and an Ethernet cable...",
-      "Press / on the page to open the secret GameForge console...",
-      "Hint: 7 hidden diamond ores are tucked across the biomes...",
-    ],
+    footerHint: "Press / for commands · Try the classic code",
+    creativeMessage: "Creative mode unlocked",
     consoleTitle: "GAMEFORGE CONSOLE",
     consolePlaceholder: "Type a command (try /help, Tab to autocomplete)...",
     dayLabel: "DAY SKY",
     nightLabel: "NIGHT SKY",
-    mobNames: ["forge-golem", "spark-beetle", "moss-slime"],
-    treasureModal: {
-      badge: "7 / 7 DIAMONDS",
-      heading: "Congratulations! Secret Treasure Room Unlocked",
-      message:
-        "Congratulations! You mined all 7 hidden diamond ores tucked across the GameForge world.",
-      closeButton: "Back to World",
-      creditsButton: "View Secret Credits",
-    },
     credits: {
-      badge: "TREASURE CREDITS UNLOCKED",
+      badge: "Credits",
       heading: "GameForge World Credits",
       subtitle: "Hosted at Apple Hall, Sri Sairam Engineering College",
-      lockedHeading: "Treasure Room Sealed",
-      lockedBody:
-        "Find and click all 7 hidden Diamond Ores across the main page first to unlock this secret credits room.",
       backHome: "Return to Overworld",
       sections: [
         {
           role: "Organiser",
-          entries: ["IEEE SSIT SEC Student Branch"],
+          entries: [organiser],
         },
         {
           role: "On-Campus Venue",
@@ -213,6 +194,7 @@ export const eventContent = {
   },
 
   nav: {
+    skipToContent: "Skip to main content",
     items: [
       { label: "Home", href: "#hero" },
       { label: "Quest", href: "#quests" },
@@ -228,7 +210,7 @@ export const eventContent = {
 
   hero: {
     wordmark: "GAMEFORGE",
-    organiserLine: "Organised by IEEE SSIT SEC Student Branch",
+    organiserLine: `Organised by ${organiser}`,
     typingLines: [
       "Learn Unity.",
       "Learn from game dev mentors.",
@@ -246,8 +228,8 @@ export const eventContent = {
     ],
     countdown: {
       label: "Countdown to Reporting Time (9:00 AM IST)",
-      timezone: "Asia/Kolkata",
-      targetIso: "2027-01-20T09:00:00+05:30",
+      timezone,
+      targetIso,
       units: {
         days: "DAYS",
         hours: "HRS",
@@ -271,9 +253,9 @@ export const eventContent = {
     badge: "WORLD INFO",
     heading: "Enter the Forge. Level Up with Unity.",
     shortParagraph:
-      "One-day, in-person Unity game dev event at Apple Hall, Sri Sairam Engineering College on 20 January 2027, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive). Session details announcing soon.",
+      `One-day, in-person Unity game dev event at Apple Hall, Sri Sairam Engineering College on ${date}, led by Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive). Session details announcing soon.`,
     paragraph:
-      "GameForge is a one-day, in-person Unity game development event hosted by IEEE SSIT SEC Student Branch at Apple Hall, Sri Sairam Engineering College on 20 January 2027. Two resource persons, Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive), will lead the day. Session details will be announced soon.",
+      `GameForge is a one-day, in-person Unity game development event hosted by ${organiser} at Apple Hall, Sri Sairam Engineering College on ${date}. Two resource persons, Vigneshwara K (R&D Executive, XR · Sri Sairam Techno Incubator Foundation) and Tharun Venkata Sai (4Friends Interactive), will lead the day. Session details will be announced soon.`,
     expandLabel: "Read full brief",
     collapseLabel: "Show less",
     stats: [
@@ -281,7 +263,7 @@ export const eventContent = {
         value: 1,
         suffix: "",
         label: "Day",
-        sublabel: "20 Jan 2027 on campus",
+        sublabel: `${shortDate} on campus`,
       },
       {
         value: 2,
@@ -310,8 +292,8 @@ export const eventContent = {
     questTag: "MAIN QUEST · UNITY",
     title: "Unity Game Dev Day",
     subtitle: "In-person Unity session led by two resource persons",
-    date: "Wednesday, 20 January 2027",
-    shortDate: "20 Jan 2027",
+    date: fullDate,
+    shortDate,
     reportingTime: "9:00 AM IST",
     reportingTimeTodo: true,
     timeLabel: "Reporting at 9:00 AM IST (provisional)",
@@ -319,7 +301,7 @@ export const eventContent = {
     directions: "Directions announcing soon",
     directionsTodo: true,
     summary:
-      "An in-person Unity game development day hosted by IEEE SSIT SEC Student Branch at Apple Hall, led by Vigneshwara K and Tharun Venkata Sai.",
+      `An in-person Unity game development day hosted by ${organiser} at Apple Hall, led by Vigneshwara K and Tharun Venkata Sai.`,
     highlights: [
       "Unity-focused day",
       "Two resource persons",
@@ -354,7 +336,7 @@ export const eventContent = {
       {
         id: "unity-engine",
         title: "Unity Engine",
-        xpBadge: "CORE FOCUS",
+        badge: "CORE FOCUS",
         short: "Core focus of the day around Unity game development.",
         blurb: "The entire event centres on getting hands-on with the Unity game engine.",
         tags: ["Unity", "Core Focus", "Session Topics Announcing Soon"],
@@ -365,7 +347,7 @@ export const eventContent = {
       {
         id: "mentor-sessions",
         title: "Mentor Sessions",
-        xpBadge: "TWO MENTORS",
+        badge: "TWO MENTORS",
         short: "Guided by Vigneshwara K and Tharun Venkata Sai.",
         blurb:
           "Two resource persons, Vigneshwara K and Tharun Venkata Sai (4Friends Interactive), lead the day.",
@@ -377,10 +359,10 @@ export const eventContent = {
       {
         id: "topics-locked",
         title: "Session topics unlocking soon",
-        xpBadge: "LOCKED · PENDING",
+        badge: "LOCKED · PENDING",
         short: "Session topics announcing soon.",
         blurb: "Exact session topics and hands-on focus areas will be shared once finalised.",
-        tags: ["Session Topics Announcing Soon", "Apple Hall", "20 Jan 2027"],
+        tags: ["Session Topics Announcing Soon", "Apple Hall", shortDate],
         icon: "redstone",
         accentColor: "#FCDB05",
         locked: true,
@@ -395,7 +377,7 @@ export const eventContent = {
     heading: "Apple Hall",
     institution: "Sri Sairam Engineering College",
     subheading:
-      "In-person on Wednesday, 20 January 2027. Report by 9:00 AM IST with a valid college ID.",
+      `In-person on ${fullDate}. Report by 9:00 AM IST with a valid college ID.`,
     directionsLabel: "DIRECTIONS",
     directions: "Directions announcing soon",
     directionsTodo: true,
@@ -492,16 +474,16 @@ export const eventContent = {
   },
 
   faq: {
-    badge: "INVENTORY",
+    badge: "HELP",
     heading: "FAQ",
     subheading:
-      "Select an inventory slot for confirmed answers on venue, gear, food, OD, and registration.",
+      "Select a question for details on venue, gear, food, OD, and registration.",
     items: [
       {
         slot: "01",
         question: "Where is GameForge held, and when should I report?",
         answer:
-          "GameForge is a one-day, in-person event on Wednesday, 20 January 2027 at Apple Hall, Sri Sairam Engineering College. Provisional reporting time is 9:00 AM IST; carry a valid college ID. Exact directions inside the campus are announcing soon.",
+          `GameForge is a one-day, in-person event on ${fullDate} at Apple Hall, Sri Sairam Engineering College. Provisional reporting time is 9:00 AM IST; carry a valid college ID. Exact directions inside the campus are announcing soon.`,
       },
       {
         slot: "02",
@@ -569,7 +551,7 @@ export const eventContent = {
 
   organiserStrip: {
     organiserLabel: "ORGANISED BY",
-    organiser: "IEEE SSIT SEC Student Branch",
+    organiser,
     hostLabel: "HOST CAMPUS",
     hostCampus: "Sri Sairam Engineering College",
   },
@@ -598,7 +580,7 @@ export const eventContent = {
       {
         id: 3,
         title: "Venue and attendance",
-        body: "GameForge is an in-person, one-day event held on 20 January 2027 at Apple Hall, Sri Sairam Engineering College. Participants must report by 9:00 AM.",
+        body: `GameForge is an in-person, one-day event held on ${date} at Apple Hall, Sri Sairam Engineering College. Participants must report by 9:00 AM.`,
       },
       {
         id: 4,
@@ -648,7 +630,7 @@ export const eventContent = {
       {
         id: 13,
         title: "Photography",
-        body: "Photos and videos may be taken during the event for IEEE SSIT SEC Student Branch publicity. By attending, participants consent to this.",
+        body: `Photos and videos may be taken during the event for ${organiser} publicity. By attending, participants consent to this.`,
       },
       {
         id: 14,
@@ -665,7 +647,7 @@ export const eventContent = {
 
   footer: {
     organiserLabel: "ORGANISER",
-    organiser: "IEEE SSIT SEC Student Branch",
+    organiser,
     venueLabel: "VENUE",
     venue: "Apple Hall, Sri Sairam Engineering College",
     contact: {
@@ -696,29 +678,6 @@ export const eventContent = {
       ariaLabel: "Giriprasad (LinkedIn profile, opens in a new tab)",
     },
     disclaimer: "Minecraft-inspired. Not affiliated with Mojang or Microsoft.",
-  },
-
-  gamification: {
-    soundDefaultMuted: true,
-    hud: {
-      levelPrefix: "LVL",
-      xpSuffix: "XP",
-      sfxOn: "SFX: ON",
-      sfxOff: "SFX: OFF",
-      achievementHeading: "Achievement unlocked!",
-      skipToContent: "Skip to main content",
-    },
-    achievements: {
-      hero: "Spawned in the Overworld",
-      "world-info": "Surveyed the World Info",
-      quests: "Accepted the Unity Quest",
-      "skill-tree": "Checked What's on the Menu",
-      venue: "Locked Coordinates: Apple Hall",
-      mentors: "Met the Resource Persons",
-      faq: "Checked the Inventory FAQ",
-      respawn: "Respawn Point Activated",
-      konami: "Creative mode unlocked",
-    } as Record<string, string>,
   },
 } as const;
 

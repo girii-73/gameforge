@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { DiamondOreSpot } from "@/components/pixel/DiamondOreSpot";
 import { eventContent } from "@/content/event";
 
 export function FaqSection() {
@@ -79,9 +78,6 @@ export function FaqSection() {
           })}
         </div>
       </div>
-
-      {/* Hidden Diamond Ore #7 */}
-      <DiamondOreSpot diamondId="faq" className="absolute right-3 bottom-3" />
     </section>
   );
 }

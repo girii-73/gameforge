@@ -1,8 +1,3 @@
-"use client";
-
-import CountUp from "@/components/CountUp";
-import ScrollReveal from "@/components/ScrollReveal";
-import { DiamondOreSpot } from "@/components/pixel/DiamondOreSpot";
 import { ExpandableCopy } from "@/components/ui/ExpandableCopy";
 import { eventContent } from "@/content/event";
 
@@ -23,37 +18,15 @@ export function WorldInfoSection() {
         </div>
 
         <div className="pixel-panel mx-auto max-w-4xl bg-[var(--gf-surface)] p-[clamp(1.25rem,3vw,2.5rem)]">
-          {/* Mobile short + expand toggle */}
-          <div className="md:hidden">
-            <ExpandableCopy
-              shortText={eventContent.worldInfo.shortParagraph}
-              longText={eventContent.worldInfo.paragraph}
-              expandLabel={eventContent.worldInfo.expandLabel}
-              collapseLabel={eventContent.worldInfo.collapseLabel}
-              className="mx-auto max-w-[62ch] font-sans text-[clamp(1.0625rem,0.9rem+0.5vw,1.375rem)] font-medium leading-[1.7] text-[var(--gf-ink)]"
-            />
-          </div>
-
-          {/* Desktop ScrollReveal: semantic <p>, Inter body scale, word-by-word unblur completing in viewport */}
-          <div className="hidden md:block">
-            <ScrollReveal
-              as="p"
-              mode="scrub"
-              effect="fade"
-              splitBy="words"
-              baseOpacity={0.25}
-              baseRotation={0}
-              enableBlur={true}
-              blurStrength={3.5}
-              wordAnimationEnd="bottom 78%"
-              textClassName="mx-auto max-w-[62ch] font-sans text-[clamp(1.0625rem,0.9rem+0.5vw,1.375rem)] font-medium leading-[1.7] text-[var(--gf-ink)]"
-            >
-              {eventContent.worldInfo.paragraph}
-            </ScrollReveal>
-          </div>
+          <ExpandableCopy
+            shortText={eventContent.worldInfo.shortParagraph}
+            longText={eventContent.worldInfo.paragraph}
+            expandLabel={eventContent.worldInfo.expandLabel}
+            collapseLabel={eventContent.worldInfo.collapseLabel}
+            className="mx-auto max-w-[62ch] font-sans text-[clamp(1.0625rem,0.9rem+0.5vw,1.375rem)] font-medium leading-[1.7] text-[var(--gf-ink)]"
+          />
         </div>
 
-        {/* Inventory-Slot Stat Tiles: Horizontal scroll-snap peek on mobile, grid on sm+ */}
         <div className="mt-6 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 sm:overflow-visible sm:pb-0">
           {eventContent.worldInfo.stats.map((stat) => (
             <div
@@ -64,13 +37,7 @@ export function WorldInfoSection() {
                 {stat.isInfinity ? (
                   <span aria-label="Infinite">{stat.suffix}</span>
                 ) : (
-                  <CountUp
-                    to={stat.value}
-                    from={0}
-                    duration={1.1}
-                    suffix={stat.suffix}
-                    className="tabular-nums"
-                  />
+                  <span>{stat.value}{stat.suffix}</span>
                 )}
               </div>
               <div className="mt-3">
@@ -83,9 +50,6 @@ export function WorldInfoSection() {
           ))}
         </div>
       </div>
-
-      {/* Hidden Diamond Ore #2 */}
-      <DiamondOreSpot diamondId="world-info" className="absolute right-3 bottom-3" />
     </section>
   );
 }

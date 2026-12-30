@@ -395,11 +395,13 @@ function PixelTransition({
 
   const ratio = String(aspectRatio).trim();
   const padded = ratio.endsWith('%');
+  // In auto mode, overlap both faces in one grid cell sized to the taller face.
+  const layer = ratio === 'auto' ? 'col-start-1 row-start-1 min-w-0' : LAYER;
 
   return (
     <div
       ref={rootRef}
-      className={`${ROOT}${className ? ` ${className}` : ''}`}
+      className={`${ROOT}${ratio === 'auto' ? ' grid' : ''}${className ? ` ${className}` : ''}`}
       style={padded ? style : ({ aspectRatio: ratio, ...style } as React.CSSProperties)}
       tabIndex={0}
       role={hover ? undefined : 'button'}
@@ -412,10 +414,10 @@ function PixelTransition({
       onKeyDown={onKeyDown}
     >
       {padded && <div style={{ paddingTop: ratio }} />}
-      <div ref={firstRef} className={LAYER} style={{ visibility: initialIndex === 0 ? undefined : 'hidden' }}>
+      <div ref={firstRef} className={layer} style={{ visibility: initialIndex === 0 ? undefined : 'hidden' }}>
         {firstContent}
       </div>
-      <div ref={secondRef} className={LAYER} style={{ visibility: initialIndex === 1 ? undefined : 'hidden' }}>
+      <div ref={secondRef} className={layer} style={{ visibility: initialIndex === 1 ? undefined : 'hidden' }}>
         {secondContent}
       </div>
       <canvas ref={canvasRef} className={PIXELS} aria-hidden="true" />

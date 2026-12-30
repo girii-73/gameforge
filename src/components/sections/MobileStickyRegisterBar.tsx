@@ -6,24 +6,25 @@ import { eventContent } from "@/content/event";
 
 export function MobileStickyRegisterBar() {
   const { openTermsModal } = useGameWorld();
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
-    const respawn = document.getElementById("respawn");
-    if (!respawn) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHidden(entry.isIntersecting);
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(respawn);
+    if (!window.IntersectionObserver) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setHidden(visible.size > 0);
+    });
+    document.querySelectorAll("#hero, #respawn").forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   return (
     <div
+      inert={hidden}
       className={`lg:hidden fixed inset-x-0 bottom-0 z-40 border-t-2 border-[var(--gf-border-frame)] bg-[var(--gf-hud-bg)] px-4 pt-2.5 safe-bottom-pad transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] ${
         hidden
           ? "translate-y-full opacity-0 pointer-events-none"

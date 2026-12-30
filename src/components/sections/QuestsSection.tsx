@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import AnimatedContent from "@/components/AnimatedContent";
 import PixelTransition from "@/components/PixelTransition";
-import { DiamondOreSpot } from "@/components/pixel/DiamondOreSpot";
 import { eventContent } from "@/content/event";
 
 export function QuestsSection() {
@@ -127,43 +125,32 @@ export function QuestsSection() {
         </div>
 
         <div className="mx-auto max-w-xl">
-          <AnimatedContent
-            distance={32}
-            delay={0.04}
-            duration={0.4}
-            ease="power3.out"
-            once={true}
-          >
-            <div className="gf-voxel-scope flex flex-col gap-2">
-              <PixelTransition
-                firstContent={frontCard}
-                secondContent={backCard}
-                gridSize={8}
-                pixelColor={accentHex}
-                pattern="dither"
-                pixelShape="square"
-                trigger="hover"
-                active={flipped ? true : undefined}
-                onActiveChange={(next) => setFlipped(next)}
-                aspectRatio="0%"
-                className="w-full h-[460px] sm:h-[400px] !rounded-none cursor-pointer"
-              />
+          <div className="gf-voxel-scope flex flex-col gap-2">
+            <PixelTransition
+              firstContent={frontCard}
+              secondContent={backCard}
+              gridSize={8}
+              pixelColor={accentHex}
+              pattern="dither"
+              pixelShape="square"
+              trigger="hover"
+              active={flipped}
+              onActiveChange={setFlipped}
+              aspectRatio="auto"
+              className="!w-full min-h-[400px] !rounded-none cursor-pointer"
+            />
 
-              <button
-                type="button"
-                onClick={() => setFlipped((prev) => !prev)}
-                aria-pressed={flipped}
-                className="pixel-btn pixel-btn-stone sm:hidden w-full text-sm"
-              >
-                {flipped ? eventContent.quests.labels.flipBack : eventContent.quests.labels.tapToFlip}
-              </button>
-            </div>
-          </AnimatedContent>
+            <button
+              type="button"
+              onClick={() => setFlipped((prev) => !prev)}
+              aria-pressed={flipped}
+              className="pixel-btn pixel-btn-stone sm:!hidden w-full text-sm"
+            >
+              {flipped ? eventContent.quests.labels.flipBack : eventContent.quests.labels.tapToFlip}
+            </button>
+          </div>
         </div>
       </div>
-
-      {/* Hidden Diamond Ore #3 */}
-      <DiamondOreSpot diamondId="quests" className="absolute right-3 bottom-3" />
     </section>
   );
 }

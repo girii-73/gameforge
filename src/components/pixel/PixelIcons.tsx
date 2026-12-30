@@ -304,23 +304,6 @@ export function PixelAvatarPortrait({ className = "w-full h-full" }: IconProps) 
   );
 }
 
-export function PixelDiamondOre({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg viewBox="0 0 16 16" className={`pixelated ${className}`} shapeRendering="crispEdges" aria-hidden="true">
-      <rect width="16" height="16" fill="#090C16" />
-      <rect x="1" y="1" width="14" height="14" fill="#5D6478" />
-      <rect x="2" y="2" width="12" height="12" fill="#70778E" />
-      <rect x="3" y="3" width="3" height="2" fill="#4AEDD9" />
-      <rect x="4" y="3" width="1" height="1" fill="#C4FFF7" />
-      <rect x="9" y="4" width="3" height="3" fill="#4AEDD9" />
-      <rect x="10" y="5" width="1" height="1" fill="#C4FFF7" />
-      <rect x="3" y="9" width="4" height="3" fill="#1EA697" />
-      <rect x="4" y="9" width="2" height="2" fill="#4AEDD9" />
-      <rect x="10" y="10" width="2" height="3" fill="#4AEDD9" />
-    </svg>
-  );
-}
-
 export function PixelSunMoonIcon({
   mode,
   className = "w-4 h-4",
