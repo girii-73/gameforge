@@ -51,14 +51,14 @@ function Countdown() {
     <div
       role="timer"
       aria-label={countdown.label}
-      className="mt-3 grid w-full max-w-xl grid-cols-4 gap-2 sm:gap-3.5"
+      className="grid w-full max-w-xl grid-cols-4 gap-2 sm:gap-3"
     >
       {Object.values(countdown.units).map((unit, index) => (
-        <div key={unit} className="pixel-panel flex flex-col items-center justify-center py-3 sm:py-4">
+        <div key={unit} className="pixel-panel flex flex-col items-center justify-center py-2.5 sm:py-3">
           <span className="font-display-pixel text-[clamp(1rem,4.4vw,1.625rem)] leading-tight text-[var(--gf-accent-gold)] tabular-nums">
             {remaining === null ? "--" : String(values[index]).padStart(2, "0")}
           </span>
-          <span className="mt-1.5 font-sub-pixel text-xs font-bold tracking-widest text-[var(--gf-ink-muted)]">
+          <span className="mt-1 font-sub-pixel text-xs font-bold tracking-widest text-[var(--gf-ink-muted)]">
             {unit}
           </span>
         </div>
@@ -91,7 +91,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[var(--gf-bg)] px-4 pt-24 pb-28 sm:px-6 lg:pb-12"
+      className="relative isolate flex min-h-[100dvh] w-full flex-col overflow-hidden bg-[var(--gf-bg)] pt-[4.5rem]"
     >
       {/* Background: WebGL PixelBlast on desktop, static CSS pixel pattern on mobile/low-power/reduced-motion */}
       <div className="pointer-events-none absolute inset-0 -z-20">
@@ -157,10 +157,10 @@ export function HeroSection() {
         className={`hidden lg:block absolute bottom-24 right-[12%] ${allowEffects ? "animate-voxel-bob" : ""}`}
       />
 
-      <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+      <div className="relative mx-auto flex min-h-[calc(100dvh-4.5rem)] w-full max-w-5xl flex-1 flex-col items-center justify-center gap-3 px-4 py-4 text-center sm:gap-3.5 sm:px-6 sm:py-5">
         {/* Format Chips */}
         <ul
-          className="mb-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"
+          className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"
           aria-label="Event format highlights"
         >
           {eventContent.hero.chips.map((chip) => (
@@ -174,63 +174,65 @@ export function HeroSection() {
         </ul>
 
         {/* Cohesive branding lockup: Logo Pill -> PRESENTS -> GAMEFORGE */}
-        <div className="hero-logo-pill-wrap flex w-full max-w-full flex-col items-center">
-          <span className="hero-logo-pill-trigger">
-            <span className="hero-logo-pill">
-              <Image
-                src="/logos/ieee-ssit-sairam.png"
-                alt={eventContent.brand.organiser}
-                width={780}
-                height={309}
-                preload
-                sizes="(max-width: 768px) 70vw, 240px"
-                className="hero-chapter-logo"
-              />
+        <div className="flex w-full max-w-full flex-col items-center gap-2 sm:gap-2.5">
+          <div className="hero-logo-pill-wrap flex w-full max-w-full flex-col items-center">
+            <span className="hero-logo-pill-trigger">
+              <span className="hero-logo-pill">
+                <Image
+                  src="/logos/ieee-ssit-sairam.png"
+                  alt={eventContent.brand.organiser}
+                  width={780}
+                  height={309}
+                  preload
+                  sizes="(max-width: 768px) 70vw, 240px"
+                  className="hero-chapter-logo"
+                />
+              </span>
             </span>
-          </span>
-        </div>
+          </div>
 
-        <p className="mt-3 pl-[0.38em] text-center font-sans text-[11px] font-semibold uppercase tracking-[0.38em] text-[var(--gf-ink-muted)] sm:mt-3.5 sm:text-xs">
-          Presents
-        </p>
+          <p className="pl-[0.38em] text-center font-sans text-[11px] font-semibold uppercase tracking-[0.38em] text-[var(--gf-ink-muted)] sm:text-xs">
+            Presents
+          </p>
 
-        <div className="relative mt-2 inline-flex max-w-full flex-col items-center sm:mt-2.5">
-          <h1
-            onClick={registerLogoTap}
-            className="font-display-pixel whitespace-nowrap text-[clamp(1.45rem,7.2vw,4.75rem)] leading-tight text-[var(--gf-ink)] select-none"
-          >
-            {eventContent.hero.wordmark}
-          </h1>
+          <div className="relative inline-flex max-w-full flex-col items-center">
+            <h1
+              onClick={registerLogoTap}
+              className="font-display-pixel whitespace-nowrap text-[clamp(1.45rem,7.2vw,4.75rem)] leading-tight text-[var(--gf-ink)] select-none"
+            >
+              {eventContent.hero.wordmark}
+            </h1>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none mt-3 border-2 border-[#090C16] bg-[#151B2E] px-2.5 py-1 font-sub-pixel text-xs font-bold text-[#FCDB05] shadow-[3px_3px_0_#090C16] lg:absolute lg:-right-28 lg:-top-11 lg:mt-0 lg:rotate-[-8deg] lg:text-sm xl:-right-40"
-          >
-            <HeroPhrase lines={splashTexts} />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none mt-2 border-2 border-[#090C16] bg-[#151B2E] px-2.5 py-1 font-sub-pixel text-xs font-bold text-[#FCDB05] shadow-[3px_3px_0_#090C16] lg:absolute lg:-right-28 lg:-top-11 lg:mt-0 lg:rotate-[-8deg] lg:text-sm xl:-right-40"
+            >
+              <HeroPhrase lines={splashTexts} />
+            </div>
           </div>
         </div>
 
         {/* Campus location line */}
-        <div className="mt-4 flex w-full flex-col items-center justify-center text-center">
-          <p className="mx-auto inline-flex w-fit max-w-full items-center justify-center gap-2 border-b-2 border-[#5DAE3B] pb-1 font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-semibold tracking-[0.02em] text-[var(--gf-ink)]">
-            <span className="inline-block h-2.5 w-2.5 shrink-0 bg-[#5DAE3B]" aria-hidden="true" />
-            <span>{eventContent.hero.heroLocation}</span>
-          </p>
-        </div>
+        <p className="inline-flex w-fit max-w-full items-center justify-center gap-2 border-b-2 border-[#5DAE3B] pb-1 font-sans text-[clamp(0.95rem,0.85rem+0.4vw,1.25rem)] font-semibold tracking-[0.02em] text-[var(--gf-ink)]">
+          <span className="inline-block h-2.5 w-2.5 shrink-0 bg-[#5DAE3B]" aria-hidden="true" />
+          <span>{eventContent.hero.heroLocation}</span>
+        </p>
 
-        <p className="mt-4 font-sub-pixel text-xl font-bold text-[var(--gf-accent-cyan)] sm:text-2xl md:text-3xl">
+        <p className="font-sub-pixel text-xl font-bold text-[var(--gf-accent-cyan)] sm:text-2xl md:text-3xl">
           <HeroPhrase lines={typingLines} />
         </p>
 
-        <time
-          dateTime={countdown.targetIso}
-          className="mt-5 text-balance font-sans text-xs font-semibold uppercase tracking-wider text-[var(--gf-ink-muted)] sm:text-sm"
-        >
-          {eventContent.eventDay.date} · <span className="whitespace-nowrap">{eventContent.eventDay.reportingTime}</span>
-        </time>
-        <Countdown />
+        <div className="flex w-full flex-col items-center gap-2">
+          <time
+            dateTime={countdown.targetIso}
+            className="text-balance font-sans text-xs font-semibold uppercase tracking-wider text-[var(--gf-ink-muted)] sm:text-sm"
+          >
+            {eventContent.eventDay.date} · <span className="whitespace-nowrap">{eventContent.eventDay.reportingTime}</span>
+          </time>
+          <Countdown />
+        </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
           <button
             type="button"
             onClick={() => openTermsModal()}
@@ -247,7 +249,7 @@ export function HeroSection() {
         </div>
 
         {/* Eligibility note */}
-        <p className="mt-3.5 font-sans text-xs sm:text-sm font-medium text-[var(--gf-ink-muted)]">
+        <p className="font-sans text-xs sm:text-sm font-medium text-[var(--gf-ink-muted)]">
           {eventContent.hero.eligibilityLine}
         </p>
       </div>
