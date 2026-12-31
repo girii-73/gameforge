@@ -1,11 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PixelBookIcon } from "@/components/pixel/PixelIcons";
+import { PixelBookIcon, PixelExternalLinkIcon } from "@/components/pixel/PixelIcons";
 import { eventContent } from "@/content/event";
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function getValidFormUrl(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:"
+      ? trimmed
+      : null;
+  } catch {
+    return null;
+  }
+}
 
 export function TermsModal({
   viewOnly,
@@ -85,7 +98,7 @@ export function TermsModal({
     }
   };
 
-  const hasFormUrl = Boolean(eventContent.registration.formUrl.trim());
+  const validFormUrl = getValidFormUrl(eventContent.registration.formUrl);
 
   return (
     <div
@@ -207,21 +220,31 @@ export function TermsModal({
 
               {agreed && (
                 <div className="pt-1">
-                  {hasFormUrl ? (
-                    <a
-                      href={eventContent.registration.formUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={onClose}
-                      className="pixel-btn pixel-btn-grass min-h-[44px] w-full px-6 py-2.5 text-sm sm:text-base"
-                    >
-                      {eventContent.registration.openLabel}
-                    </a>
+                  {validFormUrl ? (
+                    <>
+                      <a
+                        href={validFormUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${eventContent.terms.proceedLabel} (opens in a new tab)`}
+                        onClick={() => {
+                          // Defer closing by one tick so Safari/mobile browsers always follow target="_blank" before unmount
+                          window.setTimeout(onClose, 0);
+                        }}
+                        className="pixel-btn pixel-btn-grass !min-h-[48px] w-full px-4 sm:px-6 py-3 text-center text-xs sm:text-base leading-tight"
+                      >
+                        <span>{eventContent.terms.proceedLabel}</span>
+                        <PixelExternalLinkIcon className="h-4 w-4 shrink-0" />
+                      </a>
+                      <p className="mt-2 text-center font-sans text-xs sm:text-sm text-[var(--gf-ink-muted)]">
+                        {eventContent.terms.newTabHelper}
+                      </p>
+                    </>
                   ) : (
                     <button
                       type="button"
                       disabled
-                      className="pixel-btn pixel-btn-stone min-h-[44px] w-full px-6 py-2.5 text-sm sm:text-base opacity-65 cursor-not-allowed"
+                      className="pixel-btn pixel-btn-stone !min-h-[48px] w-full px-4 sm:px-6 py-3 text-sm sm:text-base opacity-65 cursor-not-allowed"
                     >
                       {eventContent.registration.closedLabel}
                     </button>

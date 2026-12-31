@@ -140,12 +140,12 @@ export const eventContent = {
   },
 
   registration: {
-    // Set the official Google Form URL once live, then set todo: false
-    formUrl: "",
-    todo: true,
+    // Official Google Form URL — single source of truth for all registration CTAs
+    formUrl: "https://forms.gle/qUrtJgVaoaQiJe3C7",
+    todo: false,
     isFree: true,
     isFreeTodo: true,
-    openLabel: "Register",
+    openLabel: "Register Now",
     closedLabel: "Registration opens soon",
   },
 
@@ -546,7 +546,7 @@ export const eventContent = {
     holdLabel: "Hold to join the world",
     holdingLabel: "Charging spawn...",
     completedLabel: "Terms unlocked! Opening...",
-    fallbackLabel: "Open registration link directly",
+    fallbackLabel: "Register without holding",
   },
 
   organiserStrip: {
@@ -564,6 +564,8 @@ export const eventContent = {
     unlockedAnnouncement:
       "You have reached the end. The agreement checkbox is now unlocked.",
     checkboxLabel: "I have read and agree to the Terms & Conditions",
+    proceedLabel: "PROCEED TO REGISTRATION",
+    newTabHelper: "Registration will open in Google Forms in a new tab.",
     closeLabel: "Close",
     footerLinkLabel: "Terms & Conditions",
     items: [
