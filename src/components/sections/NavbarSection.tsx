@@ -7,8 +7,28 @@ import { eventContent } from "@/content/event";
 
 export function NavbarSection() {
   const { registerLogoTap, openTermsModal } = useGameWorld();
+  const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDetailsElement>(null);
   const [activeHref, setActiveHref] = useState<string>("#hero");
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const syncNavHeight = () => {
+      const h = Math.ceil(header.getBoundingClientRect().height);
+      if (h > 0) {
+        document.documentElement.style.setProperty("--nav-h", `${h}px`);
+      }
+    };
+    syncNavHeight();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", syncNavHeight);
+      return () => window.removeEventListener("resize", syncNavHeight);
+    }
+    const ro = new ResizeObserver(syncNavHeight);
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const ids = eventContent.nav.items.map((item) => item.href.replace("#", ""));
@@ -54,7 +74,10 @@ export function NavbarSection() {
   ));
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3">
+    <header
+      ref={headerRef}
+      className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-[max(0.75rem,env(safe-area-inset-top))]"
+    >
       <nav aria-label="Primary navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <div className="pixel-panel pointer-events-auto flex items-center p-1">
           <a
