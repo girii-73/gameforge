@@ -404,9 +404,9 @@ export const eventContent = {
       },
       {
         title: "What to Bring",
-        short: "Valid college ID, laptop with charger, and an Ethernet cable.",
+        short: "Valid college ID, laptop with charger, an Ethernet cable, and your lunch.",
         detail:
-          "Bring a valid college ID, laptop with charger, and an Ethernet cable. Unity setup instructions will be shared before the event.",
+          "Bring a valid college ID, laptop with charger, an Ethernet cable, and your lunch. Install Unity Hub and the Unity Editor before the event.",
         icon: "laptop",
         todo: true,
       },
@@ -419,9 +419,8 @@ export const eventContent = {
       },
       {
         title: "Food & Refreshments",
-        short: "Refreshments for all; food for outside-college participants only.",
-        detail:
-          "Refreshments are provided for all participants on site. Food is provided for participants from outside colleges only.",
+        short: "No food is provided. Please bring your own lunch.",
+        detail: "No food is provided. Please bring your own lunch.",
         icon: "apple",
       },
       {
@@ -432,6 +431,17 @@ export const eventContent = {
         icon: "badge",
       },
     ] satisfies VenueLogistic[],
+  },
+
+  unityDownload: {
+    heading: "Unity Setup",
+    buttonLabel: "Download Unity Hub (Windows)",
+    windowsUrl:
+      "https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup-x64.exe",
+    altLinkLabel: "macOS / Linux: get it from unity.com/download",
+    altUrl: "https://unity.com/download",
+    helperText:
+      "Install Unity Hub and the Unity Editor on your laptop before the event. The Editor is a large download of several GB, so don't leave it for the event day. You will need a free Unity account.",
   },
 
   mentors: {
@@ -460,8 +470,8 @@ export const eventContent = {
         slug: "tharun-venkata-sai",
         name: "Tharun Venkata Sai",
         role: "4Friends Interactive",
-        photo: "/mentors/tharun-venkata-sai.jpg",
-        photoPosition: "46% 20%",
+        photo: "/mentors/tharun-venkata-sai-2.jpeg",
+        photoPosition: "center top",
         bio: "",
         bioTodo: true,
         workLink: {
@@ -489,7 +499,7 @@ export const eventContent = {
         slot: "02",
         question: "What should I bring, and what software is required?",
         answer:
-          "Bring a valid college ID, a laptop with its charger, and an Ethernet cable. Unity setup instructions will be shared before the event.",
+          "Bring a valid college ID, a laptop with its charger, an Ethernet cable, and your lunch. Install Unity Hub and the Unity Editor on your laptop before the event. The Editor is a large download of several GB, so don't leave it for the event day. You will need a free Unity account.",
       },
       {
         slot: "03",
@@ -514,7 +524,7 @@ export const eventContent = {
         slot: "06",
         question: "Are power sockets, network, food, and refreshments provided?",
         answer:
-          "Power sockets are available, and Apple Hall has wired Ethernet connectivity instead of relying on Wi-Fi — please bring your own Ethernet cable. Refreshments are provided for all participants, while food is provided for participants from outside colleges only.",
+          "Power sockets are available, and Apple Hall has wired Ethernet connectivity instead of relying on Wi-Fi — please bring your own Ethernet cable. Refreshments are provided for all participants. No food is provided. Please bring your own lunch.",
       },
       {
         slot: "07",
@@ -597,12 +607,12 @@ export const eventContent = {
       {
         id: 6,
         title: "Software",
-        body: "Participants must set up Unity on their laptops before the event. Setup instructions will be shared by the organisers.",
+        body: "Participants must install Unity Hub and the Unity Editor on their laptops before the event.",
       },
       {
         id: 7,
         title: "Food and refreshments",
-        body: "Refreshments are provided to all participants. Food is provided only to participants from outside colleges.",
+        body: "No food is provided; participants must bring their own lunch. Refreshments are provided to all participants.",
       },
       {
         id: 8,
@@ -621,26 +631,21 @@ export const eventContent = {
       },
       {
         id: 11,
-        title: "Original work",
-        body: "Any project or code created during the event must be the participant's own work. Third-party or free-licence assets must be credited. Plagiarism may lead to disqualification.",
-      },
-      {
-        id: 12,
         title: "Conduct",
         body: "Participants must behave respectfully and follow hall rules and the instructions of the coordinators. Misconduct or damage to college property may lead to removal from the event and loss of certificate.",
       },
       {
-        id: 13,
+        id: 12,
         title: "Photography",
         body: `Photos and videos may be taken during the event for ${organiser} publicity. By attending, participants consent to this.`,
       },
       {
-        id: 14,
+        id: 13,
         title: "Changes",
         body: "The schedule, venue or format may change. Updates will be shared through official channels.",
       },
       {
-        id: 15,
+        id: 14,
         title: "Final authority",
         body: "Decisions are subject to Event Coordinators.",
       },

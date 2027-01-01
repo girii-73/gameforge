@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { UnityDownloadLinks } from "@/components/ui/UnityDownloadLinks";
 import { eventContent } from "@/content/event";
 
 export function FaqSection() {
@@ -70,7 +71,10 @@ export function FaqSection() {
                     aria-labelledby={buttonId}
                     className="border-t-2 border-[var(--gf-border-subtle)] bg-[var(--gf-surface)] px-4 py-4 sm:px-5 sm:pl-16 text-base leading-relaxed text-[var(--gf-ink-muted)]"
                   >
-                    {item.answer}
+                    <p>{item.answer}</p>
+                    {item.slot === "02" && (
+                      <UnityDownloadLinks className="mt-4 items-start" />
+                    )}
                   </div>
                 )}
               </div>

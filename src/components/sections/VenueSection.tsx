@@ -1,5 +1,6 @@
 import { PixelVenueIcon } from "@/components/pixel/PixelIcons";
 import { ExpandableCopy } from "@/components/ui/ExpandableCopy";
+import { UnityDownloadLinks } from "@/components/ui/UnityDownloadLinks";
 import { eventContent } from "@/content/event";
 
 export function VenueSection() {
@@ -92,6 +93,19 @@ export function VenueSection() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Unity Hub Download Block */}
+        <div className="mt-6 pixel-panel flex flex-col gap-5 p-5 sm:p-6 md:flex-row md:items-center md:justify-between bg-[var(--gf-surface)]">
+          <div className="max-w-2xl">
+            <p className="font-display-pixel text-[10px] text-[var(--gf-accent-gold)] uppercase">
+              {eventContent.unityDownload.heading}
+            </p>
+            <p className="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[var(--gf-ink-muted)]">
+              {eventContent.unityDownload.helperText}
+            </p>
+          </div>
+          <UnityDownloadLinks className="shrink-0 items-start md:items-end" />
         </div>
       </div>
     </section>
