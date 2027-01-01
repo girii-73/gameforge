@@ -499,7 +499,7 @@ export const eventContent = {
         slot: "02",
         question: "What should I bring, and what software is required?",
         answer:
-          "Bring a valid college ID, a laptop with its charger, an Ethernet cable, and your lunch. Install Unity Hub and the Unity Editor on your laptop before the event. The Editor is a large download of several GB, so don't leave it for the event day. You will need a free Unity account.",
+          "Bring a valid college ID, a laptop with its charger, an Ethernet cable, and your lunch. A gaming laptop is preferred for running Unity smoothly. Install Unity Hub and the Unity Editor on your laptop before the event. The Editor is a large download of several GB, so don't leave it for the event day. You will need a free Unity account.",
       },
       {
         slot: "03",
